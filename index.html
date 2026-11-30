@@ -740,6 +740,15 @@ body.has-multitrack #wave { height: clamp(258px, 38dvh, 415px); }
 }
 @keyframes slFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
 @keyframes slSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(240%); } }
+.sl-actions { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; }
+.sl-cancel-btn {
+  min-height: 32px; padding: 0 14px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600;
+  color: #ffb4ae; background: rgba(255, 69, 58, .14); border: 1px solid rgba(255, 69, 58, .38);
+  transition: background var(--fast), border-color var(--fast), transform var(--fast);
+}
+.sl-cancel-btn:hover { background: rgba(255, 69, 58, .24); border-color: rgba(255, 69, 58, .6); }
+.sl-cancel-btn:active { transform: scale(.97); }
+.sl-cancel-btn[hidden] { display: none; }
 
 .overview-wrap {
   position: relative; height: 34px; border-radius: 11px; overflow: hidden;
@@ -1372,6 +1381,30 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
   text-align: center; font: 600 12px/1.35 ui-monospace, monospace; color: #d8f4ff;
   padding: 8px 12px; border-radius: 12px; background: rgba(0, 0, 0, .34); border: 1px solid rgba(100, 210, 255, .24);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ex-scope-deck {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 11px 12px; border-radius: 16px;
+  background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .10);
+}
+.ex-scope-row { display: flex; flex-direction: column; gap: 5px; }
+.ex-scope-row > span { font-size: 10.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .55px; color: var(--txt-3); }
+.ex-seg {
+  display: grid; gap: 4px; padding: 3px; border-radius: 12px;
+  background: rgba(0, 0, 0, .36); border: 1px solid rgba(255, 255, 255, .08);
+}
+.ex-seg.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.ex-seg.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.ex-seg button {
+  height: 30px; padding: 0 6px; border-radius: 9px; font-size: 11px; font-weight: 620;
+  color: var(--txt-2); border: 1px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background var(--fast), color var(--fast), border-color var(--fast);
+}
+.ex-seg button:hover:not(:disabled) { color: var(--txt); background: rgba(255, 255, 255, .06); }
+.ex-seg button:disabled { opacity: .35; cursor: not-allowed; }
+.ex-seg button[aria-pressed="true"] {
+  background: linear-gradient(180deg, rgba(100, 210, 255, .26), rgba(100, 210, 255, .14));
+  border-color: rgba(100, 210, 255, .52); color: #ecfbff;
 }
 .ex-card {
   display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 18px;
@@ -2058,19 +2091,30 @@ body.overlay-open { overflow: hidden; }
 }
 .phase-wrap output { font: 650 11.5px/1 ui-monospace, monospace; min-width: 44px; text-align: right; color: var(--green); }
 
-.hist-timeline { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 220px; overflow-y: auto; }
+.hist-timeline { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 260px; overflow-y: auto; }
 .hist-chip {
   display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border-radius: 13px;
   background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
   text-align: left; color: var(--txt); transition: background var(--fast), border-color var(--fast);
 }
 .hist-chip:hover { background: rgba(100,210,255,.11); border-color: rgba(100,210,255,.35); }
+.hist-chip.is-current {
+  background: rgba(48, 209, 88, .12); border-color: rgba(48, 209, 88, .42); cursor: default;
+}
+.hist-chip.is-current .hist-idx { background: rgba(48, 209, 88, .22); color: #7ef2a3; }
+.hist-chip.is-redo {
+  border-style: dashed; opacity: .78;
+}
+.hist-chip.is-redo .hist-idx { background: rgba(191, 90, 242, .18); color: #dfb8ff; }
 .hist-idx {
   width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; flex: none;
   background: rgba(100,210,255,.16); color: var(--acc); font: 700 10.5px/1 ui-monospace, monospace;
 }
 .hist-lbl { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 580; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hist-meta { font: 500 10.5px/1 ui-monospace, monospace; color: var(--txt-3); flex: none; }
+#btnAutoXfadeToggle[aria-pressed="true"] {
+  background: rgba(100, 210, 255, .18); border-color: rgba(100, 210, 255, .45); color: #bfefff;
+}
 
 .user-presets-box { margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 7px; }
 .user-presets-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -2314,7 +2358,7 @@ body.midi-learn-active [data-midi-target].midi-armed {
   <main class="editor" id="editor" aria-label="Audio workspace">
     <section class="stage">
       <div class="workspace-heading"><div><div class="eyebrow">WORKSPACE</div><h1>Audio Editor</h1></div><span class="local-badge">Local processing</span></div>
-      <div class="workspace-tools"><button class="btn sm" id="mobileOpen">＋ Open</button><button class="btn sm" id="btnLayers" title="Multitrack layering, auto-ducking &amp; FX rack">Tracks</button><button class="btn sm" id="btnMergeEditor" title="Stitch multiple clips with crossfade">＋ Merge</button><button class="btn sm" id="mobileRedo" disabled>↪ Redo</button><button class="btn sm" id="mobileCommands">⌘ Tools</button><span id="saveStatus" role="status">Ready to edit</span></div>
+      <div class="workspace-tools"><button class="btn sm" id="mobileOpen">＋ Open</button><button class="btn sm" id="btnLayers" title="Multitrack layering, auto-ducking &amp; FX rack">Tracks</button><button class="btn sm" id="btnMergeEditor" title="Stitch multiple clips with crossfade">＋ Merge</button><button class="btn sm" id="btnHistoryQuick" title="Jump to Edit History drawer">↺ History</button><button class="btn sm" id="mobileRedo" disabled>↪ Redo</button><button class="btn sm" id="mobileCommands">⌘ Tools</button><span id="saveStatus" role="status">Ready to edit</span></div>
 
       <div class="stage-deck">
         <div class="filebar">
@@ -2361,7 +2405,7 @@ body.midi-learn-active [data-midi-target].midi-armed {
 
         <div class="wave-wrap" id="waveWrap">
           <canvas id="wave" aria-label="Audio waveform"></canvas>
-          <div class="busy" id="busy"><div class="box"><div class="sl-bars"><i></i><i></i><i></i><i></i><i></i></div><p id="busyTxt">Processing…</p></div></div>
+          <div class="busy" id="busy"><div class="box"><div class="sl-bars"><i></i><i></i><i></i><i></i><i></i></div><p id="busyTxt">Processing…</p><button type="button" class="sl-cancel-btn" id="btnBusyCancel" hidden>Cancel</button></div></div>
         </div>
 
         <div class="wave-meta-bar">
@@ -2382,6 +2426,8 @@ body.midi-learn-active [data-midi-target].midi-armed {
           <span class="rq-tag" id="rqLabel">T1 Clips</span>
           <button type="button" class="btn sm ghost" id="btnT1ClipEdit" aria-pressed="false" title="Drag clip bodies directly on the timeline">Move Clips</button>
           <button type="button" class="btn sm" id="btnRqSplit">Split</button>
+          <button type="button" class="btn sm" id="btnRqMoveL" title="Move clip earlier (swap left)">◀</button>
+          <button type="button" class="btn sm" id="btnRqMoveR" title="Move clip later (swap right)">▶</button>
           <button type="button" class="btn sm" id="btnRqFade">Crossfade</button>
           <button type="button" class="btn sm" id="btnRqRipple">Close Gaps</button>
           <button type="button" class="btn sm" id="btnRqDup">Dup</button>
@@ -2557,8 +2603,10 @@ body.midi-learn-active [data-midi-target].midi-armed {
             <button class="btn primary" id="btnTrim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M20 4 8.6 15.4M8.6 8.6 20 20"/></svg>Keep selection</button>
             <button class="btn primary" id="btnExportSel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m8 10.5 4 4 4-4"/><path d="M4 20h16"/></svg>Save clip</button>
             <button class="btn" id="btnDelete">Delete selected part</button>
+            <button class="btn" id="btnSplitT1Quick" title="Split Track 1 at playhead into movable/reorderable clips">Split at playhead</button>
             <button class="btn" id="btnSilence">Silence</button>
             <button class="btn" id="btnReverse">Reverse</button>
+            <button type="button" class="btn sm" id="btnAutoXfadeToggle" aria-pressed="true" title="Automatically crossfade cut, delete, trim &amp; paste splices">✂ Auto-Crossfade: 25ms</button>
           </div>
 
           <div class="acc" data-acc>
@@ -3032,6 +3080,9 @@ body.midi-learn-active [data-midi-target].midi-armed {
       <div class="sl-mood" id="slMood">Warming studio engine…</div>
     </div>
     <div class="sl-rail is-indet" id="slRail"><i id="slRailBar"></i></div>
+    <div class="sl-actions">
+      <button type="button" class="sl-cancel-btn" id="btnSlCancel" hidden>Cancel task</button>
+    </div>
   </div>
 </div>
 <div id="globalStatus" class="global-status" role="status" hidden></div><div id="recordStatus" class="record-status" role="status" hidden></div>
@@ -19468,7 +19519,7 @@ lamejs();
    * normaliser well conditioned at the edges (without it the first samples get
    * divided by a near-zero value and blow up). `process(re, im, binCount)`.
    */
-  function overlapAdd(ch, size, process) {
+  function overlapAdd(ch, size, process, onProgress) {
     const fft = getFFT(size);
     const win = hann(size);
     const hop = size >> 1;
@@ -19480,6 +19531,8 @@ lamejs();
     const wsum = new Float32Array(padded.length + size);
     const re = new Float32Array(size), im = new Float32Array(size);
     const bins = size >> 1;
+    const totalSteps = Math.max(1, Math.floor((padded.length - size) / hop) + 1);
+    let step = 0;
     for (let pos = 0; pos + size <= padded.length; pos += hop) {
       for (let i = 0; i < size; i++) { re[i] = padded[pos + i] * win[i]; im[i] = 0; }
       fft.forward(re, im);
@@ -19489,7 +19542,10 @@ lamejs();
         out[pos + i] += re[i] * win[i];
         wsum[pos + i] += win[i] * win[i];
       }
+      step++;
+      if (onProgress && (step & 31) === 0) onProgress(step / totalSteps);
     }
+    if (onProgress) onProgress(1);
     const res = new Float32Array(N);
     const fade = Math.min(size >> 1, N >> 2);
     for (let i = 0; i < N; i++) {
@@ -20104,7 +20160,7 @@ lamejs();
     if (count) for (let k = 0; k < bins; k++) acc[k] /= count;
     return acc;
   }
-  function denoise(ch, fs, opts) {
+  function denoise(ch, fs, opts, onProgress) {
     const o = opts || {};
     const fftSize = o.fftSize || 2048;
     const bins = fftSize >> 1;
@@ -20131,7 +20187,7 @@ lamejs();
         re[k] *= g; im[k] *= g;
         re[mirror] *= g; im[mirror] *= g;
       }
-    });
+    }, onProgress);
   }
 
 
@@ -22428,8 +22484,10 @@ self.onmessage = function (e) {
       case 'matchEq': r = D.matchEq(m.data, m.rate, m.deltaBandsDb, m.amount, function (p) {
         self.postMessage({ id: m.id, prog: p });
       }); break;
-      case 'denoise': r = m.data.map(function (ch) {
-        return D.denoise(ch, m.rate, m.opts || {});
+      case 'denoise': r = m.data.map(function (ch, idx) {
+        return D.denoise(ch, m.rate, m.opts || {}, function (p) {
+          self.postMessage({ id: m.id, prog: (idx + p) / Math.max(1, m.data.length) });
+        });
       }); break;
       case 'profile': r = D.makeNoiseProfile(m.data[0], m.start || 0, m.len || 0, m.fftSize || 2048); break;
       case 'spectrogram': r = D.spectrogram(m.data[0], m.rate, m.opts || {}); break;
@@ -22462,6 +22520,43 @@ self.onmessage = function (e) {
   }
 };`;
 
+  let cancelSeq = 0;
+  let activeCancelHook = null;
+  function makeCancelError() {
+    const err = new Error('Cancelled');
+    err._cancelled = true;
+    return err;
+  }
+  function syncCancelButtons() {
+    const canCancel = tasks.size > 0 || !!activeCancelHook;
+    const b1 = $('#btnSlCancel');
+    const b2 = $('#btnBusyCancel');
+    if (b1) b1.hidden = !canCancel;
+    if (b2) b2.hidden = !canCancel;
+  }
+  function cancelActiveTasks() {
+    cancelSeq++;
+    const hook = activeCancelHook;
+    activeCancelHook = null;
+    if (hook) { try { hook(); } catch (_) {} }
+    if (tasks.size > 0) {
+      for (const [id, t] of Array.from(tasks.entries())) {
+        clearTimeout(t.timer);
+        tasks.delete(id);
+        if (!t.settled) {
+          t.settled = true;
+          t.reject(makeCancelError());
+        }
+      }
+      if (worker) {
+        try { worker.terminate(); } catch (_) {}
+        worker = null;
+        initWorker();
+      }
+    }
+    syncCancelButtons();
+  }
+
   function initWorker() {
     try {
       const src = $('#dspSource').textContent + '\nvar D = self.SonicDSP;\n' + WORKER_GLUE;
@@ -22473,6 +22568,7 @@ self.onmessage = function (e) {
         if (e.data.prog != null) { if (t.onProgress) t.onProgress(e.data.prog); return; }
         tasks.delete(e.data.id);
         clearTimeout(t.timer);
+        syncCancelButtons();
         if (t.settled) return;
         t.settled = true;
         if (e.data.ok) t.resolve(e.data.result);
@@ -22480,17 +22576,18 @@ self.onmessage = function (e) {
       };
       worker.onerror = () => {
         if (worker) worker.terminate(); worker = null;
-        for (const [id, task] of tasks) { clearTimeout(task.timer); tasks.delete(id); task.reject(new Error('Audio worker stopped. Please try again.')); }
+        for (const [id, task] of tasks) { clearTimeout(task.timer); tasks.delete(id); if (!task.settled) { task.settled = true; task.reject(new Error('Audio worker stopped. Please try again.')); } }
+        syncCancelButtons();
       };
       URL.revokeObjectURL(url);
       // Blob workers are blocked on file:// in some browsers — verify the
       // worker really answers, otherwise stay on the inline path.
       const pingId = ++taskId;
-      const alive = setTimeout(() => { if (tasks.has(pingId)) { tasks.delete(pingId); worker = null; } }, 2500);
+      const alive = setTimeout(() => { if (tasks.has(pingId)) { tasks.delete(pingId); worker = null; syncCancelButtons(); } }, 2500);
       tasks.set(pingId, {
         settled: false,
-        resolve: () => { clearTimeout(alive); },
-        reject: () => { clearTimeout(alive); worker = null; },
+        resolve: () => { clearTimeout(alive); syncCancelButtons(); },
+        reject: () => { clearTimeout(alive); worker = null; syncCancelButtons(); },
       });
       worker.postMessage({ id: pingId, act: 'profile', data: [new Float32Array(2048)], start: 0, len: 1024, fftSize: 2048 });
     } catch (e) { worker = null; }
@@ -22500,16 +22597,23 @@ self.onmessage = function (e) {
   function runTask(msg, onProgress) {
     return new Promise((resolve, reject) => {
       const id = ++taskId;
-      const t = { resolve, reject, onProgress, settled: false };
+      const t = { resolve, reject, onProgress: typeof onProgress === 'function' ? onProgress : null, settled: false };
       const fallback = () => {
         if (t.settled) return;
         t.settled = true;
         tasks.delete(id);
-        try { resolve(runInline(msg, onProgress)); } catch (e) { reject(e); }
+        syncCancelButtons();
+        try { resolve(runInline(msg, t.onProgress)); } catch (e) { reject(e); }
       };
-      t.timer = setTimeout(() => { if (!t.settled) { t.settled = true; tasks.delete(id); reject(new Error('Processing timed out. Try a shorter selection.')); } }, 180000);
+      t.timer = setTimeout(() => {
+        if (!t.settled) {
+          t.settled = true; tasks.delete(id); syncCancelButtons();
+          reject(new Error('Processing timed out. Try a shorter selection.'));
+        }
+      }, 180000);
       t.fallback = fallback;
       tasks.set(id, t);
+      syncCancelButtons();
       msg.id = id;
       if (worker) { try { worker.postMessage(msg); return; } catch (e) { /* fall through */ } }
       clearTimeout(t.timer);
@@ -22518,14 +22622,14 @@ self.onmessage = function (e) {
   }
   function runInline(m, onProgress) {
     const noop = () => {};
-    const p = onProgress || noop;
+    const p = typeof onProgress === 'function' ? onProgress : noop;
     switch (m.act) {
       case 'process': return D.process(m.ops, m.data, m.rate, p);
       case 'stretch': return D.stretch(m.data, m.rate, m.ratio, m.opts || {}, p);
       case 'pitch': return D.pitchShift(m.data, m.rate, m.semitones, m.opts || {}, p);
       case 'formant': return D.formantShift(m.data, m.rate, m.formantSt, m.opts || {}, p);
       case 'matchEq': return D.matchEq(m.data, m.rate, m.deltaBandsDb, m.amount, p);
-      case 'denoise': return m.data.map((ch) => D.denoise(ch, m.rate, m.opts || {}));
+      case 'denoise': return m.data.map((ch, idx) => D.denoise(ch, m.rate, m.opts || {}, (cp) => p((idx + cp) / Math.max(1, m.data.length))));
       case 'profile': return D.makeNoiseProfile(m.data[0], m.start || 0, m.len || 0, m.fftSize || 2048);
       case 'spectrogram': return D.spectrogram(m.data[0], m.rate, m.opts || {});
       case 'spectralRepair': return m.data.map((ch) => D.spectralRepair(ch, m.rate, m.opts || {}));
@@ -24262,35 +24366,84 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
   async function jumpToHistory(idx) {
     if (processing || importing || idx < 0 || idx >= H.undo.length) return;
-    let target = null;
-    while (H.undo.length > idx) {
-      const st = H.undo.pop();
-      const redoSnap = captureState(st.label);
-      H.redo.push(redoSnap);
-      offloadSnapToOPFS(redoSnap);
-      if (target) disposeSnap(target);
-      target = st;
+    let cur = captureState('');
+    const popped = [];
+    while (H.undo.length > idx) popped.push(H.undo.pop());
+    for (let i = 0; i < popped.length; i++) {
+      const st = popped[i];
+      cur.label = st.label;
+      H.redo.push(cur);
+      offloadSnapToOPFS(cur);
+      cur = st;
     }
-    if (target) { await restore(target); disposeSnap(target); syncHistory(); toast('Jumped back to ' + target.label, 'ok', 1600); }
+    if (cur) {
+      await restore(cur);
+      disposeSnap(cur);
+      syncHistory(); haptic(8);
+      toast('Jumped back to before "' + cur.label + '"', 'ok', 1600);
+    }
+  }
+  async function jumpToRedo(idx) {
+    if (processing || importing || idx < 0 || idx >= H.redo.length) return;
+    let cur = captureState('');
+    const popped = [];
+    while (H.redo.length > idx) popped.push(H.redo.pop());
+    for (let i = 0; i < popped.length; i++) {
+      const st = popped[i];
+      cur.label = st.label;
+      H.undo.push(cur);
+      offloadSnapToOPFS(cur);
+      cur = st;
+    }
+    if (cur) {
+      await restore(cur);
+      disposeSnap(cur);
+      syncHistory(); haptic(8);
+      toast('Restored "' + cur.label + '"', 'ok', 1600);
+    }
   }
   function syncHistory() {
     $('#btnUndo').disabled = !H.undo.length;
     $('#btnRedo').disabled = !H.redo.length;
     if ($('#mobileRedo')) $('#mobileRedo').disabled = !H.redo.length;
-    if ($('#historyCount')) $('#historyCount').textContent = H.undo.length + ' edits';
+    if ($('#historyCount')) $('#historyCount').textContent = H.undo.length + ' edits' + (H.redo.length ? ' · ' + H.redo.length + ' redo' : '');
+    if ($('#btnHistoryQuick')) $('#btnHistoryQuick').textContent = H.undo.length ? `↺ History (${H.undo.length})` : '↺ History';
     if ($('#historyList')) {
       $('#historyList').replaceChildren();
+      if (H.redo.length) {
+        H.redo.forEach((r, rIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'hist-chip is-redo';
+          const dTxt = r.dur != null ? fmtTime(r.dur, true) : '';
+          btn.innerHTML = `<span class="hist-idx">↪</span><span class="hist-lbl">Redo: ${escHtml(r.label)}</span><span class="hist-meta">${dTxt}${r.ts ? ' · ' + r.ts : ''}</span>`;
+          btn.onclick = () => jumpToRedo(rIdx);
+          $('#historyList').append(btn);
+        });
+      }
+      if (hasAudio) {
+        const live = document.createElement('div');
+        live.className = 'hist-chip is-current';
+        const lastLbl = H.undo.length ? ('After ' + H.undo[H.undo.length - 1].label) : 'Original loaded audio';
+        live.innerHTML = `<span class="hist-idx">●</span><span class="hist-lbl">${escHtml(lastLbl)} (Current)</span><span class="hist-meta">${fmtTime(dur(), true)}</span>`;
+        $('#historyList').append(live);
+      }
       [...H.undo].reverse().forEach((h, revIdx) => {
         const idx = H.undo.length - 1 - revIdx;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'hist-chip';
         const dTxt = h.dur != null ? fmtTime(h.dur, true) : '';
-        btn.innerHTML = `<span class="hist-idx">${idx + 1}</span><span class="hist-lbl">${h.label}</span><span class="hist-meta">${dTxt}${h.ts ? ' · ' + h.ts : ''}</span>`;
+        btn.innerHTML = `<span class="hist-idx">${idx + 1}</span><span class="hist-lbl">Undo: ${escHtml(h.label)}</span><span class="hist-meta">${dTxt}${h.ts ? ' · ' + h.ts : ''}</span>`;
         btn.onclick = () => jumpToHistory(idx);
         $('#historyList').append(btn);
       });
-      if (!H.undo.length) $('#historyList').innerHTML = '<p class="hint">Your edit snapshots will appear here. Tap any snapshot to jump back.</p>';
+      if (!H.undo.length && !H.redo.length) {
+        const hint = document.createElement('p');
+        hint.className = 'hint';
+        hint.textContent = 'Your edit snapshots will appear here. Tap any snapshot to jump back.';
+        $('#historyList').append(hint);
+      }
     }
   }
 
@@ -24471,9 +24624,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       _slDisplayProg = 0;
       _slAutoCap = null;
       _slProg = null;
+      activeCancelHook = null;
     } else {
       _slMsg = txt || 'Preparing';
       _slAutoCap = meta && meta.autoCap != null ? clamp(meta.autoCap, 0, 1) : null;
+      if (meta && typeof meta.onCancel === 'function') activeCancelHook = meta.onCancel;
       if (prog != null) {
         const nextP = clamp(prog, 0, 1);
         if (_slTargetProg == null || nextP <= 0.1 || nextP < _slDisplayProg - 0.15) _slDisplayProg = nextP;
@@ -24485,11 +24640,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         _slProg = null;
       }
     }
+    syncCancelButtons();
     const el = $('#busy');
     el.classList.toggle('on', !!on);
     document.body.classList.toggle('is-busy', !!on);
     $('#editor').setAttribute('aria-busy', !!on);
-    const useModalLoader = !!on && (importing || !hasAudio || (_loaderMeta && _loaderMeta.modal));
+    const useModalLoader = !!on && (importing || !hasAudio || prog != null || (_loaderMeta && _loaderMeta.modal));
     const sl = $('#studioLoader');
     if (sl) {
       sl.hidden = !useModalLoader;
@@ -24504,7 +24660,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           $('#slFile').hidden = !fn;
           $('#slFile').textContent = fn;
         }
-        const activeStep = _loaderMeta && _loaderMeta.step != null ? _loaderMeta.step : (/read|load/i.test(msg) ? 0 : (/decod|analys|stems|render/i.test(msg) ? 1 : 2));
+        const activeStep = _loaderMeta && _loaderMeta.step != null ? _loaderMeta.step : (/read|load/i.test(msg) ? 0 : (/decod|analys|stems|render|export|encod/i.test(msg) ? 1 : 2));
         if ($('#slPhaseTag')) $('#slPhaseTag').textContent = ['AUDIO', 'HARMONIC', 'STUDIO'][activeStep] || 'SONORA';
         if ($('#slMood')) {
           const moods = [
@@ -24553,8 +24709,14 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         try { await restore(before); } catch (_) {}
         disposeSnap(before);
       }
-      H.redo = previousRedo; syncHistory(); haptic([16, 30, 16]);
-      toast(label + ' failed: ' + e.message, 'err', 4200);
+      H.redo = previousRedo; syncHistory();
+      if (e && e._cancelled) {
+        haptic(6);
+        toast(label + ' cancelled', 'info', 2000);
+      } else {
+        haptic([16, 30, 16]);
+        toast(label + ' failed: ' + e.message, 'err', 4200);
+      }
     } finally {
       processing = false; busy(false);
       if (was) play();
@@ -24571,12 +24733,27 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     baseDirty = fxDirty = true;
     syncSelectionUI();
   }
+  function syncAutoXfadeUI() {
+    const on = !$('#cutXfadeEnable') || $('#cutXfadeEnable').checked;
+    const ms = Math.round(val('#cutXfadeMs') || 25);
+    const btn = $('#btnAutoXfadeToggle');
+    if (btn) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? `✂ Auto-Crossfade: ${ms}ms` : '✂ Auto-Crossfade: Off';
+    }
+  }
   function doTrim() {
     const [a, b] = selRange();
     if (b - a < 2) return toast('Select a region first', 'info');
+    const xfOn = !$('#cutXfadeEnable') || $('#cutXfadeEnable').checked;
     edit('Trim', async () => {
       Markers.list = Markers.list.filter(m => m.t >= a/S.rate && m.t <= b/S.rate).map(m => ({...m,t:m.t-a/S.rate}));
       S.data = D.trim(S.data, [a, b]);
+      if (xfOn && S.data[0].length > 64) {
+        const microMs = Math.min(8, (S.data[0].length / S.rate) * 200);
+        D.fade(S.data, S.rate, [0, S.data[0].length], microMs, 'cos', 'in');
+        D.fade(S.data, S.rate, [0, S.data[0].length], microMs, 'cos', 'out');
+      }
       Sel.a = 0; Sel.b = S.data[0].length;
       P.t = 0;
     });
@@ -25120,7 +25297,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const label = mode === '4stem' ? 'Smart 4-Stem Separation' : 'Smart 2-Stem Separation';
     if (dest === 'vocals' || dest === 'instrumental') {
       await edit(label, async () => {
-        const res = await runTask({ act: 'stemSplit', data: S.data, rate: S.rate, opts: { mode: '2stem', strength: focus } }, 'Separating vocals & instrumental…');
+        const res = await runTask(
+          { act: 'stemSplit', data: S.data, rate: S.rate, opts: { mode: '2stem', strength: focus } },
+          (p) => busy(true, 'Separating vocals & instrumental', p, { modal: true, hideSteps: true })
+        );
         S.data = dest === 'vocals' ? res.vocals : res.instrumental;
       }, 'Separating stems');
       toast(dest === 'vocals' ? 'Track 1 replaced with isolated vocals' : 'Track 1 replaced with instrumental', 'ok', 2200);
@@ -25129,7 +25309,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     // Non-destructive Multitrack Stem Split: T1 = Vocals, T2 = Instrumental/Drums, T3 = Bass & Other
     let splitRes = null;
     await edit(label + ' (Multitrack)', async () => {
-      splitRes = await runTask({ act: 'stemSplit', data: S.data, rate: S.rate, opts: { mode, strength: focus } }, mode === '4stem' ? 'Splitting Vocals / Drums / Bass / Other…' : 'Separating Vocals & Instrumental…');
+      const msg = mode === '4stem' ? 'Splitting Vocals / Drums / Bass / Other' : 'Separating Vocals & Instrumental';
+      splitRes = await runTask(
+        { act: 'stemSplit', data: S.data, rate: S.rate, opts: { mode, strength: focus } },
+        (p) => busy(true, msg, p, { modal: true, hideSteps: true })
+      );
       if (!splitRes || !splitRes.vocals) throw new Error('Stem separation produced no output');
       S.data = splitRes.vocals;
       S.name = (S.name || 'Track').replace(/\s*\(Vocals\)$/i, '') + ' (Vocals)';
@@ -25199,7 +25383,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         S.data = D.vocalTools(S.data, [a, b], S.rate, mode, strength);
       } else {
         const slice = S.data.map((ch) => ch.slice(a, b));
-        const res = await runTask({ act: 'stemSplit', data: slice, rate: S.rate, opts: { mode: '2stem', strength } }, label + '…');
+        const res = await runTask(
+          { act: 'stemSplit', data: slice, rate: S.rate, opts: { mode: '2stem', strength } },
+          (p) => busy(true, label, p, { modal: true, hideSteps: true })
+        );
         const rep = mode === 'isolate' ? res.vocals : res.instrumental;
         const out = S.data.map((ch) => ch.slice());
         for (let i = 0; i < rep[0].length && a + i < out[0].length; i++) out[0][a + i] = rep[0][i];
@@ -25462,14 +25649,57 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     drawCurve(MatchEQ.refBands, '#ff9f0a', 1.8, true);
     if (MatchEQ.trackBands) drawCurve(scaledDelta, '#30d158', 2.0, false);
   }
+  function findQuietestNoiseWindow(winSec = 0.45) {
+    if (!hasAudio || !S.data || !S.data[0]) return { start: 0, len: 2048, rmsDb: -60 };
+    const ch = S.data[0], total = ch.length;
+    const win = clamp(Math.round(winSec * S.rate), 2048, Math.max(2048, Math.floor(total * 0.5)));
+    const hop = Math.max(256, Math.round(0.05 * S.rate));
+    let bestStart = 0, bestEnergy = Infinity, fallbackStart = 0, fallbackEnergy = Infinity;
+    for (let s = 0; s + win <= total; s += hop) {
+      let e = 0;
+      for (let i = s; i < s + win; i += 4) { const v = ch[i]; e += v * v; }
+      const meanE = e / Math.max(1, Math.ceil(win / 4));
+      if (meanE < fallbackEnergy) { fallbackEnergy = meanE; fallbackStart = s; }
+      if (meanE > 1e-10 && meanE < bestEnergy) { bestEnergy = meanE; bestStart = s; }
+    }
+    const chosenStart = isFinite(bestEnergy) ? bestStart : fallbackStart;
+    const chosenE = isFinite(bestEnergy) ? bestEnergy : fallbackEnergy;
+    const rmsDb = Math.max(-96, 10 * Math.log10(Math.max(1e-10, chosenE)));
+    return { start: chosenStart, len: Math.min(win, total - chosenStart), rmsDb };
+  }
+  async function autoDetectNoiseFloor(silentMode) {
+    if (!hasAudio) return null;
+    if (!silentMode && processing) return null;
+    const ownLock = !silentMode;
+    if (ownLock) { processing = true; pausePlay(); busy(true, 'Scanning quietest room-tone floor'); }
+    try {
+      const w = findQuietestNoiseWindow(0.45);
+      const p = await runTask({ act: 'profile', data: cloneData(S.data), start: w.start, len: w.len, fftSize: 2048 });
+      S.noiseProfile = Float32Array.from(p);
+      const tTxt = fmtTime(w.start / S.rate, true);
+      const dbTxt = w.rmsDb.toFixed(1) + ' dBFS';
+      if ($('#fxRoomStatus')) $('#fxRoomStatus').textContent = `Auto ${dbTxt} @ ${tTxt}`;
+      if (!silentMode) {
+        Sel.a = w.start; Sel.b = w.start + w.len;
+        syncSelectionUI(); baseDirty = fxDirty = true;
+        toast(`Noise floor detected (${dbTxt} @ ${tTxt})`, 'ok', 2400);
+      }
+      return S.noiseProfile;
+    } catch (e) {
+      if (!silentMode) toast('Auto-detect failed: ' + e.message, 'err');
+      return null;
+    } finally {
+      if (ownLock) { processing = false; busy(false); }
+    }
+  }
   function doDenoise() {
     const [a, b] = effRange();
     edit('Denoise', async () => {
       const opts = { amount: val('#fxDnAmt'), floor: val('#fxDnFloor') / 100, smooth: val('#fxDnSmooth') / 100, fftSize: 2048 };
       let seg = S.data.map((ch) => ch.slice(a, b));
       if (!S.noiseProfile) {
-        const p0 = await runTask({ act: 'profile', data: cloneData(S.data), start: a, len: Math.min(b - a, Math.round(0.5 * S.rate)), fftSize: 2048 });
-        opts.profile = Array.from(p0);
+        const prof = await autoDetectNoiseFloor(true);
+        opts.profile = prof ? Array.from(prof) : Array.from(await runTask({ act: 'profile', data: cloneData(S.data), start: a, len: Math.min(b - a, Math.round(0.5 * S.rate)), fftSize: 2048 }));
       } else opts.profile = Array.from(S.noiseProfile);
       const out = await runTask({ act: 'denoise', data: cloneData(seg), rate: S.rate, opts }, (p) => busy(true, 'Denoise', p));
       S.data = splice(a, b, out);
@@ -25560,9 +25790,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   function doPaste() {
     if (!S.clipboard) return;
     const at = Math.round(P.t * S.rate);
+    const xfMs = (!$('#cutXfadeEnable') || $('#cutXfadeEnable').checked) ? (val('#cutXfadeMs') || 25) : 0;
     edit('Paste', async () => {
       let clip = S.clipboard.data;
       if (S.clipboard.rate !== S.rate) clip = D.resample(clip, S.clipboard.rate, S.rate, 4);
+      const xfS = xfMs > 0 ? Math.min(Math.round((xfMs / 1000) * S.rate), Math.floor(clip[0].length / 4)) : 0;
       const out = [];
       for (let c = 0; c < S.data.length; c++) {
         const orig = S.data[c];
@@ -25571,6 +25803,21 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         buf.set(orig.subarray(0, at), 0);
         buf.set(ins, at);
         buf.set(orig.subarray(at), at + ins.length);
+        if (xfS > 2) {
+          for (let i = 0; i < xfS; i++) {
+            const gIn = Math.sin((i / xfS) * Math.PI * 0.5);
+            const gOut = Math.cos((i / xfS) * Math.PI * 0.5);
+            if (at > 0 && at + i < buf.length) {
+              const prevS = orig[Math.max(0, at - xfS + i)] || 0;
+              buf[at + i] = prevS * gOut + buf[at + i] * gIn;
+            }
+            const rIdx = at + ins.length - xfS + i;
+            if (at < orig.length && rIdx >= 0 && rIdx < buf.length) {
+              const nextS = orig[Math.min(orig.length - 1, at + i)] || 0;
+              buf[rIdx] = buf[rIdx] * gOut + nextS * gIn;
+            }
+          }
+        }
         out.push(buf);
       }
       shiftMarkers(at,at,clip[0].length);
@@ -26770,20 +27017,20 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             c.fillText(`T2 · ${cl.name}${cl.mute ? ' (M)' : ''}`, cx0 + 8, t2y0 + 10.5, pillW - 8);
           }
           c.restore();
-          if (cw >= 22) {
+          if (cw >= 24) {
             for (const [edgeX, edgeMode] of [[cx0, 't2ClipTrimL'], [cx1, 't2ClipTrimR']]) {
               if (edgeX < -8 || edgeX > canvasW + 8) continue;
               const hot = drag && drag.mode === edgeMode && drag.clipIdx === i;
               c.fillStyle = hot ? '#ffffff' : '#7ef2a3';
-              roundRect(c, edgeX - 2, t2y0 + 7, 4, Math.max(10, t2h - 14), 2);
+              roundRect(c, edgeX - 2, t2y0 + 11, 4, Math.max(9, t2h - 15), 2);
               c.fill();
             }
-            for (const [fx, fadeMode] of [[cx0 + fiPx, 't2ClipFadeIn'], [cx1 - foPx, 't2ClipFadeOut']]) {
+            for (const [fx, fadeMode] of [[cx0 + Math.max(7, fiPx), 't2ClipFadeIn'], [cx1 - Math.max(7, foPx), 't2ClipFadeOut']]) {
               if (fx < -8 || fx > canvasW + 8) continue;
               const hot = drag && drag.mode === fadeMode && drag.clipIdx === i;
               c.fillStyle = hot ? '#ffffff' : '#7ef2a3';
               c.strokeStyle = '#08090d'; c.lineWidth = 1.4;
-              c.beginPath(); c.arc(fx, t2y0 + 4.5, hot ? 5.2 : 3.8, 0, TAU); c.fill(); c.stroke();
+              c.beginPath(); c.arc(fx, t2y0 + 5, hot ? 5.4 : 4, 0, TAU); c.fill(); c.stroke();
             }
           }
         }
@@ -26811,11 +27058,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             if (edgeX < -10 || edgeX > canvasW + 10) continue;
             const isHot = drag && drag.mode === activeEdge;
             c.fillStyle = isHot ? '#ffffff' : '#7ef2a3';
-            roundRect(c, edgeX - 2.5, t2y0 + 8, 5, Math.max(12, t2h - 16), 2.5);
+            roundRect(c, edgeX - 2.5, t2y0 + 11, 5, Math.max(10, t2h - 16), 2.5);
             c.fill();
           }
           // Top-corner Fade-In / Fade-Out dots
-          for (const [fx, activeFade] of [[t2x0 + fiPx, 't2FadeIn'], [t2x1 - foPx, 't2FadeOut']]) {
+          for (const [fx, activeFade] of [[t2x0 + Math.max(7, fiPx), 't2FadeIn'], [t2x1 - Math.max(7, foPx), 't2FadeOut']]) {
             if (fx < -10 || fx > canvasW + 10) continue;
             const isHot = drag && drag.mode === activeFade;
             c.fillStyle = isHot ? '#ffffff' : '#7ef2a3';
@@ -26905,20 +27152,20 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         c.restore();
 
         // Trim edge grips + Fade dots
-        if (rw >= 22) {
+        if (rw >= 24) {
           for (const [edgeX, edgeMode] of [[rx0, 'regTrimL'], [rx1, 'regTrimR']]) {
             if (edgeX < -8 || edgeX > canvasW + 8) continue;
             const hot = drag && drag.mode === edgeMode && drag.regIdx === i;
             c.fillStyle = hot ? '#ffffff' : '#7ce2ff';
-            roundRect(c, edgeX - 2, ry + Math.round(rh * 0.22), 4, Math.max(12, Math.round(rh * 0.56)), 2);
+            roundRect(c, edgeX - 2, ry + Math.round(rh * 0.24), 4, Math.max(12, Math.round(rh * 0.56)), 2);
             c.fill();
           }
-          for (const [fx, fadeMode] of [[rx0 + fiPx, 'regFadeIn'], [rx1 - foPx, 'regFadeOut']]) {
+          for (const [fx, fadeMode] of [[rx0 + Math.max(7, fiPx), 'regFadeIn'], [rx1 - Math.max(7, foPx), 'regFadeOut']]) {
             if (fx < -8 || fx > canvasW + 8) continue;
             const hot = drag && drag.mode === fadeMode && drag.regIdx === i;
             c.fillStyle = hot ? '#ffffff' : '#7ce2ff';
             c.strokeStyle = '#08090d'; c.lineWidth = 1.4;
-            c.beginPath(); c.arc(fx, ry + 5, hot ? 5.4 : 3.9, 0, TAU); c.fill(); c.stroke();
+            c.beginPath(); c.arc(fx, ry + 5, hot ? 5.6 : 4.2, 0, TAU); c.fill(); c.stroke();
           }
         }
       }
@@ -27050,20 +27297,20 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         }
         c.restore();
         // Trim edge grips + Fade dots outside clip
-        if (sw >= 22) {
+        if (sw >= 24) {
           for (const [edgeX, edgeMode] of [[sx0, 'stemTrimL'], [sx1, 'stemTrimR']]) {
             if (edgeX < -8 || edgeX > canvasW + 8) continue;
             const hot = drag && drag.mode === edgeMode && drag.stemIdx === i;
             c.fillStyle = hot ? '#ffffff' : '#e6b8ff';
-            roundRect(c, edgeX - 2, sy + 7, 4, Math.max(10, sh - 14), 2);
+            roundRect(c, edgeX - 2, sy + 11, 4, Math.max(9, sh - 15), 2);
             c.fill();
           }
-          for (const [fx, fadeMode] of [[sx0 + fiPx, 'stemFadeIn'], [sx1 - foPx, 'stemFadeOut']]) {
+          for (const [fx, fadeMode] of [[sx0 + Math.max(7, fiPx), 'stemFadeIn'], [sx1 - Math.max(7, foPx), 'stemFadeOut']]) {
             if (fx < -8 || fx > canvasW + 8) continue;
             const hot = drag && drag.mode === fadeMode && drag.stemIdx === i;
             c.fillStyle = hot ? '#ffffff' : '#e6b8ff';
             c.strokeStyle = '#08090d'; c.lineWidth = 1.4;
-            c.beginPath(); c.arc(fx, sy + 4.5, hot ? 5.2 : 3.8, 0, TAU); c.fill(); c.stroke();
+            c.beginPath(); c.arc(fx, sy + 5, hot ? 5.4 : 4, 0, TAU); c.fill(); c.stroke();
           }
         }
       }
@@ -27284,44 +27531,122 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       }
     }
 
-    // Touch / Precision Magnifier Loupe when dragging selection handles or scrubbing
+    // Touch / Precision Magnifier Bubble when dragging selection handles or scrubbing
     if (drag && (drag.mode === 'a' || drag.mode === 'b' || (drag.mode === 'scrub' && drag.moved))) {
+      const isEdge = drag.mode === 'a' || drag.mode === 'b';
       const sample = drag.mode === 'a' ? Sel.a : drag.mode === 'b' ? Sel.b : Math.round(P.t * S.rate);
       const lx = drag.mode === 'scrub' ? px : tToX(sample / S.rate);
-      const lw = 156, lh = 52;
+      const lw = isEdge ? 184 : 164, lh = isEdge ? 66 : 54;
       const bx = clamp(lx - lw / 2, 8, Math.max(8, canvasW - lw - 8));
-      const by = top + 6;
+      const fingerY = drag.py != null ? drag.py : (top + h * 0.5);
+      const fingerPad = drag.isTouch ? 56 : 32;
+      const placeBelow = (fingerY - lh - fingerPad) < 4;
+      const by = placeBelow
+        ? clamp(fingerY + (drag.isTouch ? 42 : 24), 4, Math.max(4, canvasH - lh - 6))
+        : clamp(fingerY - lh - fingerPad, 4, Math.max(4, canvasH - lh - 6));
+
+      const isAligned = drag.mode === 'a' ? edgeAligned.a : (drag.mode === 'b' ? edgeAligned.b : (edgeAligned.a || edgeAligned.b));
+      const accent = isAligned ? '#30d158' : (drag.mode === 'scrub' ? '#ff453a' : '#64d2ff');
+      const borderCol = isAligned ? 'rgba(48,209,88,.82)' : (drag.mode === 'scrub' ? 'rgba(255,69,58,.78)' : 'rgba(100,210,255,.82)');
+
       c.save();
-      c.fillStyle = 'rgba(14, 15, 22, .94)';
-      c.strokeStyle = drag.mode === 'scrub' ? 'rgba(255,69,58,.75)' : 'rgba(100,210,255,.75)';
-      c.lineWidth = 1.25;
-      roundRect(c, bx, by, lw, lh, 9); c.fill(); c.stroke();
+      c.shadowColor = 'rgba(0,0,0,.65)';
+      c.shadowBlur = 18;
+      c.shadowOffsetY = 6;
+      c.fillStyle = 'rgba(12, 14, 22, .95)';
+      c.strokeStyle = borderCol;
+      c.lineWidth = 1.4;
+      roundRect(c, bx, by, lw, lh, 12); c.fill();
+      c.shadowBlur = 0; c.shadowOffsetY = 0;
+      c.stroke();
+
+      // Pointer caret toward the active handle / finger
+      const tipX = clamp(lx, bx + 14, bx + lw - 14);
+      c.fillStyle = 'rgba(12, 14, 22, .95)';
+      c.beginPath();
+      if (placeBelow) {
+        c.moveTo(tipX - 6, by + 0.5); c.lineTo(tipX, by - 6); c.lineTo(tipX + 6, by + 0.5);
+      } else {
+        c.moveTo(tipX - 6, by + lh - 0.5); c.lineTo(tipX, by + lh + 6); c.lineTo(tipX + 6, by + lh - 0.5);
+      }
+      c.closePath(); c.fill();
+      c.strokeStyle = borderCol; c.lineWidth = 1.25;
+      c.beginPath();
+      if (placeBelow) {
+        c.moveTo(tipX - 6, by); c.lineTo(tipX, by - 6); c.lineTo(tipX + 6, by);
+      } else {
+        c.moveTo(tipX - 6, by + lh); c.lineTo(tipX, by + lh + 6); c.lineTo(tipX + 6, by + lh);
+      }
+      c.stroke();
       c.restore();
 
       const ch = S.data[0];
-      const halfS = Math.max(32, Math.round(0.08 * S.rate));
-      const waveTop = by + 18, waveH = lh - 22, midY = waveTop + waveH / 2;
-      c.strokeStyle = 'rgba(255,255,255,.1)';
-      c.beginPath(); c.moveTo(bx + 6, midY); c.lineTo(bx + lw - 6, midY); c.stroke();
-      c.strokeStyle = drag.mode === 'scrub' ? '#ff453a' : '#64d2ff';
-      c.lineWidth = 1.2;
+      const halfS = Math.max(24, Math.round((isEdge ? 0.045 : 0.08) * S.rate));
+      const waveTop = by + 22, waveH = lh - 27, midY = waveTop + waveH / 2;
+      c.strokeStyle = 'rgba(255,255,255,.12)';
+      c.lineWidth = 1;
+      c.beginPath(); c.moveTo(bx + 8, midY); c.lineTo(bx + lw - 8, midY); c.stroke();
+
+      const innerW = lw - 16;
+      // Filled high-precision waveform envelope inside loupe
+      c.save();
+      c.fillStyle = isAligned ? 'rgba(48,209,88,.22)' : (drag.mode === 'scrub' ? 'rgba(255,69,58,.20)' : 'rgba(100,210,255,.22)');
       c.beginPath();
-      const innerW = lw - 12;
+      c.moveTo(bx + 8, midY);
       for (let i = 0; i <= innerW; i += 2) {
         const sIdx = Math.round(sample - halfS + (i / innerW) * (halfS * 2));
         const v = (sIdx >= 0 && sIdx < ch.length) ? ch[sIdx] : 0;
         const y = midY - v * (waveH * 0.45);
-        i === 0 ? c.moveTo(bx + 6 + i, y) : c.lineTo(bx + 6 + i, y);
+        c.lineTo(bx + 8 + i, y);
+      }
+      c.lineTo(bx + 8 + innerW, midY);
+      c.closePath(); c.fill();
+
+      c.strokeStyle = accent;
+      c.lineWidth = 1.4;
+      c.beginPath();
+      for (let i = 0; i <= innerW; i += 2) {
+        const sIdx = Math.round(sample - halfS + (i / innerW) * (halfS * 2));
+        const v = (sIdx >= 0 && sIdx < ch.length) ? ch[sIdx] : 0;
+        const y = midY - v * (waveH * 0.45);
+        i === 0 ? c.moveTo(bx + 8 + i, y) : c.lineTo(bx + 8 + i, y);
       }
       c.stroke();
+      c.restore();
+
       const cx = bx + lw / 2;
-      c.strokeStyle = '#fff'; c.lineWidth = 1.4;
-      c.beginPath(); c.moveTo(cx, waveTop); c.lineTo(cx, by + lh - 4); c.stroke();
-      c.fillStyle = '#f4f4f7';
-      c.font = '600 10.5px ui-monospace, monospace';
-      c.textAlign = 'center'; c.textBaseline = 'top';
-      const tag = drag.mode === 'a' ? (edgeAligned.a ? '= PLAYHEAD ' : 'IN ') : drag.mode === 'b' ? (edgeAligned.b ? '= PLAYHEAD ' : 'OUT ') : (edgeAligned.a ? '= IN ' : edgeAligned.b ? '= OUT ' : '');
-      c.fillText(tag + fmtTime(sample / S.rate), cx, by + 4);
+      c.strokeStyle = '#ffffff'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(cx, waveTop - 1); c.lineTo(cx, by + lh - 5); c.stroke();
+
+      // Highlight center sample crossing dot
+      const centerAmp = (sample >= 0 && sample < ch.length) ? ch[sample] : 0;
+      const isZeroCross = isEdge && Math.abs(centerAmp) < 0.025;
+      c.fillStyle = isZeroCross ? '#30d158' : '#ffffff';
+      c.beginPath(); c.arc(cx, midY - centerAmp * (waveH * 0.45), 2.5, 0, TAU); c.fill();
+
+      // Header row inside magnifier bubble: Tag + exact timestamp + Zero-X pill
+      c.font = '700 10.5px ui-monospace, monospace';
+      c.textBaseline = 'top';
+      const tag = drag.mode === 'a' ? (edgeAligned.a ? '= PLAY' : 'IN') : drag.mode === 'b' ? (edgeAligned.b ? '= PLAY' : 'OUT') : (edgeAligned.a ? '= IN' : edgeAligned.b ? '= OUT' : 'PLAY');
+      const timeStr = fmtTime(sample / S.rate, true);
+      if (isEdge) {
+        c.fillStyle = accent;
+        c.textAlign = 'left';
+        c.fillText(tag, bx + 10, by + 5);
+        c.fillStyle = '#f4f4f7';
+        c.textAlign = 'center';
+        c.fillText(timeStr, cx + 2, by + 5);
+        if (isZeroCross || P.snap) {
+          c.fillStyle = isZeroCross ? '#30d158' : 'rgba(255,255,255,.45)';
+          c.font = '700 8.5px -apple-system, sans-serif';
+          c.textAlign = 'right';
+          c.fillText(isZeroCross ? 'ZERO-X' : 'SNAP', bx + lw - 9, by + 6);
+        }
+      } else {
+        c.fillStyle = '#f4f4f7';
+        c.textAlign = 'center';
+        c.fillText((tag ? tag + ' ' : '') + timeStr, cx, by + 5);
+      }
       c.textAlign = 'left';
     }
   }
@@ -27483,10 +27808,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (x < sx0 - 10 || x > Math.max(sx0 + 18, sx1 + 10)) continue;
       const fiPx = Math.min((sx1 - sx0) * 0.48, Math.max(0, (st.fadeInMs || 0) / 1000) * V.pps);
       const foPx = Math.min((sx1 - sx0) * 0.48, Math.max(0, (st.fadeOutMs || 0) / 1000) * V.pps);
-      if (y <= sy + 14 && Math.abs(x - (sx0 + fiPx)) <= 10 && sx1 - sx0 >= 22) return { mode: 'stemFadeIn', stemIdx: i };
-      if (y <= sy + 14 && Math.abs(x - (sx1 - foPx)) <= 10 && sx1 - sx0 >= 22) return { mode: 'stemFadeOut', stemIdx: i };
-      if (Math.abs(x - sx0) <= 9 && sx1 - sx0 >= 22) return { mode: 'stemTrimL', stemIdx: i };
-      if (Math.abs(x - sx1) <= 9 && sx1 - sx0 >= 22) return { mode: 'stemTrimR', stemIdx: i };
+      const fiX = sx0 + Math.max(7, fiPx), foX = sx1 - Math.max(7, foPx);
+      if (y <= sy + 15 && sx1 - sx0 >= 24) {
+        if (Math.abs(x - fiX) <= 12 && x >= sx0 + 3) return { mode: 'stemFadeIn', stemIdx: i };
+        if (Math.abs(x - foX) <= 12 && x <= sx1 - 3) return { mode: 'stemFadeOut', stemIdx: i };
+      }
+      if (Math.abs(x - sx0) <= 12 && sx1 - sx0 >= 24) return { mode: 'stemTrimL', stemIdx: i };
+      if (Math.abs(x - sx1) <= 12 && sx1 - sx0 >= 24) return { mode: 'stemTrimR', stemIdx: i };
       return { mode: 'stem', stemIdx: i };
     }
     return null;
@@ -27500,14 +27828,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const cl = Layer.clips[i];
         const { playDur } = layerClipTrimmedSpan(cl);
         const cx0 = tToX(cl.offsetSec), cx1 = tToX(cl.offsetSec + playDur);
-        if (x < cx0 - 10 || x > Math.max(cx0 + 18, cx1 + 10)) continue;
+        if (x < cx0 - 12 || x > Math.max(cx0 + 18, cx1 + 12)) continue;
         const cw = cx1 - cx0;
         const fiPx = Math.min(cw * 0.48, Math.max(0, (cl.fadeInMs || 0) / 1000) * V.pps);
         const foPx = Math.min(cw * 0.48, Math.max(0, (cl.fadeOutMs || 0) / 1000) * V.pps);
-        if (y <= t2y0 + 16 && Math.abs(x - (cx0 + fiPx)) <= 11 && cw >= 22) return { mode: 't2ClipFadeIn', clipIdx: i };
-        if (y <= t2y0 + 16 && Math.abs(x - (cx1 - foPx)) <= 11 && cw >= 22) return { mode: 't2ClipFadeOut', clipIdx: i };
-        if (Math.abs(x - cx0) <= 10 && cw >= 22) return { mode: 't2ClipTrimL', clipIdx: i };
-        if (Math.abs(x - cx1) <= 10 && cw >= 22) return { mode: 't2ClipTrimR', clipIdx: i };
+        const fiX = cx0 + Math.max(7, fiPx), foX = cx1 - Math.max(7, foPx);
+        if (y <= t2y0 + 16 && cw >= 24) {
+          if (Math.abs(x - fiX) <= 12 && x >= cx0 + 3) return { mode: 't2ClipFadeIn', clipIdx: i };
+          if (Math.abs(x - foX) <= 12 && x <= cx1 - 3) return { mode: 't2ClipFadeOut', clipIdx: i };
+        }
+        if (Math.abs(x - cx0) <= 12 && cw >= 24) return { mode: 't2ClipTrimL', clipIdx: i };
+        if (Math.abs(x - cx1) <= 12 && cw >= 24) return { mode: 't2ClipTrimR', clipIdx: i };
         return { mode: 't2ClipMove', clipIdx: i };
       }
       return null;
@@ -27520,10 +27851,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const t2y0 = lanes.t2Top + 2;
       const fiPx = Math.min((t2x1 - t2x0) * 0.48, Math.max(0, (Layer.fadeInMs || 0) / 1000) * V.pps);
       const foPx = Math.min((t2x1 - t2x0) * 0.48, Math.max(0, (Layer.fadeOutMs || 0) / 1000) * V.pps);
-      if (y <= t2y0 + 15 && Math.abs(x - (t2x0 + fiPx)) <= 11 && t2x1 - t2x0 >= 24) return { mode: 't2FadeIn', clipIdx: -1 };
-      if (y <= t2y0 + 15 && Math.abs(x - (t2x1 - foPx)) <= 11 && t2x1 - t2x0 >= 24) return { mode: 't2FadeOut', clipIdx: -1 };
-      if (Math.abs(x - t2x0) <= 10 && t2x1 - t2x0 >= 24) return { mode: 't2TrimL', clipIdx: -1 };
-      if (Math.abs(x - t2x1) <= 10 && t2x1 - t2x0 >= 24) return { mode: 't2TrimR', clipIdx: -1 };
+      const fiX = t2x0 + Math.max(7, fiPx), foX = t2x1 - Math.max(7, foPx);
+      if (y <= t2y0 + 16 && t2x1 - t2x0 >= 24) {
+        if (Math.abs(x - fiX) <= 12 && x >= t2x0 + 3) return { mode: 't2FadeIn', clipIdx: -1 };
+        if (Math.abs(x - foX) <= 12 && x <= t2x1 - 3) return { mode: 't2FadeOut', clipIdx: -1 };
+      }
+      if (Math.abs(x - t2x0) <= 12 && t2x1 - t2x0 >= 24) return { mode: 't2TrimL', clipIdx: -1 };
+      if (Math.abs(x - t2x1) <= 12 && t2x1 - t2x0 >= 24) return { mode: 't2TrimR', clipIdx: -1 };
     }
     return { mode: 't2', clipIdx: -1 };
   }
@@ -27536,14 +27870,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const rg = Regions.list[i];
       const { playDur } = regionTrimmedSpan(rg);
       const rx0 = tToX(rg.offsetSec), rx1 = tToX(rg.offsetSec + playDur);
-      if (x < rx0 - 10 || x > Math.max(rx0 + 18, rx1 + 10)) continue;
+      if (x < rx0 - 12 || x > Math.max(rx0 + 18, rx1 + 12)) continue;
       const rw = rx1 - rx0;
       const fiPx = Math.min(rw * 0.48, Math.max(0, (rg.fadeInMs || 0) / 1000) * V.pps);
       const foPx = Math.min(rw * 0.48, Math.max(0, (rg.fadeOutMs || 0) / 1000) * V.pps);
-      if (y <= ry + 16 && Math.abs(x - (rx0 + fiPx)) <= 11 && rw >= 22) return { mode: 'regFadeIn', regIdx: i };
-      if (y <= ry + 16 && Math.abs(x - (rx1 - foPx)) <= 11 && rw >= 22) return { mode: 'regFadeOut', regIdx: i };
-      if (Math.abs(x - rx0) <= 10 && rw >= 22) return { mode: 'regTrimL', regIdx: i };
-      if (Math.abs(x - rx1) <= 10 && rw >= 22) return { mode: 'regTrimR', regIdx: i };
+      const fiX = rx0 + Math.max(7, fiPx), foX = rx1 - Math.max(7, foPx);
+      if (y <= ry + 16 && rw >= 24) {
+        if (Math.abs(x - fiX) <= 12 && x >= rx0 + 3) return { mode: 'regFadeIn', regIdx: i };
+        if (Math.abs(x - foX) <= 12 && x <= rx1 - 3) return { mode: 'regFadeOut', regIdx: i };
+      }
+      if (Math.abs(x - rx0) <= 12 && rw >= 24) return { mode: 'regTrimL', regIdx: i };
+      if (Math.abs(x - rx1) <= 12 && rw >= 24) return { mode: 'regTrimR', regIdx: i };
       if (y <= ry + 22 || Regions.clipEdit) return { mode: 'regMove', regIdx: i };
     }
     return null;
@@ -27828,7 +28165,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
       haptic(6); fxDirty = true; return;
     }
-    drag = { mode, id: e.pointerId, sx: p.x, sy: p.y, a, b, t0: xToT(p.x), moved: false, lastCoincide: null };
+    drag = { mode, id: e.pointerId, sx: p.x, sy: p.y, px: p.x, py: p.y, isTouch: e.pointerType === 'touch', a, b, t0: xToT(p.x), moved: false, lastCoincide: null };
     if (mode === 'scrub') { P.t = clamp(xToT(p.x), 0, totalDur()); fxDirty = true; updateTimecode(); }
     if (mode !== 'scrub') haptic(6);
     clearLongPressTimer();
@@ -27879,6 +28216,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     if (!drag || drag.id !== e.pointerId) return;
     const p = canvasXY(e);
+    drag.px = p.x; drag.py = p.y;
     if (Math.abs(p.x - drag.sx) > 8 || Math.abs(p.y - (drag.sy || p.y)) > 8) clearLongPressTimer();
     if (Math.abs(p.x - drag.sx) > 2 || Math.abs(p.y - (drag.sy || p.y)) > 2) drag.moved = true;
     const t = xToT(p.x);
@@ -28724,7 +29062,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         <div><div class="range-row"><label for="fxDnFloor">Floor</label><output id="fxDnFloorOut">3%</output></div><input type="range" id="fxDnFloor" min="1" max="30" step="1" value="3"></div>
         <div><div class="range-row"><label for="fxDnSmooth">Smooth</label><output id="fxDnSmoothOut">40%</output></div><input type="range" id="fxDnSmooth" min="0" max="90" step="5" value="40"></div>
       </div>
-      <div class="btn-row"><button class="btn sm" data-act="profile">Capture profile</button><button class="btn sm" data-act="denoise">Denoise</button></div>
+      <div class="btn-row">
+        <button class="btn sm accent" data-act="autoNoise" title="Automatically find the quietest room-tone segment across the track">Auto-detect noise floor</button>
+        <button class="btn sm" data-act="profile">Capture selection</button>
+        <button class="btn sm" data-act="denoise">Denoise</button>
+      </div>
       <div class="divider"></div>
       <div><div class="range-row"><label for="fxDeRevAmt">Spectral De-Reverb (echo tail suppressor)</label><output id="fxDeRevAmtOut">45%</output></div><input type="range" id="fxDeRevAmt" min="5" max="90" step="5" value="45"></div>
       <button class="btn sm wide" data-act="dereverb">Apply De-Reverb</button>
@@ -29002,10 +29344,28 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   const EXPORT_HTML = `
   <div class="ex-hero-card">
     <div class="ex-hero-top">
-      <span class="eyebrow">Selected Section</span>
+      <span class="eyebrow" id="exRangeEyebrow">Selection · Master Mix</span>
       <b id="exRangeTxt">0:00.00 – 0:00.00</b>
     </div>
     <div class="ex-hero-est" id="exEst">—</div>
+  </div>
+  <div class="ex-scope-deck">
+    <div class="ex-scope-row">
+      <span>Range</span>
+      <div class="ex-seg cols-2" id="exRangeSeg" role="group" aria-label="Export range">
+        <button type="button" data-exrange="sel" aria-pressed="true">Selection</button>
+        <button type="button" data-exrange="full" aria-pressed="false">Full Project</button>
+      </div>
+    </div>
+    <div class="ex-scope-row">
+      <span>Source Track</span>
+      <div class="ex-seg cols-4" id="exSourceSeg" role="group" aria-label="Export track source">
+        <button type="button" data-exsrc="mix" aria-pressed="true">Master Mix</button>
+        <button type="button" data-exsrc="t1" aria-pressed="false">Track 1</button>
+        <button type="button" data-exsrc="t2" aria-pressed="false" disabled>Track 2</button>
+        <button type="button" data-exsrc="t3" aria-pressed="false" disabled>Track 3</button>
+      </div>
+    </div>
   </div>
   <div class="export-presets" role="group" aria-label="Export presets">
     <button type="button" data-export-preset="quality"><b>Lossless WAV</b><span>24-bit · Original Hz</span></button>
@@ -29203,6 +29563,44 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     return out;
   }
 
+  async function encodeMp3BytesAsync(data, rate, br, meta, cover, onProg) {
+    if (data.length > 2) data = D.toStereo(D.mixChannels(data));
+    const nch = Math.min(2, data.length);
+    if (typeof lamejs === 'undefined') throw new Error('MP3 encoder not available — choose WAV');
+    const enc = new lamejs.Mp3Encoder(nch, rate, br);
+    const frames = data[0].length, block = 1152;
+    const L = data[0], R = data[Math.min(1, data.length - 1)];
+    const l = new Int16Array(block), r = new Int16Array(block);
+    const id3 = encodeId3v2(meta, cover);
+    const parts = []; let total = id3.length;
+    if (id3.length) parts.push(id3);
+    let blkIdx = 0;
+    for (let i = 0; i < frames; i += block) {
+      const n = Math.min(block, frames - i);
+      for (let j = 0; j < n; j++) {
+        const vl = L[i + j] < -1 ? -1 : L[i + j] > 1 ? 1 : L[i + j];
+        l[j] = vl < 0 ? Math.max(-32768, Math.round(vl * 32768)) : Math.min(32767, Math.round(vl * 32767));
+        if (nch > 1) {
+          const vr = R[i + j] < -1 ? -1 : R[i + j] > 1 ? 1 : R[i + j];
+          r[j] = vr < 0 ? Math.max(-32768, Math.round(vr * 32768)) : Math.min(32767, Math.round(vr * 32767));
+        }
+      }
+      const mp3 = nch > 1 ? enc.encodeBuffer(l.subarray(0, n), r.subarray(0, n)) : enc.encodeBuffer(l.subarray(0, n));
+      if (mp3 && mp3.length) { parts.push(new Uint8Array(mp3)); total += mp3.length; }
+      blkIdx++;
+      if ((blkIdx & 63) === 0) {
+        if (onProg) onProg(i / frames);
+        await yieldUI();
+      }
+    }
+    const end = enc.flush();
+    if (end && end.length) { parts.push(new Uint8Array(end)); total += end.length; }
+    const out = new Uint8Array(total);
+    let o = 0;
+    for (const part of parts) { out.set(part, o); o += part.length; }
+    return out;
+  }
+
   function currentExportMeta() {
     const m = S.meta || {};
     return {
@@ -29220,7 +29618,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (!Markers.list.length) return toast('Add markers or run Detect Beats first', 'info');
     if (processing || importing) return;
     processing = true; pausePlay();
-    busy(true, 'Exporting chapters');
+    const mySeq = cancelSeq;
+    const checkCancel = () => { if (cancelSeq !== mySeq) throw makeCancelError(); };
+    busy(true, 'Exporting chapters', 0.04, { modal: true, hideSteps: true, onCancel: () => {} });
     try {
       const pts = [0];
       for (const m of Markers.list) {
@@ -29234,26 +29634,36 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const entries = [];
       const total = pts.length - 1;
       for (let idx = 0; idx < total; idx++) {
-        busy(true, `Rendering chapter ${idx + 1}/${total}`);
+        checkCancel();
+        busy(true, `Rendering chapter ${idx + 1}/${total}`, idx / Math.max(1, total), { modal: true, hideSteps: true });
         const a = Math.round(pts[idx] * S.rate), b = Math.round(pts[idx + 1] * S.rate);
         if (b - a < 64) continue;
         let seg = ($('#exIncludeStudio') && $('#exIncludeStudio').checked && (Layer.active || Stems.clips.length || Regions.list.length)) ? renderMixedRange(a, b) : S.data.map((ch) => ch.slice(a, b));
         if ($('#exIncludeStudio') && $('#exIncludeStudio').checked && liveFxDirty()) seg = await renderLiveFxOffline(seg, S.rate, a / S.rate);
+        checkCancel();
         if (rate !== S.rate) seg = await runTask({ act: 'resample', data: cloneData(seg), rate: S.rate, to: rate });
+        checkCancel();
         const mObj = Markers.list[idx - 1];
         const chTitle = (idx === 0 ? 'Intro' : (mObj && mObj.name) || ('Chapter ' + (idx + 1)));
         const meta = Object.assign({}, baseMeta, { title: chTitle, track: (idx + 1) + '/' + total });
         const bytes = format === 'mp3'
-          ? encodeMp3Bytes(seg, rate, br, meta, CoverArt)
+          ? await encodeMp3BytesAsync(seg, rate, br, meta, CoverArt, () => checkCancel())
           : await runTask({ act: 'wav', data: cloneData(seg), rate, bits: parseInt($('#exBits').value, 10), meta });
+        checkCancel();
         const fname = String(idx + 1).padStart(2, '0') + '_' + sanitizeName(chTitle) + '.' + format;
         entries.push({ name: fname, data: bytes });
         await yieldUI();
       }
+      busy(true, 'Packaging chapters ZIP', 0.96, { modal: true, hideSteps: true });
       const zipBytes = buildZip(entries);
+      checkCancel();
+      busy(true, 'Chapters exported', 1, { modal: true, hideSteps: true });
       downloadBlob(new Blob([zipBytes], { type: 'application/zip' }), baseName + '-chapters.zip');
       toast(`Exported ${entries.length} chapters (.zip · ${fmtBytes(zipBytes.length)})`, 'ok', 3400);
-    } catch (e) { toast('Chapter export failed: ' + e.message, 'err', 4200); }
+    } catch (e) {
+      if (e && e._cancelled) toast('Chapter export cancelled', 'info', 2000);
+      else toast('Chapter export failed: ' + e.message, 'err', 4200);
+    }
     finally { processing = false; busy(false); }
   }
 
@@ -29942,6 +30352,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     if (typeof renderT2ClipList === 'function') renderT2ClipList();
     if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
+    if (typeof syncExportScopeUI === 'function') syncExportScopeUI();
     if ($('#exStudioWrap')) $('#exStudioWrap').hidden = !hasStudioEdits;
     renderRackList();
     renderCompList();
@@ -30583,6 +30994,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if ($('#t3Mute')) $('#t3Mute').classList.toggle('is-m', Stems.mute);
     if (!Stems.clips.length) {
       host.innerHTML = '<p class="empty-note">Drop jingles, SFX stings, or vocal ad-libs here and place them anywhere on the timeline.</p>';
+      if (typeof syncExportScopeUI === 'function') syncExportScopeUI();
       return;
     }
     host.innerHTML = '';
@@ -31185,6 +31597,45 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     baseDirty = fxDirty = true; scheduleSave();
     if (P.playing) { P.t = curTime(); play(); }
   }
+  function reorderActiveClip(dir) {
+    const trk = activeClipTrack();
+    let list = null, idx = 0, spanFn = null;
+    if (trk === 't2') {
+      ensureLayerClips();
+      list = Layer.clips;
+      idx = getSelectedLayerClipIndex();
+      spanFn = layerClipTrimmedSpan;
+    } else if (trk === 't3') {
+      list = Stems.clips;
+      idx = getSelectedStemIndex();
+      spanFn = stemTrimmedSpan;
+    } else {
+      list = Regions.list;
+      idx = getSelectedRegionIndex();
+      spanFn = regionTrimmedSpan;
+    }
+    if (!list || list.length < 2) return toast('Need at least 2 clips to reorder', 'info');
+    list.sort((a, b) => a.offsetSec - b.offsetSec);
+    const selId = trk === 't2' ? Layer.selectedId : (trk === 't3' ? Stems.selectedId : Regions.selectedId);
+    const curIdx = Math.max(0, list.findIndex((c) => c.id === selId));
+    const nxtIdx = curIdx + (dir < 0 ? -1 : 1);
+    if (nxtIdx < 0 || nxtIdx >= list.length) return toast(dir < 0 ? 'Already at the start' : 'Already at the end', 'info', 1400);
+    const a = list[Math.min(curIdx, nxtIdx)], b = list[Math.max(curIdx, nxtIdx)];
+    const start0 = a.offsetSec;
+    const durA = spanFn(a).playDur, durB = spanFn(b).playDur;
+    const gap = Math.max(0, b.offsetSec - (a.offsetSec + durA));
+    list[Math.min(curIdx, nxtIdx)] = b;
+    list[Math.max(curIdx, nxtIdx)] = a;
+    b.offsetSec = Number(start0.toFixed(3));
+    a.offsetSec = Number((start0 + durB + gap).toFixed(3));
+    clampView();
+    if (trk === 't1') renderRegionList();
+    if (trk === 't3') renderStemList();
+    renderLayersUI(); syncRegionQuickBar();
+    baseDirty = fxDirty = true; scheduleSave();
+    if (P.playing) { P.t = curTime(); play(); }
+    haptic(7);
+  }
   function jumpCutToClips() {
     if (!hasAudio) return;
     const candidates = Sil.list.length ? Sil.list : findSilences();
@@ -31240,6 +31691,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         <div class="region-card-h">
           <b></b>
           <span>${fmtTime(durS, true)}${rg.mute ? ' · MUTE' : ''}</span>
+          <button type="button" class="btn icon sm ghost" data-ract="moveL" data-idx="${idx}" title="Move clip earlier" aria-label="Move clip earlier">◀</button>
+          <button type="button" class="btn icon sm ghost" data-ract="moveR" data-idx="${idx}" title="Move clip later" aria-label="Move clip later">▶</button>
           <button type="button" class="btn icon sm ghost" data-ract="mute" data-idx="${idx}" aria-label="Mute clip">${rg.mute ? 'M' : '🔊'}</button>
           <button type="button" class="btn icon sm ghost" data-ract="del" data-idx="${idx}" aria-label="Delete region">×</button>
         </div>
@@ -31946,6 +32399,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       else if (trk === 't3') splitT3AtPlayhead();
       else splitAtPlayheadRegion();
     });
+    if ($('#btnRqMoveL')) $('#btnRqMoveL').addEventListener('click', () => reorderActiveClip(-1));
+    if ($('#btnRqMoveR')) $('#btnRqMoveR').addEventListener('click', () => reorderActiveClip(1));
     if ($('#btnRqFade')) $('#btnRqFade').addEventListener('click', () => {
       const trk = activeClipTrack();
       if (trk === 't2') crossfadeT2Clips(80);
@@ -32008,6 +32463,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const b = e.target.closest('[data-ract]');
         if (!b) return;
         const idx = Number(b.dataset.idx);
+        if ((b.dataset.ract === 'moveL' || b.dataset.ract === 'moveR') && Regions.list[idx]) {
+          Regions.selectedId = Regions.list[idx].id;
+          ClipSel.track = 't1';
+          reorderActiveClip(b.dataset.ract === 'moveL' ? -1 : 1);
+          return;
+        }
         if (b.dataset.ract === 'mute' && Regions.list[idx]) {
           Regions.list[idx].mute = !Regions.list[idx].mute;
           renderRegionList(); baseDirty = fxDirty = true; scheduleSave();
@@ -32062,7 +32523,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const map = {
         gain: doGain, fadeIn: () => doFade('in'), fadeOut: () => doFade('out'), dc: doDC,
         normalize: doNormalize, podcastMaster: doPodcastAutoMaster, eq: doEq, eqReset: resetEq, reverb: doReverb,
-        stretch: doStretch, pitch: doPitch, formant: doFormant, profile: captureProfile, denoise: doDenoise,
+        stretch: doStretch, pitch: doPitch, formant: doFormant, autoNoise: () => autoDetectNoiseFloor(false), profile: captureProfile, denoise: doDenoise,
         compress: doCompress, deess: doDeEss, scanClip: doScanClip, declip: doDeclip, scanDeclick: doScanDeclick, declick: doDeclick, dereverb: doDereverb, capRoom: captureProfile, fillRoom: doFillRoomTone, patchSilence: doPatchSilentGaps,
         mono: doMono, stereo: doStereo, keepL: () => doKeepChannel(0), keepR: () => doKeepChannel(1), swapLR: doSwapLR, stereoShape: doStereoShape,
         vocRemove: () => doVocalTool('remove'), vocIsolate: () => doVocalTool('isolate'), creativeFx: doCreativeFx, mix: doMix,
@@ -32816,7 +33277,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             syncMixNodes(); renderLayersUI();
             toast(`Added "${lbl}" on Track 2 @ ${fmtTime(offSec, true)}`, 'ok', 2800);
           } catch (err) {
-            toast('Vocal Double failed: ' + err.message, 'err', 3400);
+            if (err && err._cancelled) toast('Vocal Double cancelled', 'info', 2000);
+            else toast('Vocal Double failed: ' + err.message, 'err', 3400);
           } finally { processing = false; busy(false); }
         } else {
           await edit('Stereo Vocal Double', async () => {
@@ -33034,6 +33496,102 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
 
   /* --------------------------------------------------------------- export */
+  const ExportScope = { range: 'sel', source: 'mix' };
+
+  function hasTrack2Audio() {
+    return !!(Layer.active && (Layer.data || (Layer.clips && Layer.clips.length)));
+  }
+  function hasTrack3Audio() {
+    return !!(Stems.clips && Stems.clips.length);
+  }
+  function exportScopeRange() {
+    if (!hasAudio || !S.data || !S.data[0]) return [0, 0];
+    if (ExportScope.range === 'sel') return selRange();
+    if (ExportScope.source === 't1' && !Regions.list.length) return [0, S.data[0].length];
+    return [0, Math.max(S.data[0].length, Math.round(totalDur() * S.rate))];
+  }
+  function syncExportScopeUI() {
+    const t2Ok = hasTrack2Audio();
+    const t3Ok = hasTrack3Audio();
+    if (ExportScope.source === 't2' && !t2Ok) ExportScope.source = 'mix';
+    if (ExportScope.source === 't3' && !t3Ok) ExportScope.source = 'mix';
+    $$('#exRangeSeg [data-exrange]').forEach((b) => {
+      b.setAttribute('aria-pressed', b.dataset.exrange === ExportScope.range ? 'true' : 'false');
+    });
+    $$('#exSourceSeg [data-exsrc]').forEach((b) => {
+      const s = b.dataset.exsrc;
+      if (s === 't2') b.disabled = !t2Ok;
+      if (s === 't3') b.disabled = !t3Ok;
+      b.setAttribute('aria-pressed', s === ExportScope.source ? 'true' : 'false');
+    });
+    const rangeLbl = ExportScope.range === 'full' ? 'Full Project' : 'Selection';
+    const srcLbl = { mix: 'Master Mix', t1: 'Track 1', t2: 'Track 2', t3: 'Track 3 Stems' }[ExportScope.source] || 'Master Mix';
+    if ($('#exRangeEyebrow')) $('#exRangeEyebrow').textContent = `${rangeLbl} · ${srcLbl}`;
+    if ($('#exStudioWrap')) {
+      const showStudio = (ExportScope.source === 'mix' || ExportScope.source === 't1')
+        && (hasTrack2Audio() || hasTrack3Audio() || Regions.list.length > 0 || liveFxDirty());
+      $('#exStudioWrap').hidden = !showStudio;
+    }
+    const btn = $('#btnExport');
+    if (btn) {
+      const txt = ExportScope.source === 'mix'
+        ? (ExportScope.range === 'full' ? 'Export Full Project' : 'Export Selected Audio')
+        : `Export ${srcLbl} (${rangeLbl})`;
+      const svg = btn.querySelector('svg');
+      btn.textContent = txt;
+      if (svg) btn.prepend(svg);
+    }
+    estimateSize();
+  }
+  async function renderExportAudioData(a, b, source, useStudio) {
+    if (source === 't1') {
+      let data;
+      if (Regions.list.length) {
+        const len = Math.max(1, b - a);
+        const out = Array.from({ length: S.data.length }, () => new Float32Array(len));
+        renderRegionsInto(a, b, out, 1);
+        data = out;
+      } else {
+        data = S.data.map((ch) => {
+          const out = new Float32Array(Math.max(1, b - a));
+          if (a < ch.length) out.set(ch.subarray(a, Math.min(b, ch.length)), 0);
+          return out;
+        });
+      }
+      if (useStudio && liveFxDirty()) data = await renderLiveFxOffline(data, S.rate, a / S.rate);
+      return data;
+    }
+    if (source === 't2' || source === 't3') {
+      const prev = {
+        mm: MainMix.mute, ms: MainMix.solo,
+        lm: Layer.mute, ls: Layer.solo,
+        sm: Stems.mute, ss: Stems.solo,
+      };
+      try {
+        MainMix.solo = false; Layer.solo = false; Stems.solo = false;
+        MainMix.mute = true;
+        Layer.mute = source !== 't2';
+        Stems.mute = source !== 't3';
+        return renderMixedRange(a, b);
+      } finally {
+        MainMix.mute = prev.mm; MainMix.solo = prev.ms;
+        Layer.mute = prev.lm; Layer.solo = prev.ls;
+        Stems.mute = prev.sm; Stems.solo = prev.ss;
+      }
+    }
+    let data = (useStudio && (Layer.active || Stems.clips.length || Regions.list.length))
+      ? renderMixedRange(a, b)
+      : S.data.map((ch) => {
+        const out = new Float32Array(Math.max(1, b - a));
+        if (a < ch.length) out.set(ch.subarray(a, Math.min(b, ch.length)), 0);
+        return out;
+      });
+    if (useStudio && liveFxDirty()) {
+      data = await renderLiveFxOffline(data, S.rate, a / S.rate);
+    }
+    return data;
+  }
+
   function bindExport() {
     const fmt = $('#exFormat');
     if (Prefs.defExport && fmt.querySelector(`option[value="${Prefs.defExport}"]`)) fmt.value = Prefs.defExport;
@@ -33060,6 +33618,24 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (fmt.value === 'flac' && $('#exBits').value === '32') $('#exBits').value = '24';
       estimateSize();
     };
+    if ($('#exRangeSeg')) {
+      $('#exRangeSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-exrange]');
+        if (!b) return;
+        ExportScope.range = b.dataset.exrange;
+        haptic(5);
+        syncExportScopeUI();
+      });
+    }
+    if ($('#exSourceSeg')) {
+      $('#exSourceSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-exsrc]');
+        if (!b || b.disabled) return;
+        ExportScope.source = b.dataset.exsrc;
+        haptic(5);
+        syncExportScopeUI();
+      });
+    }
     fmt.addEventListener('change', sync);
     $('#exBits').addEventListener('change', estimateSize);
     $('#exBr').addEventListener('change', estimateSize);
@@ -33067,6 +33643,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     $('#btnExport').addEventListener('click', () => doExport(false));
     if ($('#btnExportStemsZip')) $('#btnExportStemsZip').addEventListener('click', exportStemsZip);
     sync();
+    syncExportScopeUI();
   }
   function exportSettings() {
     const fmt = $('#exFormat').value;
@@ -33094,15 +33671,16 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const fmt = $('#exFormat').value;
     const isLossless = fmt === 'wav' || fmt === 'flac';
     const {rate, br, channels} = exportSettings();
-    const [a, b] = selRange();
-    const secs = (b - a) / S.rate;
+    const [a, b] = exportScopeRange();
+    const secs = Math.max(0, (b - a) / S.rate);
     if ($('#exRangeTxt')) $('#exRangeTxt').textContent = fmtTime(a / S.rate, true) + ' – ' + fmtTime(b / S.rate, true);
+    const estCh = (ExportScope.source === 't2' || ExportScope.source === 't3') ? 2 : channels;
     const bits = parseInt($('#exBits').value, 10);
     let bytes;
     if (!isLossless) bytes = (br * 1000 / 8) * secs;
-    else if (fmt === 'flac') bytes = secs * rate * S.data.length * ((bits === 32 ? 24 : bits) / 8) * 0.55;
-    else bytes = secs * rate * S.data.length * (bits / 8);
-    el.textContent = '≈ ' + fmtBytes(bytes) + ' · ' + fmtTime(secs, true) + ' · ' + (rate / 1000).toFixed(1) + ' kHz · ' + channels + ' ch' + (isLossless ? ' · ' + (fmt === 'flac' ? (bits === 32 ? 24 : bits) + '-bit FLAC' : (bits === 32 ? '32-bit Float' : bits + '-bit PCM')) : ' · ' + br + ' kbps');
+    else if (fmt === 'flac') bytes = secs * rate * estCh * ((bits === 32 ? 24 : bits) / 8) * 0.55;
+    else bytes = secs * rate * estCh * (bits / 8);
+    el.textContent = '≈ ' + fmtBytes(bytes) + ' · ' + fmtTime(secs, true) + ' · ' + (rate / 1000).toFixed(1) + ' kHz · ' + estCh + ' ch' + (isLossless ? ' · ' + (fmt === 'flac' ? (bits === 32 ? 24 : bits) + '-bit FLAC' : (bits === 32 ? '32-bit Float' : bits + '-bit PCM')) : ' · ' + br + ' kbps');
   }
 
   function muxAacMp4(frames, sampleRate, channels, totalSamples, ascBytes) {
@@ -33219,12 +33797,21 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const timer = setInterval(() => {
       if (onProgress) onProgress(clamp((performance.now() - t0) / totalMs, 0.05, 0.95));
     }, 150);
-    const blob = await new Promise((resolve) => {
-      recM.onstop = () => resolve(new Blob(chunks, { type: mime }));
-      s.onended = () => { setTimeout(() => { if (recM.state !== 'inactive') recM.stop(); }, 80); };
+    let aborted = false;
+    const blob = await new Promise((resolve, reject) => {
+      activeCancelHook = () => {
+        aborted = true;
+        clearInterval(timer);
+        try { s.stop(); } catch (_) {}
+        try { if (recM.state !== 'inactive') recM.stop(); } catch (_) {}
+        reject(makeCancelError());
+      };
+      recM.onstop = () => { if (!aborted) resolve(new Blob(chunks, { type: mime })); };
+      s.onended = () => { setTimeout(() => { if (!aborted && recM.state !== 'inactive') recM.stop(); }, 80); };
       recM.start(200);
       s.start();
     });
+    activeCancelHook = null;
     clearInterval(timer);
     return { bytes: new Uint8Array(await blob.arrayBuffer()), mime };
   }
@@ -33281,43 +33868,50 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   async function exportStemsZip() {
     if (!hasAudio || processing || importing) return;
     processing = true; pausePlay();
-    busy(true, 'Exporting Stems Bundle');
+    const mySeq = cancelSeq;
+    const base = sanitizeName($('#exName')?.value || S.name || 'track');
+    const checkCancel = () => { if (cancelSeq !== mySeq) throw makeCancelError(); };
+    busy(true, 'Exporting Stems Bundle', 0.04, { modal: true, hideSteps: true, name: base + '-stems.zip', onCancel: () => {} });
     try {
-      const [a, b] = selRange();
-      const base = sanitizeName($('#exName')?.value || S.name || 'track');
+      const [a, b] = exportScopeRange();
       const entries = [];
-      const mainDry = S.data.map((ch) => ch.slice(a, b));
-      entries.push({ name: '01_Main_Dry.wav', data: await runTask({ act: 'wav', data: cloneData(mainDry), rate: S.rate, bits: 24 }) });
-      if (Layer.active && Layer.data) {
-        const prevM = MainMix.mute, prevL = Layer.mute, prevS = Stems.mute;
-        MainMix.mute = true; Layer.mute = false; Stems.mute = true;
-        const t2 = renderMixedRange(a, b);
-        MainMix.mute = prevM; Layer.mute = prevL; Stems.mute = prevS;
+      const stepsTotal = 2 + (hasTrack2Audio() ? 1 : 0) + (hasTrack3Audio() ? 1 : 0);
+      let stepDone = 0;
+      const tick = (lbl) => { stepDone++; busy(true, lbl, clamp(stepDone / (stepsTotal + 0.5), 0.08, 0.94), { modal: true, hideSteps: true }); };
+
+      const mainDry = await renderExportAudioData(a, b, 't1', false);
+      checkCancel();
+      entries.push({ name: '01_Track1_Main.wav', data: await runTask({ act: 'wav', data: cloneData(mainDry), rate: S.rate, bits: 24 }) });
+      tick('Encoding Track 1 stem');
+      checkCancel();
+
+      if (hasTrack2Audio()) {
+        const t2 = await renderExportAudioData(a, b, 't2', false);
+        checkCancel();
         entries.push({ name: '02_Track2_Layer.wav', data: await runTask({ act: 'wav', data: cloneData(t2), rate: S.rate, bits: 24 }) });
+        tick('Encoding Track 2 stem');
+        checkCancel();
       }
-      if (Stems.clips.length) {
-        const len = Math.max(1, b - a), aSec = a / S.rate;
-        const stOut = [new Float32Array(len), new Float32Array(len)];
-        for (const st of Stems.clips) {
-          if (st.mute) continue;
-          const g = Math.pow(10, (st.gainDb || 0) / 20);
-          const offS = Math.round((st.offsetSec - aSec) * S.rate);
-          for (let i = 0; i < st.data[0].length; i++) {
-            const dst = offS + i;
-            if (dst < 0 || dst >= len) continue;
-            stOut[0][dst] += st.data[0][i] * g;
-            stOut[1][dst] += (st.data[1] || st.data[0])[i] * g;
-          }
-        }
-        entries.push({ name: '03_Track3_Stems.wav', data: await runTask({ act: 'wav', data: stOut, rate: S.rate, bits: 24 }) });
+      if (hasTrack3Audio()) {
+        const stOut = await renderExportAudioData(a, b, 't3', false);
+        checkCancel();
+        entries.push({ name: '03_Track3_Stems.wav', data: await runTask({ act: 'wav', data: cloneData(stOut), rate: S.rate, bits: 24 }) });
+        tick('Encoding Track 3 stems');
+        checkCancel();
       }
-      let masterMix = (Layer.active || Stems.clips.length || Regions.list.length) ? renderMixedRange(a, b) : cloneData(mainDry);
-      if (liveFxDirty()) masterMix = await renderLiveFxOffline(masterMix, S.rate, a / S.rate);
+      let masterMix = await renderExportAudioData(a, b, 'mix', true);
+      checkCancel();
       entries.push({ name: '04_Full_Master.wav', data: await runTask({ act: 'wav', data: cloneData(masterMix), rate: S.rate, bits: 24 }) });
+      busy(true, 'Packaging ZIP bundle', 0.96, { modal: true, hideSteps: true });
       const zipBytes = buildZip(entries);
+      checkCancel();
+      busy(true, 'Stems Bundle ready', 1, { modal: true, hideSteps: true });
       downloadBlob(new Blob([zipBytes], { type: 'application/zip' }), base + '-stems.zip');
       toast(`Exported ${entries.length} stems (.zip · ${fmtBytes(zipBytes.length)})`, 'ok', 3400);
-    } catch (e) { toast('Stems export failed: ' + e.message, 'err', 4200); }
+    } catch (e) {
+      if (e && e._cancelled) toast('Stems export cancelled', 'info', 2000);
+      else toast('Stems export failed: ' + e.message, 'err', 4200);
+    }
     finally { processing = false; busy(false); }
   }
   function downloadBlob(blob, filename) {
@@ -33331,7 +33925,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
   function exportSelection() {
     if (!hasAudio) return;
-    estimateSize();
+    ExportScope.range = 'sel';
+    syncExportScopeUI();
     if (window.innerWidth < 760) openSheet('Export audio', $('#exportHost'), { tab: 'export' });
     else if ($('#sideTabs')) {
       $$('#sideTabs [data-stab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.stab === 'export'));
@@ -33345,58 +33940,76 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     processing = true;
     const was = P.playing;
     pausePlay();
+    const mySeq = cancelSeq;
+    const checkCancel = () => { if (cancelSeq !== mySeq) throw makeCancelError(); };
     const format = $('#exFormat').value;
     const {rate, br, channels} = exportSettings();
-    const name = sanitizeName($('#exName').value || S.name);
+    const rawBase = sanitizeName($('#exName').value || S.name);
+    const srcSuffix = ExportScope.source === 'mix' ? '' : ('-' + ExportScope.source);
+    const name = rawBase + srcSuffix;
     const meta = currentExportMeta();
     const prog = $('#exProg');
     prog.classList.add('on');
-    const setProg = (p) => { prog.firstElementChild.style.width = Math.round(clamp(p, 0, 1) * 100) + '%'; };
-    busy(true, 'Exporting');
+    const setProg = (p, stage) => {
+      const clamped = clamp(p, 0, 1);
+      prog.firstElementChild.style.width = Math.round(clamped * 100) + '%';
+      busy(true, stage || 'Exporting audio', clamped, { modal: true, hideSteps: true, name: name + '.' + (format === 'opus' ? 'ogg' : format), onCancel: () => {} });
+    };
+    setProg(0.04, 'Rendering mix');
     try {
-      setProg(0.05);
-      const [a, b] = selRange();
+      const [a, b] = exportScopeRange();
       const useStudio = !$('#exIncludeStudio') || $('#exIncludeStudio').checked;
-      let data = (useStudio && (Layer.active || Stems.clips.length || Regions.list.length)) ? renderMixedRange(a, b) : S.data.map(ch => ch.slice(a, b));
-      if (useStudio && liveFxDirty()) {
-        data = await renderLiveFxOffline(data, S.rate, a / S.rate);
-      }
+      let data = await renderExportAudioData(a, b, ExportScope.source, useStudio);
+      checkCancel();
+      setProg(0.14, 'Preparing audio');
       if (rate !== S.rate) {
+        setProg(0.18, 'Resampling to ' + (rate / 1000).toFixed(1) + ' kHz');
         data = await runTask({ act: 'resample', data: cloneData(data), rate: S.rate, to: rate });
+        checkCancel();
       }
       let bytes, mime, ext;
       if (format === 'mp3') {
-        bytes = encodeMp3Bytes(data, rate, br, meta, CoverArt, (p) => setProg(0.1 + 0.85 * p));
+        bytes = await encodeMp3BytesAsync(data, rate, br, meta, CoverArt, (p) => { checkCancel(); setProg(0.2 + 0.78 * p, 'Encoding MP3'); });
+        checkCancel();
         mime = 'audio/mpeg'; ext = 'mp3';
       } else if (format === 'opus') {
-        const res = await encodeWebAudioRecorder(data, rate, ['audio/ogg;codecs=opus', 'audio/webm;codecs=opus', 'audio/webm'], br, (p) => setProg(0.1 + 0.85 * p));
+        const res = await encodeWebAudioRecorder(data, rate, ['audio/ogg;codecs=opus', 'audio/webm;codecs=opus', 'audio/webm'], br, (p) => { if (cancelSeq === mySeq) setProg(0.2 + 0.78 * p, 'Encoding Opus'); });
+        checkCancel();
         bytes = res.bytes; mime = res.mime; ext = res.mime.includes('ogg') ? 'ogg' : 'webm';
       } else if (format === 'm4a' || format === 'm4r') {
-        const res = await encodeAacM4aBytes(data, rate, br, (p) => setProg(0.1 + 0.85 * p));
+        const res = await encodeAacM4aBytes(data, rate, br, (p) => { checkCancel(); setProg(0.2 + 0.78 * p, 'Encoding AAC'); });
+        checkCancel();
         bytes = res.bytes; mime = format === 'm4r' ? 'audio/x-m4r' : 'audio/mp4'; ext = format;
       } else if (format === 'flac') {
         const rawBits = parseInt($('#exBits').value, 10);
         const bits = rawBits === 24 ? 24 : (rawBits === 32 ? 24 : 16);
-        bytes = await runTask({ act: 'flac', data: cloneData(data), rate, bits, meta }, (p) => setProg(0.1 + 0.85 * p));
+        bytes = await runTask({ act: 'flac', data: cloneData(data), rate, bits, meta }, (p) => setProg(0.2 + 0.78 * p, 'Encoding Lossless FLAC'));
+        checkCancel();
         mime = 'audio/flac'; ext = 'flac';
       } else {
+        setProg(0.45, 'Encoding WAV master');
         const bits = parseInt($('#exBits').value, 10);
         const id3 = encodeId3v2(meta, CoverArt);
         bytes = await runTask({ act: 'wav', data: cloneData(data), rate, bits, meta, id3: id3.length ? id3 : null });
+        checkCancel();
         mime = 'audio/wav'; ext = 'wav';
       }
-      setProg(1);
+      setProg(1, 'Export ready');
       const blob = new Blob([bytes], { type: mime });
       const fname = name + '.' + ext;
       downloadBlob(blob, fname);
       toast('Exported ' + fname + ' (' + fmtBytes(bytes.length) + ')', 'ok', 3400);
     } catch (e) {
-      toast('Export failed: ' + e.message, 'err', 5000);
-      console.error(e);
+      if (e && e._cancelled) {
+        toast('Export cancelled', 'info', 2000);
+      } else {
+        toast('Export failed: ' + e.message, 'err', 5000);
+        console.error(e);
+      }
     } finally {
       processing = false; busy(false);
       setTimeout(() => prog.classList.remove('on'), 700);
-      if (was) play();
+      if (was && cancelSeq === mySeq) play();
     }
   }
 
@@ -37459,6 +38072,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     });
     $('#btnExportTop').addEventListener('click', () => {
       if (!hasAudio) return toast('Open an audio file first', 'info');
+      syncExportScopeUI();
       if (window.innerWidth >= 760) { setSideTab('export'); $('#exName').focus(); }
       else openSheet('Export', $('#exportHost'), { tab: 'export' });
     });
@@ -37486,11 +38100,34 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       });
     }
     $('#btnLayers').addEventListener('click', openLayersPanel);
+    if ($('#btnHistoryQuick')) {
+      $('#btnHistoryQuick').addEventListener('click', () => {
+        const hp = $('#historyPanel');
+        if (!hp) return;
+        hp.open = true;
+        closeOverlays();
+        hp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        haptic(6);
+      });
+    }
     if ($('#cutXfadeMs')) {
       $('#cutXfadeMs').addEventListener('input', (e) => {
         if ($('#cutXfadeMsOut')) $('#cutXfadeMsOut').textContent = Math.round(e.target.value) + ' ms';
+        syncAutoXfadeUI();
       });
     }
+    if ($('#cutXfadeEnable')) {
+      $('#cutXfadeEnable').addEventListener('change', () => syncAutoXfadeUI());
+    }
+    if ($('#btnAutoXfadeToggle')) {
+      $('#btnAutoXfadeToggle').addEventListener('click', () => {
+        const chk = $('#cutXfadeEnable');
+        if (chk) chk.checked = !chk.checked;
+        syncAutoXfadeUI();
+        haptic(6);
+      });
+    }
+    syncAutoXfadeUI();
     if ($('#stemInput')) {
       $('#stemInput').addEventListener('change', async (e) => {
         const arr = Array.from(e.target.files || []); e.target.value = '';
@@ -37847,6 +38484,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       });
       $('#rateOut').addEventListener('click', () => { setPct(100, false); haptic(12); });
     })();
+    if ($('#btnSlCancel')) $('#btnSlCancel').addEventListener('click', () => { haptic(8); cancelActiveTasks(); });
+    if ($('#btnBusyCancel')) $('#btnBusyCancel').addEventListener('click', () => { haptic(8); cancelActiveTasks(); });
     $('#qTrim').addEventListener('click', () => { haptic(7); doTrim(); });
     $('#qDelete').addEventListener('click', () => { haptic(7); doDelete(); });
     $('#qFade').addEventListener('click', () => {
@@ -38241,6 +38880,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     });
     $('#btnTrim').addEventListener('click', doTrim);
     $('#btnDelete').addEventListener('click', doDelete);
+    if ($('#btnSplitT1Quick')) $('#btnSplitT1Quick').addEventListener('click', () => { closeOverlays(); splitAtPlayheadRegion(); haptic(6); });
     $('#btnSilence').addEventListener('click', doSilence);
     $('#btnInsertSil').addEventListener('click', doInsertSilence);
     $('#btnReverse').addEventListener('click', doReverse);
@@ -38790,5 +39430,5 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   else init();
 })();
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a629444f18217f3f',t:'MTc5NjAzNTU3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a629444f18217f3f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
