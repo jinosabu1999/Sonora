@@ -125,6 +125,7 @@ body:not(.has-audio) .topbar {
 }
 body:not(.has-audio) #btnUndo,
 body:not(.has-audio) #btnRedo,
+body:not(.has-audio) #btnClipGuard,
 body:not(.has-audio) #btnExportTop { display: none !important; }
 
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -166,6 +167,42 @@ body:not(.has-audio) #btnExportTop { display: none !important; }
 }
 .btn.prefs-btn:hover { border-color: rgba(100, 210, 255, .48); color: var(--acc); }
 .btn.prefs-btn svg { width: 22px; height: 22px; }
+.clip-guard-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 0 10px; border-radius: 999px;
+  background: rgba(48, 209, 88, .12); border: 1px solid rgba(48, 209, 88, .38);
+  color: #bdfad0; font-size: 11px; font-weight: 640; letter-spacing: -.1px;
+  cursor: pointer; white-space: nowrap; flex: none;
+  transition: background var(--fast), border-color var(--fast), color var(--fast), transform 180ms var(--spring);
+}
+.clip-guard-badge:active { transform: scale(.94); }
+.clip-guard-badge .cg-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex: none;
+  background: #30d158; box-shadow: 0 0 8px rgba(48, 209, 88, .85);
+}
+.clip-guard-badge .cg-lbl { font-size: 9.5px; letter-spacing: .55px; text-transform: uppercase; opacity: .82; }
+.clip-guard-badge b { font: 700 11px/1 ui-monospace, monospace; color: #fff; }
+.clip-guard-badge.is-off {
+  background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .16); color: var(--txt-3);
+}
+.clip-guard-badge.is-off .cg-dot { background: rgba(255, 255, 255, .32); box-shadow: none; }
+.clip-guard-badge.is-hot {
+  background: rgba(255, 159, 10, .16); border-color: rgba(255, 159, 10, .52); color: #ffe0a8;
+}
+.clip-guard-badge.is-hot .cg-dot { background: #ff9f0a; box-shadow: 0 0 8px rgba(255, 159, 10, .85); }
+.clip-guard-badge.is-clip {
+  background: rgba(255, 69, 58, .22); border-color: rgba(255, 69, 58, .75); color: #ffd4d0;
+  animation: cgPulse 950ms ease-in-out infinite alternate;
+}
+.clip-guard-badge.is-clip .cg-dot { background: #ff453a; box-shadow: 0 0 10px rgba(255, 69, 58, .95); }
+@keyframes cgPulse {
+  from { box-shadow: 0 0 0 0 rgba(255, 69, 58, .35); }
+  to { box-shadow: 0 0 14px 1px rgba(255, 69, 58, .48); }
+}
+@media (max-width: 520px) {
+  .clip-guard-badge { padding: 0 8px; gap: 5px; }
+  .clip-guard-badge .cg-lbl { display: none; }
+}
 .btn.primary {
   background: linear-gradient(180deg, #ffffff 0%, #eceef2 100%);
   color: #000000; border-color: rgba(255, 255, 255, .9); font-weight: 660;
@@ -527,6 +564,38 @@ body.is-playing .stage-deck {
 }
 #wave { display: block; width: 100%; height: clamp(185px, 27dvh, 305px); touch-action: none; cursor: crosshair; transition: height .18s ease; }
 body.has-multitrack #wave { height: clamp(258px, 38dvh, 415px); }
+.sel-pill {
+  position: absolute; z-index: 4; top: 34px; left: 50%;
+  display: flex; align-items: center; gap: 3px;
+  max-width: calc(100% - 16px); padding: 3px 5px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)), rgba(12, 15, 24, .88);
+  border: 1px solid rgba(100, 210, 255, .44);
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, .82), inset 0 1px 0 rgba(255, 255, 255, .24);
+  backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+  overflow-x: auto; scrollbar-width: none;
+  transition: opacity 140ms ease, transform 160ms var(--spring);
+}
+.sel-pill::-webkit-scrollbar { display: none; }
+.sel-pill[hidden] { display: none !important; }
+.sel-pill-dur {
+  padding: 0 7px 0 6px; font: 700 10.5px/1 ui-monospace, monospace; color: #8ee5ff;
+  border-right: 1px solid rgba(255, 255, 255, .14); white-space: nowrap; flex: none;
+}
+.sel-pill button {
+  height: 25px; padding: 0 8px; border-radius: var(--r-pill);
+  font-size: 11px; font-weight: 620; color: var(--txt); white-space: nowrap; flex: none;
+  background: rgba(255, 255, 255, .07); border: 1px solid transparent;
+  transition: background var(--fast), border-color var(--fast), transform var(--fast);
+}
+.sel-pill button:hover { background: rgba(100, 210, 255, .2); border-color: rgba(100, 210, 255, .42); }
+.sel-pill button:active { transform: scale(.96); }
+.sel-pill button.is-loop { background: rgba(100, 210, 255, .24); border-color: rgba(100, 210, 255, .55); color: #e6f9ff; }
+.sel-pill button.is-cut { color: #ff9c94; }
+.sel-pill button.is-cut:hover { background: rgba(255, 69, 58, .22); border-color: rgba(255, 69, 58, .48); }
+.sel-pill button.is-save { background: rgba(48, 209, 88, .18); color: #b8f7ca; border-color: rgba(48, 209, 88, .35); }
+.sel-pill button.sel-pill-x { width: 24px; padding: 0; background: transparent; color: var(--txt-3); font-size: 14px; line-height: 1; }
+.sel-pill button.sel-pill-x:hover { color: var(--txt); background: rgba(255, 255, 255, .1); border-color: transparent; }
 .wave-meta-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap;
   width: 100%; min-width: 0; padding: 2px 0 0;
@@ -1118,44 +1187,122 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 .metro-led.down { background: #ff453a; transform: scale(1.45); box-shadow: 0 0 12px rgba(255,69,58,.85); }
 .bpm-in { width: 64px !important; height: 30px !important; text-align: center; font: 600 12px ui-monospace, monospace; padding: 2px 6px !important; }
 .pref-grid { display: flex; flex-direction: column; gap: 11px; }
+.pref-hud {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  margin-bottom: 10px;
+}
+.pref-hud-pill {
+  display: flex; flex-direction: column; gap: 2px; padding: 7px 9px; border-radius: 13px;
+  background: linear-gradient(160deg, rgba(100, 210, 255, .09), rgba(255, 255, 255, .025));
+  border: 1px solid rgba(100, 210, 255, .20); min-width: 0;
+}
+.pref-hud-pill span {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .55px; color: var(--txt-3);
+}
+.pref-hud-pill span i {
+  width: 6px; height: 6px; border-radius: 50%; background: #30d158;
+  box-shadow: 0 0 8px rgba(48, 209, 88, .85); flex: none;
+}
+.pref-hud-pill b {
+  font: 650 11px/1.15 ui-monospace, monospace; color: #e8f8ff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .pref-card {
   display: flex; flex-direction: column; gap: 9px; padding: 12px 13px; border-radius: 17px;
   background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
 }
 .pref-tabs {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
-  padding: 4px; border-radius: 16px; background: rgba(0, 0, 0, .36);
-  border: 1px solid rgba(255, 255, 255, .1); margin-bottom: 12px;
+  padding: 4px; border-radius: 16px; background: rgba(0, 0, 0, .42);
+  border: 1px solid rgba(255, 255, 255, .11); margin-bottom: 12px;
 }
 .pref-tabs button {
-  padding: 8px 6px; border-radius: 12px; font-size: 11.5px; font-weight: 620; color: var(--txt-2);
-  transition: background var(--fast), color var(--fast), transform var(--fast);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 7px 4px; border-radius: 12px; font-size: 10.5px; font-weight: 640; color: var(--txt-2);
+  border: 1px solid transparent; min-width: 0;
+  transition: background var(--fast), color var(--fast), border-color var(--fast), transform var(--fast);
 }
+.pref-tabs button svg { width: 15px; height: 15px; opacity: .82; flex: none; }
+.pref-tabs button span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .pref-tabs button[aria-selected="true"] {
-  background: rgba(255, 255, 255, .16); color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24);
+  background: linear-gradient(180deg, rgba(100, 210, 255, .24), rgba(100, 210, 255, .10));
+  border-color: rgba(100, 210, 255, .48); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 6px 16px -8px rgba(100, 210, 255, .65);
 }
+.pref-tabs button[aria-selected="true"] svg { color: #8ee5ff; opacity: 1; }
 .pref-pane[hidden] { display: none; }
-.pref-snap-viz {
-  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px; border-radius: 15px; overflow: hidden;
-  background: radial-gradient(80% 100% at 50% 0%, rgba(100, 210, 255, .12), rgba(8, 10, 16, .84));
-  border: 1px solid rgba(100, 210, 255, .24);
+.pref-profiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pref-prof-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 8px 9px; border-radius: 13px; text-align: left;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .10); color: var(--txt);
+  transition: background var(--fast), border-color var(--fast), transform var(--fast);
 }
+.pref-prof-btn b { font-size: 11.5px; font-weight: 660; }
+.pref-prof-btn span { font-size: 9.5px; color: var(--txt-3); font-family: ui-monospace, monospace; }
+.pref-prof-btn[aria-pressed="true"] {
+  background: rgba(48, 209, 88, .14); border-color: rgba(48, 209, 88, .48); color: #eaffef;
+}
+.pref-prof-btn[aria-pressed="true"] span { color: #9effb8; }
+.pref-snap-viz {
+  position: relative; display: flex; flex-direction: column; gap: 8px;
+  padding: 12px; border-radius: 16px; overflow: hidden;
+  background: radial-gradient(80% 100% at 50% 0%, rgba(100, 210, 255, .14), rgba(8, 10, 16, .88));
+  border: 1px solid rgba(100, 210, 255, .28);
+}
+.pref-snap-viz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pref-snap-viz-top span { font-size: 10.5px; color: var(--txt-2); font-weight: 600; }
 .pref-snap-track {
-  position: relative; flex: 1; height: 34px; border-radius: 10px;
-  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08);
+  position: relative; width: 100%; height: 38px; border-radius: 11px; touch-action: none; cursor: ew-resize;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .10);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .pref-snap-halo {
-  height: 100%; background: rgba(100, 210, 255, .22); border-left: 1px dashed rgba(100, 210, 255, .6);
-  border-right: 1px dashed rgba(100, 210, 255, .6); transition: width 180ms var(--ease);
+  height: 100%; background: rgba(100, 210, 255, .22); border-left: 1px dashed rgba(100, 210, 255, .65);
+  border-right: 1px dashed rgba(100, 210, 255, .65); transition: width 180ms var(--ease); pointer-events: none;
+}
+.pref-snap-target {
+  position: absolute; top: 5px; bottom: 5px; left: 50%; width: 2px; transform: translateX(-50%);
+  background: rgba(255, 255, 255, .35); pointer-events: none;
 }
 .pref-snap-head {
-  position: absolute; top: 3px; bottom: 3px; width: 2px; border-radius: 2px;
-  background: #ff453a; box-shadow: 0 0 8px rgba(255, 69, 58, .85);
+  position: absolute; top: 3px; bottom: 3px; left: 50%; width: 4px; margin-left: -2px; border-radius: 3px;
+  background: #ff453a; box-shadow: 0 0 10px rgba(255, 69, 58, .85); pointer-events: none;
+  transition: background 120ms, box-shadow 120ms;
 }
-.pref-snap-viz.is-pulsing .pref-snap-head { background: #30d158; box-shadow: 0 0 14px #30d158; transform: scaleY(1.08); }
+.pref-snap-viz.is-pulsing .pref-snap-head,
+.pref-snap-viz.is-snapped .pref-snap-head { background: #30d158; box-shadow: 0 0 14px #30d158; transform: scaleY(1.06); }
+.pref-switch {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 2px; cursor: pointer;
+}
+.pref-switch-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pref-switch-txt b { font-size: 12.5px; font-weight: 630; color: var(--txt); }
+.pref-switch-txt span { font-size: 11px; color: var(--txt-3); line-height: 1.3; }
+.pref-switch input {
+  appearance: none; -webkit-appearance: none; position: relative; flex: none;
+  width: 42px; height: 24px; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .18);
+  transition: background var(--fast), border-color var(--fast);
+}
+.pref-switch input::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+  transition: transform 200ms var(--spring);
+}
+.pref-switch input:checked { background: rgba(48, 209, 88, .78); border-color: rgba(48, 209, 88, .95); }
+.pref-switch input:checked::after { transform: translateX(18px); }
+.pref-vault-bar {
+  width: 100%; height: 7px; border-radius: 99px; overflow: hidden;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .10);
+}
+.pref-vault-bar i {
+  display: block; height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, #64d2ff, #bf5af2);
+  transition: width 260ms var(--ease);
+}
 .pref-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .pref-pills.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pref-pills button {
@@ -1261,6 +1408,21 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 .acc-h .caret { margin-left: auto; transition: transform 300ms var(--spring), color var(--fast); color: var(--txt-3); display: grid; place-items: center; }
 .acc-h .caret svg { width: 15px; height: 15px; }
 .acc.open .acc-h .caret { transform: rotate(180deg); color: var(--txt); }
+.acc-star {
+  margin-left: auto; width: 24px; height: 24px; border-radius: 99px;
+  display: grid; place-items: center; flex: none;
+  font-size: 13px; line-height: 1; color: var(--txt-3);
+  background: transparent; border: 1px solid transparent;
+  transition: color var(--fast), background var(--fast), transform var(--fast);
+}
+.acc-star:hover { color: #ffd60a; background: rgba(255, 214, 10, .12); }
+.acc-star[aria-pressed="true"] { color: #ffd60a; text-shadow: 0 0 10px rgba(255, 214, 10, .55); }
+.acc-star:active { transform: scale(.88); }
+.acc-h .acc-star + .caret { margin-left: 2px; }
+.acc.is-jump-flash {
+  border-color: rgba(100, 210, 255, .68) !important;
+  box-shadow: 0 0 0 2px rgba(100, 210, 255, .24) inset;
+}
 .acc-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms var(--ease); }
 .acc.open .acc-b { grid-template-rows: 1fr; }
 .acc-b > div { overflow: hidden; opacity: .25; transform: translateY(-4px); transition: opacity 240ms var(--ease), transform 240ms var(--ease); }
@@ -1268,12 +1430,40 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 .acc-b .inner { padding: 2px 0 14px; display: flex; flex-direction: column; gap: 11px; }
 
 .eqcurve {
-  position: relative; height: 136px; border-radius: var(--r-md); overflow: hidden;
+  position: relative; height: 144px; border-radius: var(--r-md); overflow: hidden;
   background: radial-gradient(90% 80% at 50% 100%, rgba(100, 210, 255, .07), var(--well) 72%);
   border: 1px solid var(--rim-2); touch-action: none;
 }
 .eqcurve canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .eqcurve canvas:active { cursor: grabbing; }
+.eqcurve.is-draw canvas, .eqcurve.is-draw canvas:active { cursor: crosshair; }
+.eq-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.eq-mode-seg {
+  display: inline-flex; padding: 3px; border-radius: 999px;
+  background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .1);
+}
+.eq-mode-seg button {
+  padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 620; color: var(--txt-2);
+  transition: background var(--fast), color var(--fast);
+}
+.eq-mode-seg button[aria-pressed="true"] {
+  background: rgba(100, 210, 255, .22); color: #e8f8ff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+.eq-tilt-bar {
+  display: flex; align-items: center; gap: 8px; flex: 1; min-width: 170px;
+  padding: 5px 9px; border-radius: 12px;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .09);
+}
+.eq-tilt-bar label { font-size: 10.5px; font-weight: 640; color: var(--txt-2); white-space: nowrap; }
+.eq-tilt-bar input[type="range"] { flex: 1; min-width: 72px; margin: 0; }
+.eq-tilt-bar output { font: 650 10.5px/1 ui-monospace, monospace; color: var(--acc); min-width: 62px; text-align: right; white-space: nowrap; }
+.eq-tilt-zero {
+  padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 650;
+  color: var(--txt-3); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
+}
+.eq-tilt-zero:hover { color: #fff; background: rgba(255, 255, 255, .14); }
 .eq-readout {
   position: absolute; top: 7px; right: 8px; pointer-events: none;
   padding: 3px 8px; border-radius: 999px; font: 600 10.5px/1.2 ui-monospace, monospace;
@@ -1306,6 +1496,77 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px rgba(48, 209, 88, .7); flex: none; }
 .live-dot.off { background: var(--txt-3); box-shadow: none; }
 .fx-live-actions { display: flex; gap: 5px; flex: none; }
+
+.fx-flow-wrap {
+  display: flex; flex-direction: column; gap: 7px; padding: 10px 11px;
+  border-radius: var(--r-md); margin-bottom: 11px;
+  background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+.fx-flow-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fx-flow-head .eyebrow { margin: 0; font-size: 9.5px; letter-spacing: .5px; color: var(--txt-3); }
+.fx-flow-hint { font: 600 10.5px/1 ui-monospace, monospace; color: #8ee5ff; white-space: nowrap; }
+.fx-flow-ribbon {
+  display: flex; align-items: center; gap: 4px; overflow-x: auto; padding: 2px 1px 4px;
+  scrollbar-width: thin;
+}
+.fx-flow-node {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 7px 5px 8px; border-radius: 11px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .15);
+  color: var(--txt); cursor: grab; user-select: none;
+  transition: background var(--fast), border-color var(--fast), opacity var(--fast), transform var(--fast);
+}
+.fx-flow-node:active { cursor: grabbing; }
+.fx-flow-node.is-active {
+  background: linear-gradient(180deg, rgba(100, 210, 255, .20), rgba(100, 210, 255, .08));
+  border-color: rgba(100, 210, 255, .48);
+  box-shadow: 0 4px 14px -6px rgba(100, 210, 255, .55);
+}
+.fx-flow-node.is-bypassed { opacity: .48; border-style: dashed; }
+.fx-flow-node.is-bypassed .fx-fn-name { text-decoration: line-through; }
+.fx-flow-node.is-drop { border-color: #30d158; transform: scale(1.04); }
+.fx-fn-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--txt-3); flex: none; }
+.fx-flow-node.is-active .fx-fn-dot { background: #30d158; box-shadow: 0 0 8px rgba(48, 209, 88, .85); }
+.fx-flow-node:not(.is-bypassed):not(.is-active) .fx-fn-dot { background: rgba(100, 210, 255, .55); }
+.fx-fn-txt { display: flex; flex-direction: column; gap: 1px; text-align: left; }
+.fx-fn-name { font-size: 11px; font-weight: 660; line-height: 1.1; white-space: nowrap; }
+.fx-fn-sub { font: 500 9.5px/1.05 ui-monospace, monospace; color: var(--txt-2); white-space: nowrap; max-width: 78px; overflow: hidden; text-overflow: ellipsis; }
+.fx-fn-edit {
+  width: 19px; height: 19px; border-radius: 6px; display: grid; place-items: center;
+  font-size: 10px; color: var(--txt-2); background: rgba(0, 0, 0, .28); border: 1px solid rgba(255, 255, 255, .1);
+}
+.fx-fn-edit:hover { color: #fff; background: rgba(100, 210, 255, .28); border-color: rgba(100, 210, 255, .5); }
+.fx-flow-arrow { color: var(--txt-3); font-size: 11px; flex: none; user-select: none; opacity: .7; }
+
+.fx-fav-wrap {
+  display: flex; flex-direction: column; gap: 6px; padding: 9px 11px;
+  border-radius: var(--r-md); margin-bottom: 11px;
+  background: linear-gradient(155deg, rgba(255, 214, 10, .06), rgba(255, 255, 255, .03));
+  border: 1px solid rgba(255, 214, 10, .20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+.fx-fav-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fx-fav-head .eyebrow { margin: 0; font-size: 9.5px; letter-spacing: .5px; color: #ffe26a; }
+.fx-fav-sub { font-size: 10px; color: var(--txt-3); white-space: nowrap; }
+.fx-fav-strip {
+  display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 1px 0 3px;
+  scrollbar-width: none;
+}
+.fx-fav-strip::-webkit-scrollbar { display: none; }
+.fx-fav-chip {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  height: 28px; padding: 0 10px; border-radius: var(--r-pill);
+  font-size: 11.5px; font-weight: 620; color: var(--txt);
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  white-space: nowrap;
+  transition: background var(--fast), border-color var(--fast), transform var(--fast);
+}
+.fx-fav-chip:hover { background: rgba(100, 210, 255, .18); border-color: rgba(100, 210, 255, .44); }
+.fx-fav-chip:active { transform: scale(.96); }
+.fx-fav-chip.is-pin { border-color: rgba(255, 214, 10, .36); background: rgba(255, 214, 10, .10); }
+.fx-fav-chip.is-pin b { color: #ffd60a; font-size: 11px; line-height: 1; }
+.fx-fav-chip.is-recent b { color: #8ee5ff; font-size: 11px; line-height: 1; }
 
 .fx-starters {
   padding: 12px; border-radius: var(--r-md); margin-bottom: 11px;
@@ -1570,6 +1831,33 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
   font: 800 48px/1 ui-monospace, monospace; color: #fff;
 }
 .rec-countdown.on { display: grid; }
+.rec-stage.is-preroll {
+  border-color: rgba(255, 159, 10, .62);
+  box-shadow: 0 0 0 1px rgba(255, 159, 10, .24) inset;
+}
+.rec-stage.is-preroll .rec-prog-fill {
+  background: linear-gradient(90deg, #ffd60a, #ff9f0a);
+}
+.rec-punch-deck {
+  display: flex; flex-direction: column; gap: 7px; padding: 9px 11px; border-radius: 14px;
+  background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .10);
+}
+.rec-punch-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.rec-punch-top span { font-size: 10.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .5px; color: var(--txt-3); }
+.rec-punch-top b { font: 620 10.5px/1.2 ui-monospace, monospace; color: #ffca6b; }
+.rec-preroll-pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.rec-preroll-pills button {
+  padding: 5px 4px; border-radius: 9px; font-size: 10.5px; font-weight: 620; color: var(--txt-2);
+  background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .09);
+  transition: background var(--fast), border-color var(--fast), color var(--fast);
+}
+.rec-preroll-pills button[aria-pressed="true"] {
+  background: rgba(255, 159, 10, .18); border-color: rgba(255, 159, 10, .55); color: #ffe3ad;
+}
+.rec-punch-flags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rec-punch-flags .btn.on { background: rgba(255, 69, 58, .20); border-color: rgba(255, 69, 58, .55); color: #ffd4d0; }
 .rec-controls {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
   padding: 2px 4px;
@@ -1992,6 +2280,31 @@ body.overlay-open { overflow: hidden; }
 
 /* ------------------------------------ Multitrack, FX Rack & Comping */
 #layersHost { display: flex; flex-direction: column; gap: 11px; }
+.orbit-card {
+  display: flex; flex-direction: column; gap: 8px; padding: 11px 12px; border-radius: 18px;
+  background: linear-gradient(160deg, rgba(100, 210, 255, .09), rgba(191, 90, 242, .05) 55%, rgba(255, 255, 255, .025));
+  border: 1px solid rgba(100, 210, 255, .26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.orbit-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.orbit-head .eyebrow { display: block; margin: 0; color: #9de4ff; }
+.orbit-sub { display: block; font-size: 10.5px; color: var(--txt-2); margin-top: 2px; font-family: ui-monospace, monospace; }
+.orbit-head-act { display: flex; gap: 5px; flex: none; }
+.orbit-head-act .btn { min-height: 26px; padding: 0 9px; font-size: 10.5px; }
+.orbit-stage-wrap {
+  position: relative; border-radius: 14px; overflow: hidden;
+  background: radial-gradient(circle at 50% 92%, rgba(100, 210, 255, .14), rgba(6, 8, 15, .92) 72%);
+  border: 1px solid rgba(255, 255, 255, .11);
+}
+#stageOrbitCanvas { display: block; width: 100%; height: 170px; touch-action: none; cursor: grab; }
+#stageOrbitCanvas.is-dragging { cursor: grabbing; }
+.orbit-legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--txt-2); }
+.orb-tag { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.orb-tag[hidden] { display: none; }
+.orb-tag i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.orb-tag.is-t1 i { background: #64d2ff; box-shadow: 0 0 8px rgba(100, 210, 255, .8); }
+.orb-tag.is-t2 i { background: #bf5af2; box-shadow: 0 0 8px rgba(191, 90, 242, .8); }
+.orb-tag.is-t3 i { background: #30d158; box-shadow: 0 0 8px rgba(48, 209, 88, .8); }
 .track-card {
   display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 18px;
   background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .1);
@@ -2295,11 +2608,12 @@ body.midi-learn-active [data-midi-target].midi-armed {
 
     <div class="spacer"></div>
 
+    <button type="button" class="clip-guard-badge is-armed" id="btnClipGuard" title="4× Oversampled True-Peak Meter &amp; -1.0 dBTP Clip Guard · Tap to toggle Guard / Clear Clip" aria-pressed="true"><i class="cg-dot"></i><span class="cg-lbl">GUARD</span><b id="cgPeakOut">-∞ dBTP</b></button>
     <button class="btn icon sm" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="btn icon sm desktop-only" id="btnRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
     <button class="btn sm ghost desktop-only" id="btnOpen" title="Open audio file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl">Open</span></button>
     <button class="btn icon sm ghost desktop-only" id="btnCmd" title="Command palette (Ctrl+K)" aria-label="Commands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></button>
-    <button class="btn icon prefs-btn" id="btnPrefs" title="Studio Settings &amp; Haptics" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="10" y2="7"/><line x1="14" y1="7" x2="20" y2="7"/><circle cx="12" cy="7" r="2.2"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="19" y1="12" x2="20" y2="12"/><circle cx="17" cy="12" r="2.2"/><line x1="4" y1="17" x2="6" y2="17"/><line x1="10" y1="17" x2="20" y2="17"/><circle cx="8" cy="17" r="2.2"/></svg></button>
+    <button class="btn icon prefs-btn" id="btnPrefs" title="Studio Settings &amp; Audio I/O" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="10" y2="7"/><line x1="14" y1="7" x2="20" y2="7"/><circle cx="12" cy="7" r="2.2"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="19" y1="12" x2="20" y2="12"/><circle cx="17" cy="12" r="2.2"/><line x1="4" y1="17" x2="6" y2="17"/><line x1="10" y1="17" x2="20" y2="17"/><circle cx="8" cy="17" r="2.2"/></svg></button>
     <button class="btn icon sm ghost desktop-only" id="btnHelp" title="Keyboard shortcuts (?)" aria-label="Shortcuts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.8-.9 1.4v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></svg></button>
     <button class="btn sm primary" id="btnExportTop" title="Export audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m8 10.5 4 4 4-4"/><path d="M4 20h16"/></svg><span class="lbl">Export</span></button>
   </header>
@@ -2405,6 +2719,15 @@ body.midi-learn-active [data-midi-target].midi-armed {
 
         <div class="wave-wrap" id="waveWrap">
           <canvas id="wave" aria-label="Audio waveform"></canvas>
+          <div class="sel-pill" id="selActionPill" hidden role="toolbar" aria-label="Selection quick actions">
+            <span class="sel-pill-dur" id="selPillDur">0.00s</span>
+            <button type="button" id="spLoop" title="Loop selection">Loop</button>
+            <button type="button" id="spDel" class="is-cut" title="Delete selection with Auto-Crossfade">Cut</button>
+            <button type="button" id="spTrim" title="Keep only selection">Keep</button>
+            <button type="button" id="spDenoise" title="Denoise selection (auto noise floor)">Denoise</button>
+            <button type="button" id="spExport" class="is-save" title="Save selected clip">Save</button>
+            <button type="button" class="sel-pill-x" id="spClose" title="Hide quick bar" aria-label="Dismiss">×</button>
+          </div>
           <div class="busy" id="busy"><div class="box"><div class="sl-bars"><i></i><i></i><i></i><i></i><i></i></div><p id="busyTxt">Processing…</p><button type="button" class="sl-cancel-btn" id="btnBusyCancel" hidden>Cancel</button></div></div>
         </div>
 
@@ -2895,6 +3218,23 @@ body.midi-learn-active [data-midi-target].midi-armed {
         </div>
         <div class="rec-anchor-row" id="recAnchorRow" role="group" aria-label="Recording section anchor"></div>
       </div>
+      <div class="rec-punch-deck" id="recPunchDeck" hidden>
+        <div class="rec-punch-top">
+          <span>Pre-Roll &amp; Auto-Punch</span>
+          <b id="recPunchInfo">Pre-roll 2s → Punch In</b>
+        </div>
+        <div class="rec-preroll-pills" id="recPreRollPills" role="group" aria-label="Pre-roll duration">
+          <button type="button" data-preroll="off" aria-pressed="false">Off</button>
+          <button type="button" data-preroll="1s" aria-pressed="false">1s</button>
+          <button type="button" data-preroll="2s" aria-pressed="true">2s</button>
+          <button type="button" data-preroll="4s" aria-pressed="false">4s</button>
+          <button type="button" data-preroll="1bar" aria-pressed="false">1 Bar</button>
+        </div>
+        <div class="rec-punch-flags">
+          <button type="button" class="btn sm" id="recAutoPunchBtn" aria-pressed="false" title="Automatically punch in at Selection IN and stop at Selection OUT">Auto-Punch [IN→OUT]</button>
+          <button type="button" class="btn sm on" id="recPreClickBtn" aria-pressed="true" title="Play metronome click cue during Pre-Roll">Pre-Roll Click</button>
+        </div>
+      </div>
     </div>
 
     <div class="rec-stage" id="recStage">
@@ -2954,6 +3294,7 @@ body.midi-learn-active [data-midi-target].midi-armed {
       </div>
       <div class="rec-review-act">
         <button type="button" class="btn primary" id="recApplyBtn">Open in Editor</button>
+        <button type="button" class="btn accent" id="recPunchReplaceBtn" hidden title="Splice take cleanly into Selection IN→OUT on Track 1 with 15 ms crossfade">Punch Replace [IN→OUT]</button>
       </div>
     </div>
 
@@ -3047,7 +3388,7 @@ body.midi-learn-active [data-midi-target].midi-armed {
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="panel-h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.8-.9 1.4v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></svg></span>
+  <div class="panel-h"><span class="ic" id="modalIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.8-.9 1.4v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></svg></span>
     <h2 id="modalTitle">Shortcuts</h2><div class="spacer"></div>
     <button class="btn icon sm ghost" id="modalClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
@@ -18995,6 +19336,204 @@ lamejs();
     }
     return data;
   }
+
+  /* ------------------------------ De-Plosive (P/B) & Transparent Breath Tamer */
+  function deplosive(data, sel, sampleRate, opts) {
+    const o = opts || {};
+    const fs = sampleRate || 44100;
+    const [s, e] = sel || [0, data[0].length];
+    const len = Math.max(0, e - s);
+    if (len < 16) return { data, count: 0 };
+    const cutoffHz = clamp(o.cutoffHz || 135, 70, 220);
+    const maxCutDb = clamp(o.reductionDb == null ? 14 : o.reductionDb, 2, 26);
+    const sens = clamp(o.sensitivity == null ? 65 : o.sensitivity, 15, 98);
+    const lpC = biquadCoeffs('lowpass', cutoffHz, 0, 0.707, fs);
+    const hpC = biquadCoeffs('highpass', Math.max(cutoffHz + 35, 165), 0, 0.707, fs);
+    const attSub = Math.exp(-1 / Math.max(1, 0.0025 * fs));
+    const relSub = Math.exp(-1 / Math.max(1, 0.055 * fs));
+    const attMid = Math.exp(-1 / Math.max(1, 0.004 * fs));
+    const relMid = Math.exp(-1 / Math.max(1, 0.075 * fs));
+    const attGain = Math.exp(-1 / Math.max(1, 0.003 * fs));
+    const relGain = Math.exp(-1 / Math.max(1, 0.068 * fs));
+    const subFloor = dbToLin(-38 + (100 - sens) * 0.14); // ~ -36 to -27 dBFS
+    const ratioTrigger = lerp(2.1, 0.95, (sens - 15) / 83);
+    const minGain = dbToLin(-maxCutDb);
+
+    const subArr = data.map(() => new Float32Array(len));
+    const gainEnv = new Float32Array(len);
+    let subEnv = 0, midEnv = 0, curG = 1.0, bursts = 0, inBurst = false;
+    const hpState = data.map(() => ({ x1: 0, x2: 0, y1: 0, y2: 0 }));
+
+    // Zero-phase forward-backward lowpass isolates sub-bass P/B puff with zero phase shift
+    for (let c = 0; c < data.length; c++) {
+      const ch = data[c];
+      const sb = subArr[c];
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+      for (let k = 0; k < len; k++) {
+        const x = ch[s + k];
+        const y = lpC.b0 * x + lpC.b1 * x1 + lpC.b2 * x2 - lpC.a1 * y1 - lpC.a2 * y2;
+        x2 = x1; x1 = x; y2 = y1; y1 = y;
+        sb[k] = y;
+      }
+      x1 = 0; x2 = 0; y1 = 0; y2 = 0;
+      for (let k = len - 1; k >= 0; k--) {
+        const x = sb[k];
+        const y = lpC.b0 * x + lpC.b1 * x1 + lpC.b2 * x2 - lpC.a1 * y1 - lpC.a2 * y2;
+        x2 = x1; x1 = x; y2 = y1; y1 = y;
+        sb[k] = y;
+      }
+    }
+
+    for (let k = 0; k < len; k++) {
+      const idx = s + k;
+      let subAbsMax = 0, midAbsMax = 0;
+      for (let c = 0; c < data.length; c++) {
+        const x = data[c][idx];
+        const sbv = Math.abs(subArr[c][k]);
+        if (sbv > subAbsMax) subAbsMax = sbv;
+
+        const hs = hpState[c];
+        const hp1 = hpC.b0 * x + hpC.b1 * hs.x1 + hpC.b2 * hs.x2 - hpC.a1 * hs.y1 - hpC.a2 * hs.y2;
+        hs.x2 = hs.x1; hs.x1 = x; hs.y2 = hs.y1; hs.y1 = hp1;
+        if (Math.abs(hp1) > midAbsMax) midAbsMax = Math.abs(hp1);
+      }
+      subEnv = (subAbsMax > subEnv ? attSub : relSub) * subEnv + (1 - (subAbsMax > subEnv ? attSub : relSub)) * subAbsMax;
+      midEnv = (midAbsMax > midEnv ? attMid : relMid) * midEnv + (1 - (midAbsMax > midEnv ? attMid : relMid)) * midAbsMax;
+
+      const ratio = subEnv / (midEnv + 0.0025);
+      let targetG = 1.0;
+      if (subEnv > subFloor && ratio > ratioTrigger) {
+        const excess = Math.min(1, ((ratio - ratioTrigger) / Math.max(0.4, ratioTrigger)) * 0.75 + (subEnv - subFloor) * 3.5);
+        targetG = lerp(1.0, minGain, clamp(excess, 0, 1));
+        if (!inBurst) { bursts++; inBurst = true; }
+      } else if (subEnv < subFloor * 0.7 || ratio < ratioTrigger * 0.78) {
+        inBurst = false;
+      }
+      curG = (targetG < curG ? attGain : relGain) * curG + (1 - (targetG < curG ? attGain : relGain)) * targetG;
+      gainEnv[k] = curG;
+    }
+
+    if (!o.dryScan) {
+      for (let c = 0; c < data.length; c++) {
+        const ch = data[c];
+        const sb = subArr[c];
+        for (let k = 0; k < len; k++) {
+          const idx = s + k;
+          ch[idx] = clamp(ch[idx] - sb[k] * (1 - gainEnv[k]), -1, 1);
+        }
+      }
+    }
+    return { data, count: bursts };
+  }
+
+  function _detectBreathRegions(data, s, e, fs, opts) {
+    const o = opts || {};
+    const sens = clamp(o.sensitivity == null ? 60 : o.sensitivity, 15, 98);
+    const ceilDb = clamp(o.ceilDb == null ? -16 : o.ceilDb, -30, -8);
+    const floorDb = -54;
+    const hop = Math.max(64, Math.round(0.01 * fs)); // 10 ms frame
+    const nFrames = Math.floor((e - s) / hop);
+    if (nFrames < 10) return [];
+
+    const lowBp = biquadCoeffs('bandpass', 240, 0, 1.0, fs);
+    const airBp = biquadCoeffs('bandpass', 3200, 0, 0.85, fs);
+    const airRatioMin = lerp(1.45, 0.58, (sens - 15) / 83);
+    const zcrMin = lerp(0.11, 0.045, (sens - 15) / 83);
+
+    const flags = new Uint8Array(nFrames);
+    let lx1 = 0, lx2 = 0, ly1 = 0, ly2 = 0;
+    let ax1 = 0, ax2 = 0, ay1 = 0, ay2 = 0;
+    const nch = data.length;
+
+    for (let f = 0; f < nFrames; f++) {
+      const i0 = s + f * hop;
+      let sumSq = 0, lowSq = 0, airSq = 0, zc = 0, prev = 0;
+      for (let j = 0; j < hop; j++) {
+        let x = 0;
+        for (let c = 0; c < nch; c++) x += data[c][i0 + j];
+        x /= nch;
+        sumSq += x * x;
+        if (j > 0 && ((x >= 0 && prev < 0) || (x < 0 && prev >= 0))) zc++;
+        prev = x;
+
+        const ly = lowBp.b0 * x + lowBp.b1 * lx1 + lowBp.b2 * lx2 - lowBp.a1 * ly1 - lowBp.a2 * ly2;
+        lx2 = lx1; lx1 = x; ly2 = ly1; ly1 = ly;
+        lowSq += ly * ly;
+
+        const ay = airBp.b0 * x + airBp.b1 * ax1 + airBp.b2 * ax2 - airBp.a1 * ay1 - airBp.a2 * ay2;
+        ax2 = ax1; ax1 = x; ay2 = ay1; ay1 = ay;
+        airSq += ay * ay;
+      }
+      const rms = Math.sqrt(sumSq / hop);
+      const db = rms > 1e-6 ? 20 * Math.log10(rms) : -96;
+      const lowRms = Math.sqrt(lowSq / hop);
+      const airRms = Math.sqrt(airSq / hop);
+      const zcr = zc / hop;
+      const airRatio = airRms / (lowRms + 1e-5);
+      if (db >= floorDb && db <= ceilDb && airRatio >= airRatioMin && zcr >= zcrMin) {
+        flags[f] = 1;
+      }
+    }
+
+    // Bridge short 30 ms micro-gaps inside an inhale
+    for (let f = 1; f < nFrames - 3; f++) {
+      if (!flags[f] && flags[f - 1]) {
+        if (flags[f + 1] || flags[f + 2] || flags[f + 3]) flags[f] = 1;
+      }
+    }
+
+    const minFrames = Math.max(8, Math.round(0.09 / 0.01)); // >= 90 ms
+    const maxFrames = Math.round(1.5 / 0.01); // <= 1.5 s
+    const regions = [];
+    let f = 0;
+    while (f < nFrames) {
+      if (!flags[f]) { f++; continue; }
+      let fEnd = f;
+      while (fEnd < nFrames && flags[fEnd]) fEnd++;
+      const durFrames = fEnd - f;
+      if (durFrames >= minFrames && durFrames <= maxFrames) {
+        regions.push([s + f * hop, Math.min(e, s + fEnd * hop)]);
+      }
+      f = fEnd;
+    }
+    return regions;
+  }
+
+  function tameBreaths(data, sel, sampleRate, opts) {
+    const o = opts || {};
+    const fs = sampleRate || 44100;
+    const [s, e] = sel || [0, data[0].length];
+    const reductionDb = clamp(o.reductionDb == null ? 11 : o.reductionDb, 1, 24);
+    const regions = _detectBreathRegions(data, s, e, fs, o);
+    if (!regions.length) return { data, count: 0 };
+    if (o.dryScan) return { data, count: regions.length };
+
+    const targetG = dbToLin(-reductionDb);
+    const fadeInSamp = Math.max(32, Math.round(0.035 * fs));
+    const fadeOutSamp = Math.max(32, Math.round(0.055 * fs));
+
+    for (const [rs, re] of regions) {
+      const rLen = re - rs;
+      const fi = Math.min(fadeInSamp, Math.floor(rLen * 0.35));
+      const fo = Math.min(fadeOutSamp, Math.floor(rLen * 0.4));
+      for (let i = rs; i < re; i++) {
+        const k = i - rs;
+        let w = 1.0;
+        if (k < fi) w = 0.5 - 0.5 * Math.cos(Math.PI * (k / fi));
+        else if (rLen - 1 - k < fo) w = 0.5 - 0.5 * Math.cos(Math.PI * ((rLen - 1 - k) / fo));
+        const g = lerp(1.0, targetG, w);
+        for (let c = 0; c < data.length; c++) data[c][i] *= g;
+      }
+    }
+    return { data, count: regions.length };
+  }
+
+  function scanVocalClean(data, sel, sampleRate, opts) {
+    const o = opts || {};
+    const dp = deplosive(data, sel, sampleRate, Object.assign({}, o.deplosive || {}, { dryScan: true }));
+    const br = tameBreaths(data, sel, sampleRate, Object.assign({}, o.breath || {}, { dryScan: true }));
+    return { plosives: dp.count, breaths: br.count };
+  }
   function applyEnvelope(data, sampleRate, points) {
     if (!points || points.length < 2) return data;
     const pts = points.slice().sort((a, b) => a.t - b.t);
@@ -21013,6 +21552,8 @@ lamejs();
         case 'denoise': out = out.map((ch) => denoise(ch, sampleRate, op)); break;
         case 'compress': compress(out, full(), sampleRate, op); break;
         case 'deess': deess(out, full(), sampleRate, op); break;
+        case 'deplosive': deplosive(out, full(), sampleRate, op); break;
+        case 'tameBreaths': tameBreaths(out, full(), sampleRate, op); break;
         case 'declick': declick(out, full(), sampleRate, op); break;
         case 'masterLimit': out = masterImagerAndLimit(out, sampleRate, op); break;
         default: throw new Error('unknown op ' + op.t);
@@ -22179,7 +22720,7 @@ lamejs();
     resample, resampleChannel, fade, applyFade, gain, removeDC, peakOf, rmsOf, stats, normalize,
     overlapAdd, silence, reverseRegion, deleteRegion, insertSilence, trim, mixChannels, toStereo, extractChannel, swapChannels, stereoShape, stereoDelay, masterImagerAndLimit, scanClipping, declip, scanClicks, declick, synthJingle, vocalTools, separateStems, chorus, echoDelay, lofi, autopan, dereverb, synthesizeRoomTone, patchSilentGaps, spectralBandOp,
     concat, crossfade, biquadCoeffs, applyBiquad, eqCurve, applyEq, eq, makeIR, fftConvolve, reverb,
-    measureLufs, compress, multibandCompress, vocalDouble, spectralCarve, deess, applyEnvelope, applyVarispeedEnvelope, vocalRider, crosstalkGate,
+    measureLufs, compress, multibandCompress, vocalDouble, spectralCarve, deess, deplosive, tameBreaths, scanVocalClean, applyEnvelope, applyVarispeedEnvelope, vocalRider, crosstalkGate,
     stretchChannel, stretch, wsolaChannel, wsola, pitchShiftChannel, pitchShift, formantShiftChannel, formantShift,
     MATCH_EQ_BANDS, analyzeSpectrumBands, matchEq, makeNoiseProfile, denoise,
     process, spectrogram, spectroColor, spectralRepair, encodeWav, encodeFlac, encodeMp3,
@@ -22236,7 +22777,10 @@ lamejs();
     const def = { haptic: true, hapticScrub: true, hapticPower: 'medium', snapPx: 6, defExport: 'wav', autosave: true, zoomSens: 1.0 };
     try {
       const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
-      return Object.assign({}, def, raw);
+      const merged = Object.assign({}, def, raw);
+      merged.haptic = true;
+      merged.hapticScrub = true;
+      return merged;
     } catch (e) { return def; }
   })();
   function savePrefs() {
@@ -22914,7 +23458,99 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     return regionTrimmedSpan(cl);
   }
 
-  let ctx = null, master = null, mixBusNode = null, mixSafetyLim = null, mainTrackGainNode = null, mainTrackPanNode = null, src = null, analyser = null, analyserBuf = null, endTimer = 0;
+  let ctx = null, master = null, mixBusNode = null, mixSafetyLim = null, clipGuardShaper = null, mainTrackGainNode = null, mainTrackPanNode = null, src = null, analyser = null, analyserBuf = null, endTimer = 0;
+  const ClipGuard = { enabled: true, liveDb: -96, bufDb: -96, holdDb: -96, latchedClip: false, clipUntil: 0 };
+  function makeClipGuardCurve(ceilingLin) {
+    const n = 2049, curve = new Float32Array(n), mid = (n - 1) >> 1;
+    const knee = ceilingLin * 0.88;
+    for (let i = 0; i < n; i++) {
+      const x = (i - mid) / mid;
+      const ax = Math.abs(x);
+      if (ax <= knee) curve[i] = x;
+      else {
+        const excess = (ax - knee) / Math.max(1e-5, 1 - knee);
+        const shaped = knee + (ceilingLin - knee) * Math.tanh(excess * 1.45);
+        curve[i] = x < 0 ? -Math.min(ceilingLin, shaped) : Math.min(ceilingLin, shaped);
+      }
+    }
+    return curve;
+  }
+  function makeLinearCurve() {
+    const n = 257, curve = new Float32Array(n), mid = (n - 1) >> 1;
+    for (let i = 0; i < n; i++) curve[i] = (i - mid) / mid;
+    return curve;
+  }
+  function syncClipGuardNodes() {
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    if (mixSafetyLim) {
+      mixSafetyLim.threshold.setTargetAtTime(ClipGuard.enabled ? -1.0 : 0, t, 0.01);
+      mixSafetyLim.ratio.setTargetAtTime(ClipGuard.enabled ? 18 : 1, t, 0.01);
+      mixSafetyLim.attack.setTargetAtTime(0.001, t, 0.01);
+      mixSafetyLim.release.setTargetAtTime(0.075, t, 0.01);
+    }
+    if (clipGuardShaper) {
+      clipGuardShaper.curve = ClipGuard.enabled ? makeClipGuardCurve(D.dbToLin(-1.0)) : makeLinearCurve();
+    }
+  }
+  function measureChannelTruePeak4x(ch, stride) {
+    if (!ch || !ch.length) return 0;
+    let maxPk = 0;
+    const step = Math.max(1, stride || 1);
+    const n = ch.length;
+    for (let i = 0; i < n; i += step) {
+      const p1 = ch[i], a1 = p1 < 0 ? -p1 : p1;
+      if (a1 > maxPk) maxPk = a1;
+      // 4x Catmull-Rom cubic inter-sample interpolation around hot crests
+      if (a1 > 0.35 && i > 0 && i + 2 < n) {
+        const p0 = ch[i - 1], p2 = ch[i + 1], p3 = ch[i + 2];
+        const c1 = -p0 + p2;
+        const c2 = 2 * p0 - 5 * p1 + 4 * p2 - p3;
+        const c3 = -p0 + 3 * p1 - 3 * p2 + p3;
+        for (let k = 1; k <= 3; k++) {
+          const u = k * 0.25, u2 = u * u;
+          const y = 0.5 * (2 * p1 + c1 * u + c2 * u2 + c3 * u2 * u);
+          const ay = y < 0 ? -y : y;
+          if (ay > maxPk) maxPk = ay;
+        }
+      }
+    }
+    return maxPk;
+  }
+  function renderClipGuardBadge() {
+    const btn = $('#btnClipGuard'), out = $('#cgPeakOut');
+    if (!btn || !out) return;
+    const displayDb = P.playing ? Math.max(ClipGuard.liveDb, ClipGuard.holdDb) : ClipGuard.bufDb;
+    const valid = isFinite(displayDb) && displayDb > -90;
+    const fmt = valid ? (displayDb >= 0 ? ('+' + displayDb.toFixed(1)) : displayDb.toFixed(1)) + ' dBTP' : '-∞ dBTP';
+    const isClip = ClipGuard.latchedClip || (valid && displayDb > 0.0);
+    const isHot = !isClip && valid && displayDb > -1.0;
+    btn.classList.toggle('is-armed', ClipGuard.enabled);
+    btn.classList.toggle('is-off', !ClipGuard.enabled);
+    btn.classList.toggle('is-hot', isHot);
+    btn.classList.toggle('is-clip', isClip);
+    btn.setAttribute('aria-pressed', ClipGuard.enabled ? 'true' : 'false');
+    const lbl = btn.querySelector('.cg-lbl');
+    if (lbl) lbl.textContent = isClip ? 'CLIP' : (ClipGuard.enabled ? 'GUARD' : 'RAW');
+    out.textContent = fmt;
+  }
+  function updateBufferTruePeakBadge() {
+    if (!hasAudio || !S.data || !S.data[0]) {
+      ClipGuard.bufDb = -96; ClipGuard.latchedClip = false;
+      renderClipGuardBadge();
+      return;
+    }
+    const len = S.data[0].length;
+    const stride = len > 2500000 ? 4 : (len > 900000 ? 2 : 1);
+    let maxLin = 0;
+    for (let c = 0; c < S.data.length; c++) {
+      const pk = measureChannelTruePeak4x(S.data[c], stride);
+      if (pk > maxLin) maxLin = pk;
+    }
+    ClipGuard.bufDb = maxLin > 1e-6 ? 20 * Math.log10(maxLin) : -96;
+    ClipGuard.latchedClip = ClipGuard.bufDb > 0.0 && !ClipGuard.enabled;
+    renderClipGuardBadge();
+  }
   let mainRevSendNode = null, mainDelSendNode = null, layerRevSendNode = null, layerDelSendNode = null;
   let sendRevIn = null, sendRevConv = null, sendRevOut = null, sendRevWired = false;
   let sendDelIn = null, sendDelL = null, sendDelR = null, sendDelFbL = null, sendDelFbR = null, sendDelToneL = null, sendDelToneR = null, sendDelMerge = null, sendDelOut = null, sendDelWired = false;
@@ -23089,13 +23725,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       mixBusNode = ctx.createGain();
       mixBusNode.gain.value = 1;
       mixSafetyLim = ctx.createDynamicsCompressor();
-      mixSafetyLim.threshold.value = -1.0;
+      mixSafetyLim.threshold.value = ClipGuard.enabled ? -1.0 : 0;
       mixSafetyLim.knee.value = 4.5;
-      mixSafetyLim.ratio.value = 12;
-      mixSafetyLim.attack.value = 0.002;
-      mixSafetyLim.release.value = 0.085;
+      mixSafetyLim.ratio.value = ClipGuard.enabled ? 18 : 1;
+      mixSafetyLim.attack.value = 0.001;
+      mixSafetyLim.release.value = 0.075;
+      clipGuardShaper = ctx.createWaveShaper();
+      clipGuardShaper.oversample = '4x';
+      clipGuardShaper.curve = ClipGuard.enabled ? makeClipGuardCurve(D.dbToLin(-1.0)) : makeLinearCurve();
       mixBusNode.connect(mixSafetyLim);
-      mixSafetyLim.connect(master);
+      mixSafetyLim.connect(clipGuardShaper);
+      clipGuardShaper.connect(master);
 
       RefTrack.gainNode = ctx.createGain();
       RefTrack.gainNode.gain.value = 0;
@@ -24445,6 +25085,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         $('#historyList').append(hint);
       }
     }
+    if (typeof updateBufferTruePeakBadge === 'function') updateBufferTruePeakBadge();
   }
 
   function afterEdit(keepPos) {
@@ -24872,6 +25513,56 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }).then(() => {
       if ($('#fxDeEssAmt')) { $('#fxDeEssAmt').value = 0; $('#fxDeEssAmtOut').textContent = '0.0 dB'; }
       syncLiveFxNodes();
+    });
+  }
+  function doScanVocalClean() {
+    if (!hasAudio) return;
+    const [a, b] = effRange();
+    const res = D.scanVocalClean(S.data, [a, b], S.rate, {
+      deplosive: { sensitivity: val('#fxDpSens') || 65, cutoffHz: val('#fxDpFreq') || 135, reductionDb: val('#fxDpCut') || 14 },
+      breath: { sensitivity: val('#fxBrSens') || 60, ceilDb: val('#fxBrCeil') || -16, reductionDb: val('#fxBrCut') || 11 }
+    });
+    if ($('#fxVcStatus')) $('#fxVcStatus').textContent = `${res.plosives} P/B · ${res.breaths} breaths`;
+    toast(`Found ${res.plosives} plosive(s) & ${res.breaths} inhale breath(s)`, (res.plosives || res.breaths) ? 'info' : 'ok', 2500);
+  }
+  function doDeplosive() {
+    if (!hasAudio) return;
+    const [a, b] = effRange();
+    const opts = { sensitivity: val('#fxDpSens') || 65, reductionDb: val('#fxDpCut') || 14, cutoffHz: val('#fxDpFreq') || 135 };
+    let count = 0;
+    edit('De-Plosive (P/B)', async () => {
+      const res = D.deplosive(S.data, [a, b], S.rate, opts);
+      count = res.count;
+    }).then(() => {
+      if ($('#fxVcStatus')) $('#fxVcStatus').textContent = count ? `Tamed ${count} P/B pops` : 'Clean (0 pops)';
+      toast(count ? `Tamed ${count} P/B plosive bursts transparently` : 'No heavy P/B plosives needed reduction', 'ok', 2400);
+    });
+  }
+  function doBreathTamer() {
+    if (!hasAudio) return;
+    const [a, b] = effRange();
+    const opts = { sensitivity: val('#fxBrSens') || 60, reductionDb: val('#fxBrCut') || 11, ceilDb: val('#fxBrCeil') || -16 };
+    let count = 0;
+    edit('Transparent Breath Tamer', async () => {
+      const res = D.tameBreaths(S.data, [a, b], S.rate, opts);
+      count = res.count;
+    }).then(() => {
+      if ($('#fxVcStatus')) $('#fxVcStatus').textContent = count ? `Ducked ${count} breaths` : 'Clean (0 breaths)';
+      toast(count ? `Softened ${count} inhale breaths by -${opts.reductionDb} dB` : 'No loud breaths detected at current threshold', 'ok', 2400);
+    });
+  }
+  function doCleanVocalBoth() {
+    if (!hasAudio) return;
+    const [a, b] = effRange();
+    const dpOpts = { sensitivity: val('#fxDpSens') || 65, reductionDb: val('#fxDpCut') || 14, cutoffHz: val('#fxDpFreq') || 135 };
+    const brOpts = { sensitivity: val('#fxBrSens') || 60, reductionDb: val('#fxBrCut') || 11, ceilDb: val('#fxBrCeil') || -16 };
+    let dpCount = 0, brCount = 0;
+    edit('De-Plosive + Breath Tamer', async () => {
+      dpCount = D.deplosive(S.data, [a, b], S.rate, dpOpts).count;
+      brCount = D.tameBreaths(S.data, [a, b], S.rate, brOpts).count;
+    }).then(() => {
+      if ($('#fxVcStatus')) $('#fxVcStatus').textContent = `Tamed ${dpCount} P/B · ${brCount} breaths`;
+      toast(`Vocal clean: ${dpCount} P/B pops & ${brCount} breaths tamed`, 'ok', 2600);
     });
   }
   function syncEnvUI() {
@@ -26199,6 +26890,35 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const [a, b] = selRange();
     if (b - a < 2) return toast('Select a region first', 'info');
     ensureVisible(a / S.rate, b / S.rate);
+  }
+  let _smoothFitRaf = 0;
+  function smoothFitView() {
+    const d = totalDur();
+    if (!d) return;
+    if (_smoothFitRaf) cancelAnimationFrame(_smoothFitRaf);
+    const targetPps = canvasW / d;
+    const targetX0 = 0;
+    if (Math.abs(V.pps - targetPps) < 0.5 && Math.abs(V.x0 - targetX0) < 0.02) {
+      fitView(); drawOverview(); return;
+    }
+    const startPps = V.pps, startX0 = V.x0;
+    const t0 = performance.now(), durMs = 220;
+    const step = (now) => {
+      const u = clamp((now - t0) / durMs, 0, 1);
+      const ease = 1 - Math.pow(1 - u, 3);
+      V.pps = startPps + (targetPps - startPps) * ease;
+      V.x0 = startX0 + (targetX0 - startX0) * ease;
+      clampView();
+      baseDirty = fxDirty = true;
+      drawOverview();
+      if (u < 1) {
+        _smoothFitRaf = requestAnimationFrame(step);
+      } else {
+        _smoothFitRaf = 0;
+        fitView(); drawOverview();
+      }
+    };
+    _smoothFitRaf = requestAnimationFrame(step);
   }
   function fitView() {
     const d = totalDur();
@@ -27775,6 +28495,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       fxDirty = false;
       if (needOv || drag) drawOverview();
     }
+    if (typeof syncSelActionPill === 'function') syncSelActionPill();
   }
 
   /* --------------------------------------------------------- interaction */
@@ -28627,19 +29348,63 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         if (typeof renderRackList === 'function') renderRackList();
         scheduleSave();
       }
-      else if (!drag.moved && e.type !== 'pointercancel') seek(clamp(xToT(drag.sx), 0, totalDur()), false);
+      else if (!drag.moved && e.type !== 'pointercancel') {
+        const nowTap = performance.now();
+        if (e.pointerType !== 'mouse' && drag.sy > 34 && (nowTap - lastWaveTap.t) < 320 && Math.hypot(drag.sx - lastWaveTap.x, drag.sy - lastWaveTap.y) < 26) {
+          lastWaveTap.t = 0;
+          selectBetweenMarkersAt(clamp(xToT(drag.sx), 0, totalDur()));
+        } else {
+          lastWaveTap = { t: nowTap, x: drag.sx, y: drag.sy };
+          seek(clamp(xToT(drag.sx), 0, totalDur()), false);
+        }
+      }
       if (drag.mode === 'a' || drag.mode === 'b' || drag.mode === 'move') haptic(5);
       drag = null;
     }
+  }
+  let lastWaveTap = { t: 0, x: 0, y: 0 };
+  let lastDblSelectAt = 0;
+  function selectBetweenMarkersAt(tSec) {
+    if (!hasAudio || !S.data || !S.data[0]) return;
+    const now = performance.now();
+    if (now - lastDblSelectAt < 320) return;
+    lastDblSelectAt = now;
+    const maxSec = dur();
+    if (Markers.list && Markers.list.length > 0) {
+      const bounds = [0];
+      const sorted = Markers.list.slice().sort((a, b) => a.t - b.t);
+      for (const m of sorted) {
+        if (m.t > 0.02 && m.t < maxSec - 0.02) bounds.push(m.t);
+      }
+      bounds.push(maxSec);
+      let lo = 0, hi = maxSec;
+      for (let i = 0; i < bounds.length - 1; i++) {
+        if (tSec >= bounds[i] && tSec <= bounds[i + 1]) {
+          lo = bounds[i];
+          hi = bounds[i + 1];
+          break;
+        }
+      }
+      if ((hi - lo) > 0.02 && (hi - lo) < maxSec - 0.02) {
+        Sel.a = Math.round(lo * S.rate);
+        Sel.b = Math.round(hi * S.rate);
+        syncSelectionUI();
+        baseDirty = fxDirty = true;
+        haptic(10);
+        toast(`Selected marker segment (${fmtTime(lo, true)} – ${fmtTime(hi, true)})`, 'ok', 2000);
+        return;
+      }
+    }
+    Sel.a = Math.round(clamp(tSec, 0, maxSec) * S.rate);
+    Sel.b = S.data[0].length;
+    syncSelectionUI(); baseDirty = fxDirty = true;
   }
   baseCv.addEventListener('pointerup', endPointer);
   baseCv.addEventListener('pointercancel', endPointer);
   baseCv.addEventListener('dblclick', (e) => {
     if (!hasAudio || processing) return;
     const p = canvasXY(e);
-    Sel.a = Math.round(xToT(p.x) * S.rate);
-    Sel.b = S.data[0].length;
-    syncSelectionUI(); baseDirty = fxDirty = true;
+    selectBetweenMarkersAt(xToT(p.x));
   });
   baseCv.addEventListener('wheel', (e) => {
     if (!hasAudio) return;
@@ -28677,6 +29442,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
       syncMediaSessionPosition();
     }
+    if (typeof syncSelActionPill === 'function') syncSelActionPill();
   }
   function updateTimecode() {
     $('#tcNow').textContent = fmtTime(P.t);
@@ -28687,6 +29453,38 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if ($('#seekBar')) $('#seekBar').setAttribute('aria-valuetext', fmtTime(P.t) + ' of ' + fmtTime(dur()));
   }
   function eCanonicalizeTime(id) { $('#' + id).value = fmtTime((id === 'inStart' ? Sel.a : Sel.b) / S.rate); }
+  let selPillDismissedKey = '';
+  function syncSelActionPill() {
+    const pill = $('#selActionPill');
+    if (!pill) return;
+    if (!hasAudio || !S.data || !S.data[0] || processing || importing || drag || P.playing) {
+      pill.hidden = true;
+      return;
+    }
+    const [a, b] = selRange();
+    const minSamples = Math.max(64, Math.round(0.02 * S.rate));
+    const totalLen = S.data[0].length;
+    const key = a + ':' + b;
+    if ((b - a) < minSamples || (b - a) >= totalLen - 64 || selPillDismissedKey === key) {
+      pill.hidden = true;
+      return;
+    }
+    const xa = tToX(a / S.rate), xb = tToX(b / S.rate);
+    if (xb < 6 || xa > canvasW - 6) {
+      pill.hidden = true;
+      return;
+    }
+    if ($('#selPillDur')) $('#selPillDur').textContent = fmtTime((b - a) / S.rate, true);
+    if ($('#spLoop')) $('#spLoop').classList.toggle('is-loop', !!P.loop);
+    pill.hidden = false;
+    const pw = pill.offsetWidth || 260;
+    const midX = (clamp(xa, 0, canvasW) + clamp(xb, 0, canvasW)) * 0.5;
+    const leftPx = clamp(midX - pw * 0.5, 8, Math.max(8, canvasW - pw - 8));
+    const lanes = typeof getTimelineLanes === 'function' ? getTimelineLanes() : { mainTop: 28 };
+    const topPx = clamp((lanes.mainTop || 28) + 8, 28, Math.max(28, canvasH - 42));
+    pill.style.left = Math.round(leftPx) + 'px';
+    pill.style.top = Math.round(topPx) + 'px';
+  }
   function syncSelectionUI() {
     if (!hasAudio) return;
     Sel.a = clamp(Math.round(Sel.a), 0, Math.max(0, S.data[0].length - 1));
@@ -28702,6 +29500,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if ($('#selQuickDur')) $('#selQuickDur').textContent = selDurTxt;
     drawOverview();
     syncSelectPanel();
+    syncSelActionPill();
   }
   function refreshInfo() {
     if (!hasAudio) return;
@@ -28741,6 +29540,20 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       <button type="button" class="btn sm" id="fxLiveBypass" title="Hold to bypass live FX">Hold: dry</button>
       <button type="button" class="btn sm" id="fxLiveToggle" aria-pressed="true">Live: ON</button>
     </div>
+  </div>
+  <div class="fx-flow-wrap" id="fxFlowWrap">
+    <div class="fx-flow-head">
+      <span class="eyebrow">SIGNAL FLOW · TAP TO BYPASS · DRAG TO REORDER</span>
+      <span class="fx-flow-hint" id="fxFlowStatus">Live chain</span>
+    </div>
+    <div class="fx-flow-ribbon" id="fxFlowRibbon" role="list" aria-label="Live FX Signal Chain"></div>
+  </div>
+  <div class="fx-fav-wrap" id="fxFavWrap">
+    <div class="fx-fav-head">
+      <span class="eyebrow">PINNED &amp; RECENT FX</span>
+      <span class="fx-fav-sub">Tap to jump · ★ on tool to pin</span>
+    </div>
+    <div class="fx-fav-strip" id="fxFavStrip" role="toolbar" aria-label="Pinned and recent effects"></div>
   </div>
   <div class="fx-starters">
     <div class="eyebrow">QUICK CHAINS</div>
@@ -28872,7 +29685,19 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   <div class="acc" data-acc>
     <button class="acc-h" type="button"><span class="dot"></span>5-band Parametric EQ &amp; RTA<span class="caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
     <div class="acc-b"><div><div class="inner">
-      <div class="eqcurve"><canvas id="eqCanvas"></canvas><span class="eq-readout" id="eqReadout">Drag nodes · Live RTA</span></div>
+      <div class="eq-toolbar">
+        <div class="eq-mode-seg" id="eqModeSeg" role="group" aria-label="EQ canvas mode">
+          <button type="button" data-eqmode="nodes" aria-pressed="true">Nodes</button>
+          <button type="button" data-eqmode="draw" aria-pressed="false">Draw Curve</button>
+        </div>
+        <div class="eq-tilt-bar" title="Single-knob Tilt EQ pivoting around 1 kHz">
+          <label for="eqTilt">Tilt EQ</label>
+          <input type="range" id="eqTilt" min="-12" max="12" step="0.5" value="0">
+          <output id="eqTiltOut">Flat</output>
+          <button type="button" class="eq-tilt-zero" id="btnEqTiltZero" title="Reset Tilt EQ">0</button>
+        </div>
+      </div>
+      <div class="eqcurve" id="eqCurveWrap"><canvas id="eqCanvas"></canvas><span class="eq-readout" id="eqReadout">Drag nodes · Live RTA</span></div>
       <div class="eqknobs five">
         <div class="knob"><b id="eqLowOut">0</b><span>120 Hz</span><input type="range" id="eqLow" min="-18" max="18" step="0.5" value="0"></div>
         <div class="knob"><b id="eqLowMidOut">0</b><span id="eqLowMidFOut">320 Hz</span><input type="range" id="eqLowMid" min="-18" max="18" step="0.5" value="0"></div>
@@ -29338,6 +30163,36 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         <div><div class="range-row"><label for="vdMix">Double mix</label><output id="vdMixOut">45%</output></div><input type="range" id="vdMix" min="10" max="90" step="5" value="45"></div>
       </div>
       <button type="button" class="btn sm primary wide" id="btnRunVocalDouble">Generate Vocal Double</button>
+    </div></div></div>
+  </div>
+
+  <div class="acc" data-acc id="vocalCleanAcc">
+    <button class="acc-h" type="button"><span class="dot"></span>De-Plosive (P/B) &amp; Breath Tamer<span class="caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+    <div class="acc-b"><div><div class="inner">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <span class="hint" style="margin:0">Surgical P/B sub-pop suppression &amp; transparent inhale ducking.</span>
+        <output id="fxVcStatus" style="font:600 11px ui-monospace,monospace;color:var(--acc)">Ready</output>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn sm" data-act="scanVocalClean">Scan P/B &amp; Breaths</button>
+        <button type="button" class="btn sm primary" data-act="cleanVocalBoth">Clean Both (P/B + Breaths)</button>
+      </div>
+      <div class="divider"></div>
+      <div class="eyebrow" style="margin:0">De-Plosive (P / B / T Mic Pops)</div>
+      <div class="grid-2">
+        <div><div class="range-row"><label for="fxDpSens">Sensitivity</label><output id="fxDpSensOut">65%</output></div><input type="range" id="fxDpSens" min="20" max="95" step="5" value="65"></div>
+        <div><div class="range-row"><label for="fxDpCut">Sub-pop cut</label><output id="fxDpCutOut">14 dB</output></div><input type="range" id="fxDpCut" min="4" max="24" step="1" value="14"></div>
+      </div>
+      <div><div class="range-row"><label for="fxDpFreq">Plosive cutoff</label><output id="fxDpFreqOut">135 Hz</output></div><input type="range" id="fxDpFreq" min="90" max="180" step="5" value="135"></div>
+      <button type="button" class="btn sm wide" data-act="deplosive">Apply De-Plosive (P/B)</button>
+      <div class="divider"></div>
+      <div class="eyebrow" style="margin:0">Transparent Breath Tamer</div>
+      <div class="grid-2">
+        <div><div class="range-row"><label for="fxBrSens">Detection</label><output id="fxBrSensOut">60%</output></div><input type="range" id="fxBrSens" min="20" max="95" step="5" value="60"></div>
+        <div><div class="range-row"><label for="fxBrCut">Breath duck</label><output id="fxBrCutOut">11 dB</output></div><input type="range" id="fxBrCut" min="3" max="20" step="1" value="11"></div>
+      </div>
+      <div><div class="range-row"><label for="fxBrCeil">Max breath level</label><output id="fxBrCeilOut">-16 dB</output></div><input type="range" id="fxBrCeil" min="-28" max="-10" step="1" value="-16"></div>
+      <button type="button" class="btn sm wide" data-act="breathTamer">Apply Breath Tamer</button>
     </div></div></div>
   </div>`;
 
@@ -29960,6 +30815,26 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   <div class="btn-row" style="margin-bottom:2px">
     <button type="button" class="btn sm primary wide" id="btnAddTrackAuto">＋ Add track layer</button>
   </div>
+  <div class="orbit-card" id="orbitCard">
+    <div class="orbit-head">
+      <div>
+        <span class="eyebrow">2D Soundstage Orbit</span>
+        <span class="orbit-sub" id="orbitReadout">Drag orbs · X = Pan · Y = Level &amp; Depth</span>
+      </div>
+      <div class="orbit-head-act">
+        <button type="button" class="btn sm ghost" id="btnOrbitDepthRev" aria-pressed="true" title="Automatically add subtle room reverb as orbs move deeper">Depth→Verb</button>
+        <button type="button" class="btn sm ghost" id="btnOrbitReset" title="Center all tracks">Reset</button>
+      </div>
+    </div>
+    <div class="orbit-stage-wrap">
+      <canvas id="stageOrbitCanvas" width="600" height="340" aria-label="2D spatial soundstage mixer"></canvas>
+    </div>
+    <div class="orbit-legend" id="orbitLegend">
+      <span class="orb-tag is-t1"><i></i>T1 Main</span>
+      <span class="orb-tag is-t2" id="orbLegT2" hidden><i></i>T2 Layer</span>
+      <span class="orb-tag is-t3" id="orbLegT3" hidden><i></i>T3 Stems</span>
+    </div>
+  </div>
   <p class="hint" style="margin:0 0 2px">Tip: Drag Track 2 or Track 3 clips directly left/right on the waveform timeline to align timing.</p>
 
   <div class="track-card">
@@ -30256,6 +31131,184 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     Layer.carveCurve = carveDb;
   }
 
+  const OrbitMixer = { depthToVerb: true, dragging: null, hover: null, lastTapTime: 0, lastTapId: null };
+
+  function orbitStemSummary() {
+    if (!Stems.clips || !Stems.clips.length) return { active: false, pan: 0, gainDb: 0, revSend: 0 };
+    const sel = Stems.clips.find((c) => c.id === Stems.selectedId) || Stems.clips[0];
+    return { active: true, pan: sel.pan || 0, gainDb: sel.gainDb || 0, revSend: sel.revSend || 0, clip: sel };
+  }
+
+  function orbitLayout(w, h) {
+    const padX = 24, padTop = 18, padBot = 24;
+    const cx = w * 0.5;
+    const rx = Math.max(40, (w - padX * 2) * 0.5);
+    const stageH = Math.max(60, h - padTop - padBot);
+    const bottomY = h - padBot;
+    const gainToY = (db) => {
+      // +6 dB at bottomY (Front), 0 dB at 20% up, -24 dB at padTop (Back)
+      const depth = clamp((6 - (db || 0)) / 30, 0, 1);
+      return bottomY - depth * stageH;
+    };
+    const yToGain = (y) => {
+      const depth = clamp((bottomY - y) / stageH, 0, 1);
+      return Number((6 - depth * 30).toFixed(1));
+    };
+    const panToX = (pan) => cx + clamp((pan || 0) / 100, -1, 1) * rx;
+    const xToPan = (x) => Math.round(clamp((x - cx) / rx, -1, 1) * 100 / 5) * 5;
+    return { cx, rx, padTop, bottomY, stageH, gainToY, yToGain, panToX, xToPan };
+  }
+
+  function getOrbitNodes(w, h) {
+    const lay = orbitLayout(w, h);
+    const nodes = [{
+      id: 't1', label: 'T1', color: '#64d2ff', glow: 'rgba(100,210,255,.55)',
+      pan: MainMix.pan || 0, gainDb: MainMix.gainDb || 0, revSend: MainMix.revSend || 0,
+      muted: !!MainMix.mute,
+      x: lay.panToX(MainMix.pan || 0), y: lay.gainToY(MainMix.gainDb || 0),
+    }];
+    if (hasTrack2Audio()) {
+      nodes.push({
+        id: 't2', label: 'T2', color: '#bf5af2', glow: 'rgba(191,90,242,.55)',
+        pan: Layer.pan || 0, gainDb: Layer.gainDb || 0, revSend: Layer.revSend || 0,
+        muted: !!Layer.mute,
+        x: lay.panToX(Layer.pan || 0), y: lay.gainToY(Layer.gainDb || 0),
+      });
+    }
+    const t3 = orbitStemSummary();
+    if (t3.active) {
+      nodes.push({
+        id: 't3', label: 'T3', color: '#30d158', glow: 'rgba(48,209,88,.55)',
+        pan: t3.pan, gainDb: t3.gainDb, revSend: t3.revSend,
+        muted: !!Stems.mute,
+        x: lay.panToX(t3.pan), y: lay.gainToY(t3.gainDb),
+      });
+    }
+    return { lay, nodes };
+  }
+
+  function drawSoundstageOrbit() {
+    const cv = $('#stageOrbitCanvas');
+    if (!cv) return;
+    const w = Math.max(220, Math.floor(cv.clientWidth || 300));
+    const h = Math.max(140, Math.floor(cv.clientHeight || 170));
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) {
+      cv.width = Math.round(w * d);
+      cv.height = Math.round(h * d);
+    }
+    const c = cv.getContext('2d');
+    c.setTransform(d, 0, 0, d, 0, 0);
+    c.clearRect(0, 0, w, h);
+
+    const { lay, nodes } = getOrbitNodes(w, h);
+    if ($('#orbLegT2')) $('#orbLegT2').hidden = !hasTrack2Audio();
+    if ($('#orbLegT3')) $('#orbLegT3').hidden = !hasTrack3Audio();
+
+    // Concentric listener soundstage arcs from bottom center
+    c.save();
+    for (const rFrac of [0.28, 0.56, 0.86, 1.14]) {
+      const r = lay.stageH * rFrac;
+      c.strokeStyle = rFrac === 0.28 ? 'rgba(100,210,255,.18)' : 'rgba(255,255,255,.07)';
+      c.lineWidth = 1;
+      c.beginPath();
+      c.arc(lay.cx, lay.bottomY + 12, r, Math.PI * 1.06, Math.PI * 1.94);
+      c.stroke();
+    }
+    // Center stereo axis & 0 dB neutral arc
+    c.setLineDash([4, 4]);
+    c.strokeStyle = 'rgba(255,255,255,.13)';
+    c.beginPath(); c.moveTo(lay.cx, lay.padTop); c.lineTo(lay.cx, lay.bottomY); c.stroke();
+    const zeroY = lay.gainToY(0);
+    c.strokeStyle = 'rgba(100,210,255,.18)';
+    c.beginPath(); c.moveTo(16, zeroY); c.lineTo(w - 16, zeroY); c.stroke();
+    c.setLineDash([]);
+
+    // Stage edge labels
+    c.fillStyle = 'rgba(255,255,255,.35)';
+    c.font = '600 9px ui-monospace, monospace';
+    c.textAlign = 'left'; c.fillText('L', 10, lay.bottomY - 2);
+    c.textAlign = 'right'; c.fillText('R', w - 10, lay.bottomY - 2);
+    c.textAlign = 'center';
+    c.fillText('BACK · ROOM', lay.cx, 11);
+    c.fillStyle = 'rgba(100,210,255,.65)';
+    c.fillText('LISTENER · FRONT', lay.cx, h - 6);
+
+    // Draw tether lines + orbs
+    for (const nd of nodes) {
+      const hot = OrbitMixer.dragging === nd.id || OrbitMixer.hover === nd.id;
+      c.save();
+      c.globalAlpha = nd.muted ? 0.35 : 0.7;
+      c.strokeStyle = nd.color;
+      c.lineWidth = hot ? 1.6 : 1;
+      c.beginPath(); c.moveTo(lay.cx, lay.bottomY + 4); c.lineTo(nd.x, nd.y); c.stroke();
+      c.restore();
+
+      // Reverb halo ring proportional to revSend
+      if ((nd.revSend || 0) > 1 && !nd.muted) {
+        const haloR = 14 + (nd.revSend / 100) * 18;
+        const grd = c.createRadialGradient(nd.x, nd.y, 6, nd.x, nd.y, haloR);
+        grd.addColorStop(0, nd.glow);
+        grd.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = grd;
+        c.beginPath(); c.arc(nd.x, nd.y, haloR, 0, TAU); c.fill();
+      }
+
+      c.save();
+      c.globalAlpha = nd.muted ? 0.42 : 1;
+      if (hot) {
+        c.shadowColor = nd.color;
+        c.shadowBlur = 14;
+      }
+      c.fillStyle = nd.color;
+      c.strokeStyle = hot ? '#ffffff' : 'rgba(255,255,255,.78)';
+      c.lineWidth = hot ? 2.2 : 1.5;
+      c.beginPath(); c.arc(nd.x, nd.y, hot ? 13 : 11, 0, TAU); c.fill(); c.stroke();
+      c.shadowBlur = 0;
+
+      c.fillStyle = '#05060a';
+      c.font = '800 9.5px -apple-system, sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(nd.label, nd.x, nd.y + 0.5);
+      c.restore();
+    }
+    c.restore();
+  }
+
+  function applyOrbitMove(id, pan, gainDb) {
+    const depth = clamp((6 - gainDb) / 30, 0, 1);
+    const rev = OrbitMixer.depthToVerb
+      ? Math.round(depth > 0.2 ? ((depth - 0.2) / 0.8) * 48 : 0)
+      : null;
+    if (id === 't1') {
+      MainMix.pan = pan;
+      MainMix.gainDb = clamp(gainDb, -24, 12);
+      if (rev !== null) MainMix.revSend = rev;
+    } else if (id === 't2') {
+      Layer.pan = pan;
+      Layer.gainDb = clamp(gainDb, -36, 12);
+      if (rev !== null) Layer.revSend = rev;
+    } else if (id === 't3' && Stems.clips.length) {
+      const target = Stems.clips.find((c) => c.id === Stems.selectedId) || Stems.clips[0];
+      const dPan = pan - (target.pan || 0);
+      const dGain = gainDb - (target.gainDb || 0);
+      for (const cl of Stems.clips) {
+        cl.pan = Math.round(clamp((cl.pan || 0) + dPan, -100, 100));
+        cl.gainDb = Number(clamp((cl.gainDb || 0) + dGain, -36, 9).toFixed(1));
+        if (rev !== null) cl.revSend = rev;
+      }
+    }
+    syncMixNodes();
+    renderLayersUI();
+    if (id === 't3') renderStemList();
+    if ($('#orbitReadout')) {
+      const pTxt = !pan ? 'Center' : (pan < 0 ? `${Math.abs(pan)}% L` : `${pan}% R`);
+      const gTxt = (gainDb > 0 ? '+' : '') + gainDb.toFixed(1) + ' dB';
+      const rTxt = rev !== null ? ` · Verb ${rev}%` : '';
+      $('#orbitReadout').textContent = `${id.toUpperCase()}: ${pTxt} · ${gTxt}${rTxt}`;
+    }
+  }
+
   function renderLayersUI() {
     if ($('#t1Name')) $('#t1Name').textContent = S.name || 'Main Track';
     if ($('#t1Mute')) $('#t1Mute').classList.toggle('mute-on', MainMix.mute);
@@ -30356,6 +31409,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if ($('#exStudioWrap')) $('#exStudioWrap').hidden = !hasStudioEdits;
     renderRackList();
     renderCompList();
+    if (typeof drawSoundstageOrbit === 'function') drawSoundstageOrbit();
   }
 
   function rackModuleInfo(id) {
@@ -30386,7 +31440,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const parts = [];
       if (SpatialFX.enabled) parts.push(`${Math.round(SpatialFX.azimuthDeg)}° · ${SpatialFX.distance.toFixed(1)}m`);
       if (SpatialFX.irOn) parts.push(`${SpatialFX.irName || SpatialFX.irPreset} ${Math.round(SpatialFX.irMix)}%`);
-      return { name: 'Binaural 3D & IR Space', sub: parts.length ? parts.join(' · ') : 'Neutral', accIdx: 12 };
+      return { name: 'Binaural 3D & IR Space', sub: parts.length ? parts.join(' · ') : 'Neutral', accIdx: 15 };
     }
     if (id === 'workletFx') {
       const wp = LiveWorkletFX.params;
@@ -30396,7 +31450,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (wp.choOn) parts.push('Chorus');
       if (wp.delOn) parts.push('Echo');
       if (wp.panOn) parts.push(wp.panMode === 'tremolo' ? 'Trem' : 'AutoPan');
-      return { name: 'Live Worklet FX Engine', sub: parts.length ? parts.join(' · ') : 'Neutral', accIdx: 9 };
+      return { name: 'Live Worklet FX Engine', sub: parts.length ? parts.join(' · ') : 'Neutral', accIdx: 11 };
     }
     if (id === 'masterMsLim') {
       const parts = [];
@@ -30432,6 +31486,59 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       host.append(row);
     });
     if ($('#exStudioWrap')) $('#exStudioWrap').hidden = !(Layer.active || Stems.clips.length > 0 || Regions.list.length > 0 || liveFxDirty());
+    if (typeof renderFxFlowRibbon === 'function') renderFxFlowRibbon();
+  }
+
+  function fxFlowShortMeta(id) {
+    const map = {
+      hpEq: ['EQ / HPF', 2],
+      gainEnv: ['Gain / Env', 0],
+      compLim: ['Comp', 4],
+      deess: ['De-Ess', 4],
+      spatial: ['3D Space', 12],
+      workletFx: ['Worklet', 9],
+      masterMsLim: ['M/S Lim', 5],
+    };
+    const [shortName, accIdx] = map[id] || [id, 0];
+    const info = rackModuleInfo(id);
+    return { shortName, sub: info.sub, accIdx: info.accIdx != null ? info.accIdx : accIdx };
+  }
+
+  function renderFxFlowRibbon() {
+    const host = $('#fxFlowRibbon');
+    if (!host) return;
+    const prevScroll = host.scrollLeft;
+    host.innerHTML = '';
+    const liveOn = P.liveFx && !P.liveBypass && !comparing;
+    let activeCount = 0;
+    FXRack.order.forEach((id, idx) => {
+      const meta = fxFlowShortMeta(id);
+      const dirty = fxModuleDirty(id);
+      const byp = !liveOn || !!FXRack.bypass[id];
+      if (!byp && dirty) activeCount++;
+      const node = document.createElement('div');
+      node.className = 'fx-flow-node' + (dirty && !byp ? ' is-active' : '') + (byp ? ' is-bypassed' : '');
+      node.setAttribute('role', 'listitem');
+      node.setAttribute('draggable', 'true');
+      node.dataset.rid = id;
+      node.dataset.idx = String(idx);
+      node.title = `${meta.shortName}: ${byp ? 'Bypassed' : meta.sub} · Click to toggle · Drag to reorder`;
+      node.innerHTML = `<i class="fx-fn-dot"></i>
+        <div class="fx-fn-txt"><span class="fx-fn-name">${meta.shortName}</span><span class="fx-fn-sub">${byp ? 'Bypassed' : meta.sub}</span></div>
+        <button type="button" class="fx-fn-edit" data-flowedit="${meta.accIdx}" title="Open ${meta.shortName} controls" aria-label="Open ${meta.shortName}">↗</button>`;
+      host.append(node);
+      if (idx < FXRack.order.length - 1) {
+        const arr = document.createElement('span');
+        arr.className = 'fx-flow-arrow';
+        arr.textContent = '›';
+        arr.setAttribute('aria-hidden', 'true');
+        host.append(arr);
+      }
+    });
+    if ($('#fxFlowStatus')) {
+      $('#fxFlowStatus').textContent = !P.liveFx ? 'Live FX off' : (P.liveBypass ? 'Dry bypass' : (activeCount ? `${activeCount} active` : 'Clean chain'));
+    }
+    host.scrollLeft = prevScroll;
   }
 
   function renderCompList() {
@@ -30995,6 +32102,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (!Stems.clips.length) {
       host.innerHTML = '<p class="empty-note">Drop jingles, SFX stings, or vocal ad-libs here and place them anywhere on the timeline.</p>';
       if (typeof syncExportScopeUI === 'function') syncExportScopeUI();
+      if (typeof drawSoundstageOrbit === 'function') drawSoundstageOrbit();
       return;
     }
     host.innerHTML = '';
@@ -31039,6 +32147,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       card.querySelector('b').textContent = st.name;
       host.appendChild(card);
     });
+    if (typeof syncExportScopeUI === 'function') syncExportScopeUI();
+    if (typeof drawSoundstageOrbit === 'function') drawSoundstageOrbit();
   }
 
   function buildClipPeaks(data, blockSize = PYR_BLK) {
@@ -31939,10 +33049,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (window.innerWidth >= 760) {
       $$('#sideTabs [data-stab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.stab === 'layers'));
       $$('#sidebar > .panel[data-stab]').forEach((pn) => { pn.hidden = pn.dataset.stab !== 'layers'; });
+      setTimeout(drawSoundstageOrbit, 40);
     } else {
       const lp = $('#layersHost').closest('.panel');
       if (lp) lp.hidden = false;
       openSheet('Tracks & Rack', lp, { tab: 'layers' });
+      setTimeout(drawSoundstageOrbit, 280);
     }
   }
 
@@ -32015,12 +33127,14 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       MainMix.gainDb = parseFloat(e.target.value) || 0;
       $('#t1GainOut').textContent = (MainMix.gainDb > 0 ? '+' : '') + MainMix.gainDb.toFixed(1) + ' dB';
       syncMixNodes();
+      drawSoundstageOrbit();
     });
     if ($('#t1Pan')) {
       $('#t1Pan').addEventListener('input', (e) => {
         MainMix.pan = parseFloat(e.target.value) || 0;
         $('#t1PanOut').textContent = !MainMix.pan ? 'Center' : (MainMix.pan < 0 ? Math.abs(Math.round(MainMix.pan)) + '% L' : Math.round(MainMix.pan) + '% R');
         syncMixNodes();
+        drawSoundstageOrbit();
       });
     }
     if ($('#t1RevSend')) {
@@ -32028,6 +33142,84 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         MainMix.revSend = parseFloat(e.target.value) || 0;
         $('#t1RevSendOut').textContent = Math.round(MainMix.revSend) + '%';
         syncMixNodes();
+        drawSoundstageOrbit();
+      });
+    }
+    if ($('#stageOrbitCanvas')) {
+      const ocv = $('#stageOrbitCanvas');
+      const oXY = (e) => {
+        const r = ocv.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width || 300, h: r.height || 170 };
+      };
+      ocv.addEventListener('pointerdown', (e) => {
+        const p = oXY(e);
+        const { nodes } = getOrbitNodes(p.w, p.h);
+        let best = null, bestD = 26;
+        for (const nd of nodes) {
+          const d = Math.hypot(p.x - nd.x, p.y - nd.y);
+          if (d < bestD) { bestD = d; best = nd; }
+        }
+        if (!best) return;
+        const now = performance.now();
+        if (OrbitMixer.lastTapId === best.id && (now - OrbitMixer.lastTapTime) < 320) {
+          applyOrbitMove(best.id, 0, 0);
+          OrbitMixer.lastTapId = null;
+          haptic(8);
+          return;
+        }
+        OrbitMixer.lastTapId = best.id;
+        OrbitMixer.lastTapTime = now;
+        OrbitMixer.dragging = best.id;
+        ocv.classList.add('is-dragging');
+        try { ocv.setPointerCapture(e.pointerId); } catch (_) {}
+        drawSoundstageOrbit();
+        haptic(5);
+      });
+      ocv.addEventListener('pointermove', (e) => {
+        const p = oXY(e);
+        if (!OrbitMixer.dragging) {
+          const { nodes } = getOrbitNodes(p.w, p.h);
+          let hov = null, bestD = 22;
+          for (const nd of nodes) {
+            const d = Math.hypot(p.x - nd.x, p.y - nd.y);
+            if (d < bestD) { bestD = d; hov = nd.id; }
+          }
+          if (hov !== OrbitMixer.hover) { OrbitMixer.hover = hov; drawSoundstageOrbit(); }
+          return;
+        }
+        const lay = orbitLayout(p.w, p.h);
+        const pan = lay.xToPan(p.x);
+        const gainDb = lay.yToGain(p.y);
+        applyOrbitMove(OrbitMixer.dragging, pan, gainDb);
+      });
+      const endOrbit = () => {
+        if (!OrbitMixer.dragging) return;
+        OrbitMixer.dragging = null;
+        ocv.classList.remove('is-dragging');
+        drawSoundstageOrbit();
+        scheduleSave();
+      };
+      ocv.addEventListener('pointerup', endOrbit);
+      ocv.addEventListener('pointercancel', endOrbit);
+    }
+    if ($('#btnOrbitDepthRev')) {
+      $('#btnOrbitDepthRev').addEventListener('click', (e) => {
+        OrbitMixer.depthToVerb = !OrbitMixer.depthToVerb;
+        e.currentTarget.setAttribute('aria-pressed', OrbitMixer.depthToVerb ? 'true' : 'false');
+        haptic(5);
+      });
+    }
+    if ($('#btnOrbitReset')) {
+      $('#btnOrbitReset').addEventListener('click', () => {
+        MainMix.pan = 0; MainMix.gainDb = 0; MainMix.revSend = 0;
+        if (hasTrack2Audio()) { Layer.pan = 0; Layer.gainDb = 0; Layer.revSend = 0; }
+        if (hasTrack3Audio()) {
+          for (const cl of Stems.clips) { cl.pan = 0; cl.gainDb = 0; cl.revSend = 0; }
+        }
+        syncMixNodes(); renderLayersUI(); renderStemList();
+        if ($('#orbitReadout')) $('#orbitReadout').textContent = 'All tracks centered (0 dB · Center)';
+        haptic(8);
+        scheduleSave();
       });
     }
     if ($('#t1DelSend')) {
@@ -32078,11 +33270,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       Layer.gainDb = parseFloat(e.target.value) || 0;
       $('#t2GainOut').textContent = (Layer.gainDb > 0 ? '+' : '') + Layer.gainDb.toFixed(1) + ' dB';
       syncMixNodes();
+      drawSoundstageOrbit();
     });
     $('#t2Pan').addEventListener('input', (e) => {
       Layer.pan = parseFloat(e.target.value) || 0;
       $('#t2PanOut').textContent = Layer.pan === 0 ? 'Center' : (Layer.pan < 0 ? Math.abs(Math.round(Layer.pan)) + '% L' : Math.round(Layer.pan) + '% R');
       syncMixNodes();
+      drawSoundstageOrbit();
     });
     if ($('#t2TrimIn')) {
       $('#t2TrimIn').addEventListener('input', (e) => {
@@ -32121,6 +33315,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         Layer.revSend = parseFloat(e.target.value) || 0;
         $('#t2RevSendOut').textContent = Math.round(Layer.revSend) + '%';
         syncMixNodes();
+        drawSoundstageOrbit();
       });
     }
     if ($('#t2DelSend')) {
@@ -32502,12 +33697,137 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     renderLayersUI();
   }
 
+  const FX_TOOL_SHORT = [
+    'Level & Fades', 'Normalize', '5-Band EQ', 'Match EQ', 'Comp & De-Ess',
+    'Master M/S', 'Reverb', 'Tempo & Pitch', 'Denoise & Room', 'Stereo',
+    'Voice FX', 'Live Worklet', 'Auto-Leveler', 'Stem Split', 'Multiband',
+    '3D Spatial', 'Vocal Double', 'De-Plosive & Breath'
+  ];
+  const FX_FAV_KEY = 'sonora.fxFavs.v1';
+  const FX_REC_KEY = 'sonora.fxRecent.v1';
+  function loadFxIndexList(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback.slice();
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.map(Number).filter((n) => Number.isInteger(n) && n >= 0) : fallback.slice();
+    } catch (_) { return fallback.slice(); }
+  }
+  function saveFxIndexList(key, arr) {
+    try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) {}
+  }
+  const FxQuick = {
+    favs: loadFxIndexList(FX_FAV_KEY, [2, 8, 4, 1]),
+    recent: loadFxIndexList(FX_REC_KEY, [0, 6]),
+  };
+  function pushRecentFx(accIdx) {
+    if (!Number.isInteger(accIdx) || accIdx < 0) return;
+    FxQuick.recent = [accIdx, ...FxQuick.recent.filter((i) => i !== accIdx)].slice(0, 6);
+    saveFxIndexList(FX_REC_KEY, FxQuick.recent);
+    renderFxFavStrip();
+  }
+  function togglePinFx(accIdx) {
+    const i = FxQuick.favs.indexOf(accIdx);
+    if (i >= 0) FxQuick.favs.splice(i, 1);
+    else FxQuick.favs.unshift(accIdx);
+    saveFxIndexList(FX_FAV_KEY, FxQuick.favs);
+    syncFxAccStars();
+    renderFxFavStrip();
+  }
+  function syncFxAccStars() {
+    $$('#fxHost .acc').forEach((acc, idx) => {
+      const star = acc.querySelector('.acc-star');
+      if (!star) return;
+      const pinned = FxQuick.favs.includes(idx);
+      star.setAttribute('aria-pressed', pinned ? 'true' : 'false');
+      star.textContent = pinned ? '★' : '☆';
+      star.title = pinned ? 'Unpin from Favorites' : 'Pin to Favorites';
+    });
+  }
+  function renderFxFavStrip() {
+    const strip = $('#fxFavStrip');
+    if (!strip) return;
+    const accs = $$('#fxHost .acc');
+    strip.innerHTML = '';
+    const seen = new Set();
+    const items = [];
+    for (const idx of FxQuick.favs) {
+      if (idx >= 0 && idx < accs.length && !seen.has(idx)) { seen.add(idx); items.push({ idx, pin: true }); }
+    }
+    for (const idx of FxQuick.recent) {
+      if (idx >= 0 && idx < accs.length && !seen.has(idx) && items.length < 8) { seen.add(idx); items.push({ idx, pin: false }); }
+    }
+    if (!items.length) {
+      strip.innerHTML = '<span style="font-size:11px;color:var(--txt-3)">Tap ☆ on any tool header below to pin it here.</span>';
+      return;
+    }
+    for (const it of items) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fx-fav-chip ' + (it.pin ? 'is-pin' : 'is-recent');
+      btn.dataset.jumpAcc = String(it.idx);
+      const rawTitle = FX_TOOL_SHORT[it.idx] || (accs[it.idx].querySelector('.acc-h') ? accs[it.idx].querySelector('.acc-h').textContent.trim() : 'Effect');
+      btn.title = `${rawTitle} · Tap to open`;
+      btn.innerHTML = `<b>${it.pin ? '★' : '↺'}</b><span>${rawTitle}</span>`;
+      strip.append(btn);
+    }
+  }
+  function jumpToFxAcc(idx) {
+    const accs = $$('#fxHost .acc');
+    const acc = accs[idx];
+    if (!acc) return;
+    acc.classList.add('open');
+    acc.classList.remove('is-jump-flash');
+    void acc.offsetWidth;
+    acc.classList.add('is-jump-flash');
+    setTimeout(() => acc.classList.remove('is-jump-flash'), 900);
+    pushRecentFx(idx);
+    setTimeout(() => {
+      acc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      drawEqCurve();
+      if (acc.id === 'matchEqAcc' && !MatchEQ.trackBands && hasAudio) MatchEQ.analyzeTrack();
+      else if (acc.id === 'matchEqAcc') drawMatchEqCanvas();
+    }, 45);
+  }
+
   function bindFx() {
     const host = $('#fxHost');
+    $$('#fxHost .acc').forEach((acc, idx) => {
+      acc.dataset.fxAccIdx = String(idx);
+      const h = acc.querySelector('.acc-h');
+      const caret = h && h.querySelector('.caret');
+      if (h && caret && !h.querySelector('.acc-star')) {
+        const star = document.createElement('span');
+        star.className = 'acc-star';
+        star.setAttribute('role', 'button');
+        star.setAttribute('tabindex', '0');
+        star.dataset.pinAcc = String(idx);
+        caret.before(star);
+      }
+    });
+    syncFxAccStars();
+    renderFxFavStrip();
+
     host.addEventListener('click', (e) => {
+      const jumpBtn = e.target.closest('[data-jump-acc]');
+      if (jumpBtn) {
+        haptic(5);
+        jumpToFxAcc(Number(jumpBtn.dataset.jumpAcc));
+        return;
+      }
+      const starBtn = e.target.closest('[data-pin-acc]');
+      if (starBtn) {
+        e.stopPropagation();
+        e.preventDefault();
+        togglePinFx(Number(starBtn.dataset.pinAcc));
+        haptic(6);
+        return;
+      }
       const accH = e.target.closest('.acc-h');
       if (accH) {
         accH.parentElement.classList.toggle('open');
+        const openIdx = Number(accH.parentElement.dataset.fxAccIdx);
+        if (accH.parentElement.classList.contains('open') && !Number.isNaN(openIdx)) pushRecentFx(openIdx);
         setTimeout(() => {
           drawEqCurve();
           if (accH.parentElement.id === 'matchEqAcc' && accH.parentElement.classList.contains('open')) {
@@ -32519,12 +33839,14 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       }
       const act = e.target.closest('[data-act]');
       if (!act) return;
+      const parentAcc = act.closest('.acc');
+      if (parentAcc && parentAcc.dataset.fxAccIdx != null) pushRecentFx(Number(parentAcc.dataset.fxAccIdx));
       haptic(6);
       const map = {
         gain: doGain, fadeIn: () => doFade('in'), fadeOut: () => doFade('out'), dc: doDC,
         normalize: doNormalize, podcastMaster: doPodcastAutoMaster, eq: doEq, eqReset: resetEq, reverb: doReverb,
         stretch: doStretch, pitch: doPitch, formant: doFormant, autoNoise: () => autoDetectNoiseFloor(false), profile: captureProfile, denoise: doDenoise,
-        compress: doCompress, deess: doDeEss, scanClip: doScanClip, declip: doDeclip, scanDeclick: doScanDeclick, declick: doDeclick, dereverb: doDereverb, capRoom: captureProfile, fillRoom: doFillRoomTone, patchSilence: doPatchSilentGaps,
+        compress: doCompress, deess: doDeEss, scanVocalClean: doScanVocalClean, deplosive: doDeplosive, breathTamer: doBreathTamer, cleanVocalBoth: doCleanVocalBoth, scanClip: doScanClip, declip: doDeclip, scanDeclick: doScanDeclick, declick: doDeclick, dereverb: doDereverb, capRoom: captureProfile, fillRoom: doFillRoomTone, patchSilence: doPatchSilentGaps,
         mono: doMono, stereo: doStereo, keepL: () => doKeepChannel(0), keepR: () => doKeepChannel(1), swapLR: doSwapLR, stereoShape: doStereoShape,
         vocRemove: () => doVocalTool('remove'), vocIsolate: () => doVocalTool('isolate'), creativeFx: doCreativeFx, mix: doMix,
         masterLimit: doBakeMasterLimit,
@@ -32559,6 +33881,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         fxDeclipHead: (v) => v.toFixed(1) + ' dB',
         fxDeclickSens: (v) => Math.round(v) + '%',
         fxDeclickWidth: (v) => Math.round(v) + ' ms',
+        fxDpSens: (v) => Math.round(v) + '%',
+        fxDpCut: (v) => Math.round(v) + ' dB',
+        fxDpFreq: (v) => Math.round(v) + ' Hz',
+        fxBrSens: (v) => Math.round(v) + '%',
+        fxBrCut: (v) => Math.round(v) + ' dB',
+        fxBrCeil: (v) => Math.round(v) + ' dB',
         fxVocStrength: (v) => Math.round(v) + '%',
         cfxChoRate: (v) => v.toFixed(1) + ' Hz',
         cfxChoDepth: (v) => v.toFixed(1) + ' ms',
@@ -32572,7 +33900,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         cfxPanRate: (v) => v.toFixed(1) + ' Hz',
         cfxPanDepth: (v) => Math.round(v) + '%',
       };
-      const labelIds = { fxGain: 'fxGainOut', fxFadeIn: 'fxFadeInOut', fxFadeOut: 'fxFadeOutOut', fxNormTarget: 'fxNormTargetOut', eqLow: 'eqLowOut', eqLowMid: 'eqLowMidOut', eqLowMidF: 'eqLowMidFVal', eqMid: 'eqMidOut', eqPres: 'eqPresOut', eqPresF: 'eqPresFVal', eqHigh: 'eqHighOut', eqHp: 'eqHpOut', eqMidF: 'eqMidFVal', eqMidQ: 'eqMidQVal', fxDeRevAmt: 'fxDeRevAmtOut', fxCompThr: 'fxCompThrOut', fxCompRatio: 'fxCompRatioOut', fxCompAtt: 'fxCompAttOut', fxCompRel: 'fxCompRelOut', fxCompMakeup: 'fxCompMakeupOut', fxLimCeil: 'fxLimCeilOut', fxDeEssFreq: 'fxDeEssFreqOut', fxDeEssAmt: 'fxDeEssAmtOut', fxMasterWidth: 'fxMasterWidthOut', fxMasterMonoHz: 'fxMasterMonoHzOut', fxBrickDrive: 'fxBrickDriveOut', fxBrickCeil: 'fxBrickCeilOut', fxRevSize: 'fxRevSizeOut', fxRevWet: 'fxRevWetOut', fxRevDecay: 'fxRevDecayOut', fxRevDamp: 'fxRevDampOut', fxStretchAmt: 'fxStretchAmtOut', fxPitch: 'fxPitchOut', fxFormant: 'fxFormantOut', fxMatchAmt: 'fxMatchAmtOut', fxDnAmt: 'fxDnAmtOut', fxDnFloor: 'fxDnFloorOut', fxDnSmooth: 'fxDnSmoothOut', fxSilLen: 'fxSilLenOut', fxStWidth: 'fxStWidthOut', fxStPan: 'fxStPanOut', fxDeclipThr: 'fxDeclipThrOut', fxDeclipHead: 'fxDeclipHeadOut', fxDeclickSens: 'fxDeclickSensOut', fxDeclickWidth: 'fxDeclickWidthOut', fxVocStrength: 'fxVocStrengthOut', cfxChoRate: 'cfxChoRateOut', cfxChoDepth: 'cfxChoDepthOut', cfxChoMix: 'cfxChoMixOut', cfxDelMs: 'cfxDelMsOut', cfxDelFb: 'cfxDelFbOut', cfxDelMix: 'cfxDelMixOut', cfxLofiBits: 'cfxLofiBitsOut', cfxLofiDown: 'cfxLofiDownOut', cfxLofiDrive: 'cfxLofiDriveOut', cfxPanRate: 'cfxPanRateOut', cfxPanDepth: 'cfxPanDepthOut' };
+      const labelIds = { fxGain: 'fxGainOut', fxFadeIn: 'fxFadeInOut', fxFadeOut: 'fxFadeOutOut', fxNormTarget: 'fxNormTargetOut', eqLow: 'eqLowOut', eqLowMid: 'eqLowMidOut', eqLowMidF: 'eqLowMidFVal', eqMid: 'eqMidOut', eqPres: 'eqPresOut', eqPresF: 'eqPresFVal', eqHigh: 'eqHighOut', eqHp: 'eqHpOut', eqMidF: 'eqMidFVal', eqMidQ: 'eqMidQVal', fxDeRevAmt: 'fxDeRevAmtOut', fxCompThr: 'fxCompThrOut', fxCompRatio: 'fxCompRatioOut', fxCompAtt: 'fxCompAttOut', fxCompRel: 'fxCompRelOut', fxCompMakeup: 'fxCompMakeupOut', fxLimCeil: 'fxLimCeilOut', fxDeEssFreq: 'fxDeEssFreqOut', fxDeEssAmt: 'fxDeEssAmtOut', fxMasterWidth: 'fxMasterWidthOut', fxMasterMonoHz: 'fxMasterMonoHzOut', fxBrickDrive: 'fxBrickDriveOut', fxBrickCeil: 'fxBrickCeilOut', fxRevSize: 'fxRevSizeOut', fxRevWet: 'fxRevWetOut', fxRevDecay: 'fxRevDecayOut', fxRevDamp: 'fxRevDampOut', fxStretchAmt: 'fxStretchAmtOut', fxPitch: 'fxPitchOut', fxFormant: 'fxFormantOut', fxMatchAmt: 'fxMatchAmtOut', fxDnAmt: 'fxDnAmtOut', fxDnFloor: 'fxDnFloorOut', fxDnSmooth: 'fxDnSmoothOut', fxSilLen: 'fxSilLenOut', fxStWidth: 'fxStWidthOut', fxStPan: 'fxStPanOut', fxDeclipThr: 'fxDeclipThrOut', fxDeclipHead: 'fxDeclipHeadOut', fxDeclickSens: 'fxDeclickSensOut', fxDeclickWidth: 'fxDeclickWidthOut', fxDpSens: 'fxDpSensOut', fxDpCut: 'fxDpCutOut', fxDpFreq: 'fxDpFreqOut', fxBrSens: 'fxBrSensOut', fxBrCut: 'fxBrCutOut', fxBrCeil: 'fxBrCeilOut', fxVocStrength: 'fxVocStrengthOut', cfxChoRate: 'cfxChoRateOut', cfxChoDepth: 'cfxChoDepthOut', cfxChoMix: 'cfxChoMixOut', cfxDelMs: 'cfxDelMsOut', cfxDelFb: 'cfxDelFbOut', cfxDelMix: 'cfxDelMixOut', cfxLofiBits: 'cfxLofiBitsOut', cfxLofiDown: 'cfxLofiDownOut', cfxLofiDrive: 'cfxLofiDriveOut', cfxPanRate: 'cfxPanRateOut', cfxPanDepth: 'cfxPanDepthOut' };
       if (outs[id]) {
         const v = parseFloat(e.target.value) || 0;
         const out = $('#' + labelIds[id]);
@@ -32698,10 +34026,70 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         haptic(5);
       });
     }
+    if ($('#fxFlowRibbon')) {
+      const rib = $('#fxFlowRibbon');
+      let dragRid = null;
+      rib.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-flowedit]');
+        if (editBtn) {
+          e.stopPropagation();
+          const accIdx = Number(editBtn.dataset.flowedit);
+          jumpToFxAcc(accIdx);
+          haptic(5);
+          return;
+        }
+        const node = e.target.closest('.fx-flow-node');
+        if (!node) return;
+        const id = node.dataset.rid;
+        if (!id) return;
+        FXRack.bypass[id] = !FXRack.bypass[id];
+        syncLiveFxNodes();
+        haptic(6);
+      });
+      rib.addEventListener('dragstart', (e) => {
+        const node = e.target.closest('.fx-flow-node');
+        if (!node) return;
+        dragRid = node.dataset.rid;
+        if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragRid); }
+      });
+      rib.addEventListener('dragover', (e) => {
+        const node = e.target.closest('.fx-flow-node');
+        if (!node || !dragRid || node.dataset.rid === dragRid) return;
+        e.preventDefault();
+        $$('#fxFlowRibbon .fx-flow-node.is-drop').forEach((n) => n.classList.remove('is-drop'));
+        node.classList.add('is-drop');
+      });
+      rib.addEventListener('dragleave', (e) => {
+        const node = e.target.closest('.fx-flow-node');
+        if (node) node.classList.remove('is-drop');
+      });
+      rib.addEventListener('drop', (e) => {
+        const node = e.target.closest('.fx-flow-node');
+        $$('#fxFlowRibbon .fx-flow-node.is-drop').forEach((n) => n.classList.remove('is-drop'));
+        if (!node || !dragRid) return;
+        e.preventDefault();
+        const targetRid = node.dataset.rid;
+        if (!targetRid || targetRid === dragRid) return;
+        const fromIdx = FXRack.order.indexOf(dragRid);
+        const toIdx = FXRack.order.indexOf(targetRid);
+        if (fromIdx >= 0 && toIdx >= 0) {
+          FXRack.order.splice(fromIdx, 1);
+          FXRack.order.splice(toIdx, 0, dragRid);
+          reconnectRackNodes();
+          renderRackList();
+          haptic(8);
+        }
+        dragRid = null;
+      });
+      rib.addEventListener('dragend', () => {
+        dragRid = null;
+        $$('#fxFlowRibbon .fx-flow-node.is-drop').forEach((n) => n.classList.remove('is-drop'));
+      });
+    }
     if ($('#stemFocus')) $('#stemFocus').addEventListener('input', (e) => {
       if ($('#stemFocusOut')) $('#stemFocusOut').textContent = Math.round(parseFloat(e.target.value) || 85) + '%';
     });
-    if ($('#btnRunStemSplit')) $('#btnRunStemSplit').addEventListener('click', runSmartStemSeparation);
+    if ($('#btnRunStemSplit')) $('#btnRunStemSplit').addEventListener('click', () => { const a = $('#stemSepAcc'); if (a && a.dataset.fxAccIdx != null) pushRecentFx(Number(a.dataset.fxAccIdx)); runSmartStemSeparation(); });
     $('#fxLiveToggle').addEventListener('click', () => {
       P.liveFx = !P.liveFx; syncLiveFxNodes(); haptic(6);
     });
@@ -33056,6 +34444,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if ($('#btnApplyMultiband')) {
       $('#btnApplyMultiband').addEventListener('click', async () => {
         if (!hasAudio || processing) return;
+        const mbAcc = $('#multibandAcc');
+        if (mbAcc && mbAcc.dataset.fxAccIdx != null) pushRecentFx(Number(mbAcc.dataset.fxAccIdx));
         const r = scopeRange();
         const ratio = val('#mbRatio') || 3;
         const opts = {
@@ -33256,6 +34646,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if ($('#btnRunVocalDouble')) {
       $('#btnRunVocalDouble').addEventListener('click', async () => {
         if (!hasAudio || processing) return;
+        const vdAcc = $('#vocalDoubleAcc');
+        if (vdAcc && vdAcc.dataset.fxAccIdx != null) pushRecentFx(Number(vdAcc.dataset.fxAccIdx));
         const r = scopeRange();
         const mode = ($('#vdMode') && $('#vdMode').value) || 'unison';
         const dest = ($('#vdDest') && $('#vdDest').value) || 'layer';
@@ -33294,6 +34686,27 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     syncEnvUI();
     syncPanEnvUI();
     syncRefUI();
+    if ($('#eqModeSeg')) {
+      $('#eqModeSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-eqmode]');
+        if (!b) return;
+        EqDraw.mode = b.dataset.eqmode === 'draw' ? 'draw' : 'nodes';
+        $$('#eqModeSeg [data-eqmode]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.eqmode === EqDraw.mode ? 'true' : 'false'));
+        if ($('#eqCurveWrap')) $('#eqCurveWrap').classList.toggle('is-draw', EqDraw.mode === 'draw');
+        if ($('#eqReadout')) $('#eqReadout').textContent = EqDraw.mode === 'draw' ? 'Pencil: Draw curve across RTA' : 'Drag nodes · Live RTA';
+        haptic(5);
+      });
+    }
+    if ($('#eqTilt')) {
+      $('#eqTilt').addEventListener('input', (e) => applyTiltEq(parseFloat(e.target.value) || 0));
+    }
+    if ($('#btnEqTiltZero')) {
+      $('#btnEqTiltZero').addEventListener('click', () => {
+        if ($('#eqTilt')) $('#eqTilt').value = 0;
+        applyTiltEq(0);
+        haptic(5);
+      });
+    }
   }
   let stretchMode = 'pct';
   function setStretchMode(m) {
@@ -33305,15 +34718,81 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     $('#fxStretchBpm').setAttribute('aria-pressed', m === 'bpm');
     $('#fxStretchAmtOut').textContent = (m === 'pct' ? '+0%' : '120 bpm');
   }
+  const EqDraw = { mode: 'nodes', bins: null, drawing: false, lastCol: -1 };
+  function setEqBandVal(gId, gainDb) {
+    const g = Math.round(clamp(gainDb, -18, 18) * 2) / 2;
+    if ($('#' + gId)) {
+      $('#' + gId).value = g;
+      if ($('#' + gId + 'Out')) $('#' + gId + 'Out').textContent = g.toFixed(1);
+    }
+  }
+  function setEqFreqVal(fId, hz) {
+    const f = Math.round(hz / 10) * 10;
+    if ($('#' + fId)) {
+      $('#' + fId).value = f;
+      if ($('#' + fId + 'Val')) $('#' + fId + 'Val').textContent = fmtHz(f);
+      if ($('#' + fId + 'Out')) $('#' + fId + 'Out').textContent = fmtHz(f);
+    }
+  }
+  function applyTiltEq(tiltDb) {
+    const t = clamp(tiltDb || 0, -12, 12);
+    EqDraw.bins = null;
+    if ($('#eqTiltOut')) {
+      $('#eqTiltOut').textContent = Math.abs(t) < 0.2 ? 'Flat' : (t > 0 ? `+${t.toFixed(1)} Bright` : `${t.toFixed(1)} Warm`);
+    }
+    setEqBandVal('eqLow', -0.85 * t);
+    setEqBandVal('eqLowMid', -0.42 * t);
+    setEqBandVal('eqMid', 0);
+    setEqBandVal('eqPres', 0.45 * t);
+    setEqBandVal('eqHigh', 0.85 * t);
+    if ($('#eqReadout')) {
+      $('#eqReadout').textContent = Math.abs(t) < 0.2 ? 'Tilt EQ: Flat' : `Tilt EQ: ${t > 0 ? '+' : ''}${t.toFixed(1)} dB`;
+    }
+    drawEqCurve(); syncLiveFxNodes();
+  }
+  function fitEqBandsFromDrawnBins() {
+    const bins = EqDraw.bins;
+    if (!bins || !bins.length) return;
+    const fMin = 20, fMax = 20000;
+    const lMin = Math.log10(fMin), lRange = Math.log10(fMax) - lMin;
+    const binFreq = (i) => Math.pow(10, lMin + (i / (bins.length - 1)) * lRange);
+    const zoneAvg = (fLo, fHi) => {
+      let sum = 0, cnt = 0, peakAbs = -1, peakF = (fLo + fHi) * 0.5;
+      for (let i = 0; i < bins.length; i++) {
+        const f = binFreq(i);
+        if (f >= fLo && f <= fHi) {
+          sum += bins[i]; cnt++;
+          if (Math.abs(bins[i]) > peakAbs) { peakAbs = Math.abs(bins[i]); peakF = f; }
+        }
+      }
+      return { avg: cnt ? sum / cnt : 0, peakF };
+    };
+    const lowZ = zoneAvg(20, 190);
+    const lmZ = zoneAvg(190, 650);
+    const midZ = zoneAvg(650, 2200);
+    const prZ = zoneAvg(2200, 6000);
+    const hiZ = zoneAvg(6000, 20000);
+    setEqBandVal('eqLow', lowZ.avg);
+    setEqBandVal('eqLowMid', lmZ.avg - lowZ.avg * 0.25);
+    setEqFreqVal('eqLowMidF', clamp(lmZ.peakF, 80, 850));
+    setEqBandVal('eqMid', midZ.avg);
+    setEqFreqVal('eqMidF', clamp(midZ.peakF, 200, 8000));
+    setEqBandVal('eqPres', prZ.avg - hiZ.avg * 0.25);
+    setEqFreqVal('eqPresF', clamp(prZ.peakF, 1500, 7500));
+    setEqBandVal('eqHigh', hiZ.avg);
+    if ($('#eqTilt')) { $('#eqTilt').value = 0; if ($('#eqTiltOut')) $('#eqTiltOut').textContent = 'Custom'; }
+  }
   function resetEq() {
     for (const id of ['eqLow', 'eqLowMid', 'eqMid', 'eqPres', 'eqHigh']) { if ($('#' + id)) { $('#' + id).value = 0; $('#' + id + 'Out').textContent = '0'; } }
     if ($('#eqHp')) { $('#eqHp').value = 20; $('#eqHpOut').textContent = 'Off'; }
+    if ($('#eqTilt')) { $('#eqTilt').value = 0; if ($('#eqTiltOut')) $('#eqTiltOut').textContent = 'Flat'; }
+    EqDraw.bins = null; EqDraw.drawing = false; EqDraw.lastCol = -1;
     if ($('#eqLowMidF')) { $('#eqLowMidF').value = 320; $('#eqLowMidFVal').textContent = fmtHz(320); $('#eqLowMidFOut').textContent = fmtHz(320); }
     $('#eqMidF').value = 1200; $('#eqMidFVal').textContent = fmtHz(1200); $('#eqMidFOut').textContent = fmtHz(1200);
     if ($('#eqPresF')) { $('#eqPresF').value = 3600; $('#eqPresFVal').textContent = fmtHz(3600); $('#eqPresFOut').textContent = fmtHz(3600); }
     $('#eqMidQ').value = 1; $('#eqMidQVal').textContent = '1.0';
-    if ($('#eqReadout')) $('#eqReadout').textContent = 'Drag nodes · Live RTA';
-    drawEqCurve();
+    if ($('#eqReadout')) $('#eqReadout').textContent = EqDraw.mode === 'draw' ? 'Pencil: Draw curve across RTA' : 'Drag nodes · Live RTA';
+    drawEqCurve(); syncLiveFxNodes();
   }
   let eqDragBand = -1;
   function eqCanvasNodes() {
@@ -33352,8 +34831,38 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if ($('#eqReadout')) $('#eqReadout').textContent = nd.id + ': ' + fmtHz(freq) + ' · ' + (gain > 0 ? '+' : '') + gain.toFixed(1) + ' dB';
       drawEqCurve(); syncLiveFxNodes();
     };
+    const drawStrokePt = (pt) => {
+      const N = 32;
+      if (!EqDraw.bins) EqDraw.bins = new Float32Array(N);
+      const col = clamp(Math.round((pt.x / Math.max(1, pt.w)) * (N - 1)), 0, N - 1);
+      const db = clamp(((pt.h / 2 - pt.y) / Math.max(12, pt.h / 2 - 8)) * 18, -18, 18);
+      if (EqDraw.lastCol >= 0 && Math.abs(col - EqDraw.lastCol) > 0) {
+        const c0 = EqDraw.lastCol, d0 = EqDraw.bins[c0];
+        const step = col > c0 ? 1 : -1;
+        for (let k = c0; ; k += step) {
+          const u = Math.abs(k - c0) / Math.max(1, Math.abs(col - c0));
+          EqDraw.bins[k] = lerp(d0, db, u);
+          if (k === col) break;
+        }
+      } else {
+        EqDraw.bins[col] = db;
+      }
+      EqDraw.lastCol = col;
+      const f = Math.pow(10, lMin + (col / (N - 1)) * lRange);
+      fitEqBandsFromDrawnBins();
+      if ($('#eqReadout')) $('#eqReadout').textContent = 'Draw: ' + fmtHz(f) + ' · ' + (db > 0 ? '+' : '') + db.toFixed(1) + ' dB';
+      drawEqCurve(); syncLiveFxNodes();
+    };
     cv.addEventListener('pointerdown', (e) => {
       const pt = xyFromEv(e);
+      if (EqDraw.mode === 'draw') {
+        EqDraw.drawing = true;
+        EqDraw.lastCol = -1;
+        cv.setPointerCapture(e.pointerId);
+        drawStrokePt(pt);
+        haptic(5);
+        return;
+      }
       const nodes = eqCanvasNodes();
       let best = -1, bestD = 26;
       nodes.forEach((nd, idx) => {
@@ -33369,10 +34878,16 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       haptic(5);
     });
     cv.addEventListener('pointermove', (e) => {
+      if (EqDraw.drawing) { drawStrokePt(xyFromEv(e)); return; }
       if (eqDragBand < 0) return;
       applyNodeXY(eqDragBand, xyFromEv(e));
     });
-    const endEqDrag = () => { eqDragBand = -1; drawEqCurve(); };
+    const endEqDrag = () => {
+      eqDragBand = -1;
+      EqDraw.drawing = false;
+      EqDraw.lastCol = -1;
+      drawEqCurve();
+    };
     cv.addEventListener('pointerup', endEqDrag);
     cv.addEventListener('pointercancel', endEqDrag);
   }
@@ -33444,6 +34959,23 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       c.fillStyle = 'rgba(255, 159, 10, .9)';
       c.font = '600 9px ui-monospace, monospace';
       c.fillText('REF SPECTRUM', 6, 11);
+      c.restore();
+    }
+
+    // Freehand Drawn Curve Overlay
+    if (EqDraw.bins && EqDraw.bins.length) {
+      c.save();
+      c.strokeStyle = 'rgba(255, 214, 10, .82)';
+      c.lineWidth = 1.6;
+      c.setLineDash([5, 3]);
+      c.beginPath();
+      for (let i = 0; i < EqDraw.bins.length; i++) {
+        const dx = (i / (EqDraw.bins.length - 1)) * w;
+        const dy = h / 2 - (clamp(EqDraw.bins[i], -18, 18) / 18) * (h / 2 - 8);
+        i === 0 ? c.moveTo(dx, dy) : c.lineTo(dx, dy);
+      }
+      c.stroke();
+      c.setLineDash([]);
       c.restore();
     }
 
@@ -35447,7 +36979,14 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (ctx && recGainNode) recGainNode.gain.setTargetAtTime(Math.pow(10, db / 20), ctx.currentTime, 0.015);
     if (ctx && recMonNode) recMonNode.gain.setTargetAtTime($('#recMonitor') && $('#recMonitor').checked ? 1 : 0, ctx.currentTime, 0.015);
   }
-  const RecAnchor = { mode: 'playhead', markerIdx: -1, sec: 0, endSec: null, label: 'Playhead', usePreRoll: false, backingUserOff: false };
+  const RecAnchor = { mode: 'playhead', markerIdx: -1, sec: 0, endSec: null, label: 'Playhead', usePreRoll: true, preRollMode: '2s', autoPunchOut: false, preClick: true, inPreRoll: false, abortPreRoll: false, backingUserOff: false };
+  function getRecPreRollSec() {
+    if (!RecAnchor.usePreRoll || RecAnchor.preRollMode === 'off') return 0;
+    if (RecAnchor.preRollMode === '1s') return 1.0;
+    if (RecAnchor.preRollMode === '4s') return 4.0;
+    if (RecAnchor.preRollMode === '1bar') return clamp(4 * (60 / clamp(Metro.bpm || 120, 40, 240)), 0.8, 8.0);
+    return 2.0;
+  }
   const REC_PRESETS = ['podcast', 'clean', 'singing', 'raw'];
   const REC_PRESET_LABELS = { podcast: 'Podcast', clean: 'Clean', singing: 'Vocal Hi-Fi', raw: 'Raw Studio' };
   function syncRecPresetHud() {
@@ -35818,6 +37357,39 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       $('#recPreRollBtn').setAttribute('aria-pressed', String(!!RecAnchor.usePreRoll));
       $('#recPreRollBtn').classList.toggle('on', !!RecAnchor.usePreRoll);
     }
+    const showPunchDeck = !!(hasAudio && curDest !== 'new');
+    if ($('#recPunchDeck')) $('#recPunchDeck').hidden = !showPunchDeck;
+    if ($('#recStage')) $('#recStage').classList.toggle('is-preroll', !!RecAnchor.inPreRoll);
+    if (RecAnchor.inPreRoll && $('#recBadgeTxt')) $('#recBadgeTxt').textContent = 'Pre-roll';
+    if (showPunchDeck) {
+      const activePr = RecAnchor.usePreRoll ? (RecAnchor.preRollMode || '2s') : 'off';
+      $$('#recPreRollPills [data-preroll]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preroll === activePr)));
+      const [sa, sb] = selRange();
+      const hasSelWindow = hasAudio && (sb - sa > 64) && !(sa <= 0 && sb >= S.data[0].length - 1);
+      if ($('#recAutoPunchBtn')) {
+        $('#recAutoPunchBtn').disabled = !hasSelWindow;
+        if (!hasSelWindow && RecAnchor.autoPunchOut) RecAnchor.autoPunchOut = false;
+        $('#recAutoPunchBtn').setAttribute('aria-pressed', String(!!RecAnchor.autoPunchOut));
+        $('#recAutoPunchBtn').classList.toggle('on', !!RecAnchor.autoPunchOut);
+      }
+      if ($('#recPreClickBtn')) {
+        $('#recPreClickBtn').setAttribute('aria-pressed', String(!!RecAnchor.preClick));
+        $('#recPreClickBtn').classList.toggle('on', !!RecAnchor.preClick);
+      }
+      const preS = getRecPreRollSec();
+      const punchEnd = (RecAnchor.autoPunchOut && hasSelWindow) ? (sb / S.rate) : RecAnchor.endSec;
+      const punchInAt = (RecAnchor.autoPunchOut && hasSelWindow) ? (sa / S.rate) : RecAnchor.sec;
+      if ($('#recPunchInfo')) {
+        const preTxt = preS > 0 ? `Pre-roll ${preS.toFixed(1)}s` : 'Direct start';
+        const outTxt = punchEnd ? ` → Out @ ${fmtTime(punchEnd, true)}` : '';
+        $('#recPunchInfo').textContent = `${preTxt} → In @ ${fmtTime(punchInAt, true)}${outTxt}`;
+      }
+    }
+    if ($('#recPunchReplaceBtn')) {
+      const [sa, sb] = selRange();
+      const hasSelWindow = hasAudio && (sb - sa > 64) && !(sa <= 0 && sb >= S.data[0].length - 1);
+      $('#recPunchReplaceBtn').hidden = !(hasSelWindow && recDecoded);
+    }
     if ($('#recHint')) {
       $('#recHint').textContent = isRec
         ? (RecAnchor.mode === 'selection' && RecAnchor.endSec ? `Recording punch (${fmtTime(RecAnchor.sec, true)} → ${fmtTime(RecAnchor.endSec, true)})` : 'Recording live — tap the red square when finished')
@@ -35971,6 +37543,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     toast('Take ' + recTakes.length + ' ready — preview or place on timeline', 'ok', 2600);
   }
   async function startRecording() {
+    if (RecAnchor.inPreRoll) {
+      RecAnchor.abortPreRoll = true;
+      pausePlay();
+      return;
+    }
     if (recActive) return stopRecording();
     if (importing || processing || recordingPending || recCounting) return;
     if (!panelNode || panelNode.id !== 'recordPanel') return openRecordStudio();
@@ -35985,20 +37562,53 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       resolveRecAnchor();
       const destNow = ($('#recDest') && $('#recDest').value) || 'new';
       const wantOverdub = hasAudio && destNow !== 'new' && $('#recOverdub') && $('#recOverdub').checked;
-      const anchorSec = hasAudio ? RecAnchor.sec : 0;
-      if (wantOverdub && RecAnchor.usePreRoll && anchorSec > 0.35 && !recUseCountdown) {
-        const preStart = Math.max(0, anchorSec - 2.0);
-        const waitMs = Math.round((anchorSec - preStart) * 1000);
+      const [sa, sb] = hasAudio ? selRange() : [0, 0];
+      const hasSelWindow = hasAudio && (sb - sa > 64) && !(sa <= 0 && sb >= S.data[0].length - 1);
+      const punchActive = !!(hasAudio && destNow !== 'new' && RecAnchor.autoPunchOut && hasSelWindow);
+      const anchorSec = punchActive ? (sa / S.rate) : (hasAudio ? RecAnchor.sec : 0);
+      const punchOutSec = punchActive ? (sb / S.rate) : null;
+      const preRollSec = (hasAudio && destNow !== 'new' && !recUseCountdown) ? getRecPreRollSec() : 0;
+
+      if (hasAudio && destNow !== 'new' && preRollSec > 0.15 && anchorSec > 0.2 && !recUseCountdown) {
+        const preStart = Math.max(0, anchorSec - preRollSec);
+        const actualPre = Math.max(0.15, anchorSec - preStart);
+        const waitMs = Math.round(actualPre * 1000);
         seek(preStart, false);
         if ($('#recMonitor') && $('#recMonitor').checked) {
           $('#recMonitor').checked = false; syncRecGainMonitor();
         }
+        RecAnchor.inPreRoll = true;
+        RecAnchor.abortPreRoll = false;
         recCounting = true;
-        if ($('#recHint')) $('#recHint').textContent = `Pre-roll cue (${(waitMs / 1000).toFixed(1)}s) → punch-in @ ${fmtTime(anchorSec, true)}`;
-        play();
-        await new Promise((r) => setTimeout(r, waitMs));
+        syncRecUI();
+        if ($('#recHint')) $('#recHint').textContent = `Pre-roll (${actualPre.toFixed(1)}s) → Punch In @ ${fmtTime(anchorSec, true)}`;
+        // Schedule optional metronome cue clicks during Pre-Roll
+        if (RecAnchor.preClick && ctx) {
+          const beatSec = 60 / clamp(Metro.bpm || 120, 40, 240);
+          const nBeats = Math.max(1, Math.floor(actualPre / beatSec));
+          for (let b = 0; b < nBeats; b++) {
+            scheduleClickBeat(ctx.currentTime + Math.max(0.02, actualPre - (nBeats - b) * beatSec), b);
+          }
+        }
+        if (wantOverdub) play();
+        const tPre0 = performance.now();
+        while (performance.now() - tPre0 < waitMs) {
+          if (RecAnchor.abortPreRoll || !panelNode || panelNode.id !== 'recordPanel') {
+            RecAnchor.inPreRoll = false; recCounting = false; pausePlay();
+            if ($('#recProgFill')) $('#recProgFill').style.width = '0%';
+            syncRecUI();
+            return;
+          }
+          const el = (performance.now() - tPre0) / 1000;
+          const rem = Math.max(0, actualPre - el);
+          if ($('#recTimer')) $('#recTimer').textContent = 'PRE ' + rem.toFixed(1) + 's';
+          if ($('#recProgFill')) $('#recProgFill').style.width = clamp((el / actualPre) * 100, 0, 100).toFixed(1) + '%';
+          await new Promise((r) => setTimeout(r, 45));
+        }
+        RecAnchor.inPreRoll = false;
         recCounting = false;
-        if (!panelNode || panelNode.id !== 'recordPanel') { pausePlay(); return; }
+        if ($('#recProgFill')) $('#recProgFill').style.width = '0%';
+        if (!panelNode || panelNode.id !== 'recordPanel') { pausePlay(); syncRecUI(); return; }
       } else {
         if (hasAudio && destNow !== 'new') seek(anchorSec, false);
       }
@@ -36041,13 +37651,22 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         recOverdubActive = false;
       }
       $('#recordStatus').hidden = false;
+      const punchWindowMs = (punchOutSec && punchOutSec > anchorSec + 0.15) ? Math.round((punchOutSec - anchorSec) * 1000) : 0;
       recTimer = setInterval(() => {
         const ms = recElapsedMs + (recActive && !recPaused ? (performance.now() - recTick0) : 0);
         const txt = fmtTime(ms / 1000, true);
-        $('#recTimer').textContent = txt;
-        $('#recordStatus').textContent = '● Recording ' + txt;
-      }, 100);
+        $('#recTimer').textContent = punchWindowMs ? `${txt} / ${fmtTime(punchWindowMs / 1000, true)}` : txt;
+        $('#recordStatus').textContent = (punchWindowMs ? '● PUNCH IN ' : '● Recording ') + txt;
+        if (punchWindowMs && $('#recProgFill')) {
+          $('#recProgFill').style.width = clamp((ms / punchWindowMs) * 100, 0, 100).toFixed(1) + '%';
+          if (ms >= punchWindowMs && recActive && !recPaused) {
+            stopRecording();
+            toast(`Punched out cleanly @ ${fmtTime(punchOutSec, true)}`, 'ok', 2200);
+          }
+        }
+      }, 50);
       syncRecUI();
+      if (punchWindowMs && $('#recBadgeTxt')) $('#recBadgeTxt').textContent = 'PUNCHED IN';
     } finally { recordingPending = false; }
   }
   function stopRecording() { if (recActive) { haptic(14); finalizePcmRecording(); } }
@@ -36137,6 +37756,39 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (S.data.length !== data.length) {
         if (S.data.length === 2 && data.length === 1) data = D.toStereo(data);
         else if (S.data.length === 1 && data.length > 1) data = D.mixChannels(data);
+      }
+      if (mode === 'punch') {
+        const [sa, sb] = selRange();
+        const xfSamp = Math.min(Math.round(0.015 * S.rate), Math.floor(data[0].length / 4), Math.floor((sb - sa) / 3));
+        const punched = data.map((ch) => Float32Array.from(ch));
+        if (xfSamp > 8) {
+          for (let c = 0; c < punched.length; c++) {
+            const orig = S.data[Math.min(c, S.data.length - 1)];
+            const pCh = punched[c];
+            for (let i = 0; i < xfSamp; i++) {
+              const u = i / xfSamp;
+              const fadeIn = Math.sin(u * Math.PI * 0.5);
+              const fadeOut = Math.cos(u * Math.PI * 0.5);
+              if (sa + i < orig.length) pCh[i] = pCh[i] * fadeIn + orig[sa + i] * fadeOut;
+              const jOut = pCh.length - xfSamp + i;
+              const origOutIdx = sb - xfSamp + i;
+              if (jOut >= 0 && origOutIdx >= 0 && origOutIdx < orig.length) {
+                pCh[jOut] = pCh[jOut] * fadeOut + orig[origOutIdx] * fadeIn;
+              }
+            }
+          }
+        }
+        closeOverlays();
+        await edit('Punch Replace [IN→OUT]', async () => {
+          shiftMarkers(sa, sb, punched[0].length);
+          S.data = splice(sa, sb, punched);
+          Sel.a = sa; Sel.b = sa + punched[0].length;
+          P.t = sa / S.rate;
+        });
+        await applyTakeExtras(sa / S.rate);
+        recDecoded = null;
+        toast(`Punched in cleanly @ ${fmtTime(sa / S.rate, true)} (15 ms crossfades)`, 'ok', 2800);
+        return;
       }
       const label = mode === 'append' ? 'Append recording' : 'Insert recording';
       const at = mode === 'append' ? S.data[0].length : Math.round(clamp(chosenSec, 0, dur()) * S.rate);
@@ -36400,7 +38052,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     { t: 'Dialogue Auto-Leveler (Vocal Rider · Vol Curve)', cat: 'Smart', sub: 'Write phrase-level volume automation for speech', run: () => doVocalRider('env') },
     { t: 'Dialogue Auto-Leveler (Vocal Rider · Bake)', cat: 'Smart', sub: 'Level quiet & loud dialogue phrases smoothly', run: () => doVocalRider('bake') },
     { t: 'Multi-Mic Crosstalk Gate (T1 ↔ T2 / L ↔ R)', cat: 'Repair', sub: 'Suppress off-mic speaker bleed between mics', run: doCrosstalkGate },
-    { t: 'Toggle Haptic Transient Scrubbing', cat: 'Playback', sub: 'Vibrate gently across drum hits, speech onsets & markers', run: () => { Prefs.hapticScrub = !Prefs.hapticScrub; savePrefs(); toast('Haptic transient scrubbing: ' + (Prefs.hapticScrub ? 'ON' : 'OFF'), 'info'); } },
+    { t: 'De-Plosive (P/B) & Breath Tamer', cat: 'Repair', sub: 'Remove P/B mic pops & soften inhale breaths transparently', run: () => { switchSideTab('fx'); jumpToFxAcc(17); } },
+    { t: 'Apply De-Plosive (P/B)', cat: 'Repair', sub: 'Dynamically duck sub-bass P/B puffs without thinning voice', run: doDeplosive },
+    { t: 'Apply Transparent Breath Tamer', cat: 'Repair', sub: 'Gently attenuate loud inhale breaths naturally', run: doBreathTamer },
+    { t: 'Single-Knob Tilt EQ & Freehand RTA Curve', cat: 'Effects', sub: 'Open 5-band EQ with 1 kHz Tilt EQ & pencil curve draw', run: () => { switchSideTab('fx'); jumpToFxAcc(2); } },
+    { t: 'Punch-In & Pre-Roll Recording Mode', cat: 'Track', sub: 'Arm pre-roll cue & auto punch-in/out on IN→OUT selection', run: () => { RecAnchor.usePreRoll = true; RecAnchor.autoPunchOut = true; openRecordStudio({ dest: 'insert' }); } },
+    { t: 'Toggle True-Peak Clip Guard (-1.0 dBTP)', cat: 'Playback', sub: 'Arm or bypass oversampled safety ceiling on master output', run: () => { if ($('#btnClipGuard')) $('#btnClipGuard').click(); } },
     { t: 'Detect beats & BPM', cat: 'Smart', sub: 'Transient beat analysis + markers', run: detectBeatsAndBpm },
     { t: 'Ringtone 30s maker', cat: 'Smart', sub: '30 s loop window + 0.5 s fades', run: () => setupRingtone(30) },
     { t: 'Podcast Intro / Outro Builder', cat: 'Smart', sub: 'Assemble intro, episode & outro at -16 LUFS', run: openPodcastBuilder },
@@ -36478,7 +38135,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     { t: 'Manage Batch Macros & Chains', cat: 'Macros', sub: 'Create & run multi-step workflow macros', run: openMacrosModal },
     { t: 'Toggle Metronome Click Track', cat: 'Smart', sub: 'Start/stop BPM click track', run: toggleMetronome },
     { t: 'Tap Tempo', cat: 'Smart', sub: 'Tap repeatedly to set metronome BPM', run: triggerTapTempo },
-    { t: 'Preferences & Haptics', cat: 'Playback', sub: 'Haptic feedback, magnetic snap, default export', run: showPrefsModal },
+    { t: 'Studio Settings & Audio I/O', cat: 'Playback', sub: 'Default export codec, Web MIDI Learn, USB I/O & vault', run: () => showPrefsModal('audio') },
     { t: 'Export selection', cat: 'Track', sub: 'Export only the IN/OUT range', run: exportSelection },
     { t: 'Open audio file', cat: 'Track', sub: 'Import audio from device', k: 'Ctrl+O', run: () => $('#fileInput').click() },
     { t: 'Record from microphone', cat: 'Track', sub: 'Open Pro Mic Studio recorder', run: startRecording },
@@ -36654,7 +38311,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const c = cmdList[i];
     closeOverlays();
     if (c) {
-      if (!hasAudio && !['Open audio file', 'Keyboard shortcuts', 'Record from microphone', 'Merge multiple clips', 'Preferences & Haptics', 'Web MIDI Controller Learn & Audio I/O', 'Toggle Metronome Click Track', 'Tap Tempo'].includes(c.t)) return toast('Open an audio file first', 'info');
+      if (!hasAudio && !['Open audio file', 'Keyboard shortcuts', 'Record from microphone', 'Merge multiple clips', 'Studio Settings & Audio I/O', 'Web MIDI Controller Learn & Audio I/O', 'Toggle Metronome Click Track', 'Tap Tempo'].includes(c.t)) return toast('Open an audio file first', 'info');
       haptic(6);
       setTimeout(c.run, 30);
     }
@@ -36888,82 +38545,44 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
   };
 
-  /* ---------------------------------------------- preferences & haptics UI */
+  /* ---------------------------------------------- preferences & studio I/O */
   function showPrefsModal(initialTab) {
     const opener = document.activeElement; closeOverlays(); overlayOpener = opener;
     $('#modal').inert = false; $('.app').inert = true; document.body.classList.add('overlay-open');
     $('#modalTitle').textContent = 'Studio Control Surface';
+    if ($('#modalIcon')) {
+      $('#modalIcon').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="10" y2="7"/><line x1="14" y1="7" x2="20" y2="7"/><circle cx="12" cy="7" r="2.2"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="19" y1="12" x2="20" y2="12"/><circle cx="17" cy="12" r="2.2"/><line x1="4" y1="17" x2="6" y2="17"/><line x1="10" y1="17" x2="20" y2="17"/><circle cx="8" cy="17" r="2.2"/></svg>';
+    }
     const curRate = ctx ? ctx.sampleRate + ' Hz' : '48 kHz ready';
-    const dspMode = worker ? 'Web Worker' : 'Main Thread';
     const workletTxt = LiveWorkletFX && LiveWorkletFX.ready ? 'Active (0-bake)' : (typeof AudioWorkletNode !== 'undefined' ? 'Standby' : 'Fallback');
     const cpuTxt = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) ? navigator.hardwareConcurrency + ' cores' : 'Auto';
-    const haloW = (px) => px <= 0 ? '2px' : (Math.round(px * 4.5) + 'px');
-    const activeTab = initialTab || 'touch';
+    const guardTxt = ClipGuard.enabled ? 'Armed (-1.0 dBTP)' : 'Bypassed';
+    const validTabs = ['audio', 'midi', 'vault'];
+    const activeTab = (typeof initialTab === 'string' && validTabs.includes(initialTab)) ? initialTab : 'audio';
+    const opfsMb = OPFSSwap.supported ? clamp((OPFSSwap.totalBytes / (64 * 1024 * 1024)) * 100, OPFSSwap.totalBytes > 0 ? 8 : 2, 100) : 0;
+
     $('#modalBody').innerHTML = `
       <div class="pref-tabs" role="tablist" aria-label="Settings sections">
-        <button type="button" role="tab" data-ptab="touch" aria-selected="${activeTab === 'touch'}">Touch &amp; Haptics</button>
-        <button type="button" role="tab" data-ptab="audio" aria-selected="${activeTab === 'audio'}">Audio &amp; Export</button>
-        <button type="button" role="tab" data-ptab="midi" aria-selected="${activeTab === 'midi'}">MIDI &amp; I/O</button>
-        <button type="button" role="tab" data-ptab="vault" aria-selected="${activeTab === 'vault'}">Engine &amp; Vault</button>
-      </div>
-
-      <div class="pref-pane" data-ppane="touch" ${activeTab === 'touch' ? '' : 'hidden'}>
-        <div class="pref-grid">
-          <div class="pref-snap-viz" id="prefSnapViz">
-            <div class="pref-snap-track" title="Visual preview of playhead magnetic snap zone">
-              <div class="pref-snap-halo" id="prefSnapHalo" style="width:${haloW(Prefs.snapPx)}"></div>
-              <div class="pref-snap-head"></div>
-            </div>
-            <button type="button" class="btn sm primary" id="btnTestHaptic">Pulse Haptic</button>
-          </div>
-
-          <div class="pref-card">
-            <label class="checkrow"><input type="checkbox" id="prefHaptic" ${Prefs.haptic ? 'checked' : ''}><span><b>Haptic feedback</b> — vibrate on playhead snap, markers &amp; tools</span></label>
-            <label class="checkrow"><input type="checkbox" id="prefHapticScrub" ${Prefs.hapticScrub !== false ? 'checked' : ''}><span><b>Haptic transient scrubbing</b> — pulse across drum hits, speech onsets &amp; markers</span></label>
-            <div class="range-row" style="margin-top:4px"><label>Motor pulse strength</label><output id="prefPowerOut">${(Prefs.hapticPower || 'medium').toUpperCase()}</output></div>
-            <div class="pref-pills cols-3" id="prefPowerPills">
-              <button type="button" data-pwr="light" aria-pressed="${Prefs.hapticPower === 'light'}">Light (14ms+)</button>
-              <button type="button" data-pwr="medium" aria-pressed="${!Prefs.hapticPower || Prefs.hapticPower === 'medium'}">Medium (22ms+)</button>
-              <button type="button" data-pwr="strong" aria-pressed="${Prefs.hapticPower === 'strong'}">Strong (32ms+)</button>
-            </div>
-            <div class="hint" id="prefHapticDiag" style="font-family:ui-monospace,monospace;font-size:10.5px;color:var(--acc)">${HapticDiag.lastReason || (HapticDiag.supported ? (HapticDiag.inIframe ? 'Embedded frame detected — tap Pulse Haptic to test' : 'Web Vibration API ready — tap Pulse Haptic to test') : 'Web Vibration API unavailable on this browser')}</div>
-          </div>
-
-          <div class="pref-card">
-            <div class="range-row"><label>Magnetic snap strength (playhead ↔ IN/OUT)</label><output id="prefSnapOut">${Prefs.snapPx === 0 ? 'Off' : Prefs.snapPx + ' px'}</output></div>
-            <div class="pref-pills" id="prefSnapPills">
-              <button type="button" data-snap="0" aria-pressed="${Prefs.snapPx === 0}">Off</button>
-              <button type="button" data-snap="4" aria-pressed="${Prefs.snapPx === 4}">4 px</button>
-              <button type="button" data-snap="6" aria-pressed="${Prefs.snapPx === 6}">6 px</button>
-              <button type="button" data-snap="11" aria-pressed="${Prefs.snapPx === 11}">11 px</button>
-            </div>
-            <select id="prefSnapPx" hidden aria-hidden="true">
-              <option value="0" ${Prefs.snapPx === 0 ? 'selected' : ''}>0</option>
-              <option value="4" ${Prefs.snapPx === 4 ? 'selected' : ''}>4</option>
-              <option value="6" ${Prefs.snapPx === 6 ? 'selected' : ''}>6</option>
-              <option value="11" ${Prefs.snapPx === 11 ? 'selected' : ''}>11</option>
-            </select>
-            <div class="range-row" style="margin-top:4px"><label>Pinch &amp; wheel zoom sensitivity</label><output id="prefZoomOut">${(Prefs.zoomSens || 1).toFixed(1)}×</output></div>
-            <div class="pref-pills cols-3" id="prefZoomPills">
-              <button type="button" data-zoom="0.7" aria-pressed="${Prefs.zoomSens === 0.7}">Smooth 0.7×</button>
-              <button type="button" data-zoom="1" aria-pressed="${Prefs.zoomSens === 1}">Normal 1.0×</button>
-              <button type="button" data-zoom="1.4" aria-pressed="${Prefs.zoomSens === 1.4}">Fast 1.4×</button>
-            </div>
-            <select id="prefZoomSens" hidden aria-hidden="true">
-              <option value="0.7" ${Prefs.zoomSens === 0.7 ? 'selected' : ''}>0.7</option>
-              <option value="1" ${Prefs.zoomSens === 1 ? 'selected' : ''}>1</option>
-              <option value="1.4" ${Prefs.zoomSens === 1.4 ? 'selected' : ''}>1.4</option>
-            </select>
-          </div>
-        </div>
+        <button type="button" role="tab" data-ptab="audio" aria-selected="${activeTab === 'audio'}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 12h3l2-6 4 12 3-8 2 2h4"/></svg>
+          <span>Audio</span>
+        </button>
+        <button type="button" role="tab" data-ptab="midi" aria-selected="${activeTab === 'midi'}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 5v9M11 5v9M15 5v9M19 5v9"/></svg>
+          <span>MIDI I/O</span>
+        </button>
+        <button type="button" role="tab" data-ptab="vault" aria-selected="${activeTab === 'vault'}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3.2"/><path d="M12 7.5V9M12 15v1.5M7.5 12H9M15 12h1.5"/></svg>
+          <span>Vault</span>
+        </button>
       </div>
 
       <div class="pref-pane" data-ppane="audio" ${activeTab === 'audio' ? '' : 'hidden'}>
         <div class="pref-grid">
           <div class="pref-card">
-            <div class="eyebrow">Default Export Codec</div>
+            <div class="eyebrow">Default Export Cartridge</div>
             <div class="pref-codec-grid" id="prefCodecGrid">
-              <button type="button" class="pref-codec-card" data-codec="wav" aria-pressed="${Prefs.defExport === 'wav'}"><b>WAV</b><span>16/24/32f PCM</span></button>
+              <button type="button" class="pref-codec-card" data-codec="wav" aria-pressed="${Prefs.defExport === 'wav'}"><b>WAV</b><span>Master PCM / 32f</span></button>
               <button type="button" class="pref-codec-card" data-codec="flac" aria-pressed="${Prefs.defExport === 'flac'}"><b>FLAC</b><span>Lossless ~50%</span></button>
               <button type="button" class="pref-codec-card" data-codec="mp3" aria-pressed="${Prefs.defExport === 'mp3'}"><b>MP3</b><span>Universal CBR</span></button>
               <button type="button" class="pref-codec-card" data-codec="opus" aria-pressed="${Prefs.defExport === 'opus'}"><b>Opus</b><span>Speech WebM/Ogg</span></button>
@@ -36979,10 +38598,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           </div>
 
           <div class="pref-card">
-            <div class="eyebrow">Live Engine Telemetry</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <div class="eyebrow" style="margin:0">Monitor &amp; Audio Engine</div>
+              <button type="button" class="btn sm" id="btnPrefToneTest" style="min-height:28px;font-size:11px">♪ Test Audio Output</button>
+            </div>
             <div class="pref-telemetry">
               <div class="pref-stat"><span>Sample Rate</span><b>${curRate}</b></div>
-              <div class="pref-stat"><span>DSP Pipeline</span><b>${dspMode}</b></div>
+              <div class="pref-stat"><span>True-Peak Guard</span><b>${guardTxt}</b></div>
               <div class="pref-stat"><span>Worklet FX</span><b>${workletTxt}</b></div>
               <div class="pref-stat"><span>Threads</span><b>${cpuTxt}</b></div>
             </div>
@@ -37039,7 +38661,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       <div class="pref-pane" data-ppane="vault" ${activeTab === 'vault' ? '' : 'hidden'}>
         <div class="pref-grid">
           <div class="pref-card">
-            <label class="checkrow"><input type="checkbox" id="prefAutosave" ${Prefs.autosave ? 'checked' : ''}><span><b>IndexedDB Auto-save</b> — continuous local crash recovery</span></label>
+            <label class="pref-switch">
+              <div class="pref-switch-txt"><b>IndexedDB Auto-save</b><span>Continuous local crash recovery for active edits</span></div>
+              <input type="checkbox" id="prefAutosave" ${Prefs.autosave ? 'checked' : ''}>
+            </label>
             <div class="divider"></div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
               <div>
@@ -37048,12 +38673,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
               </div>
               <button type="button" class="btn sm" id="btnClearOpfs" ${OPFSSwap.supported ? '' : 'disabled'}>Clear Swap</button>
             </div>
+            <div class="pref-vault-bar"><i id="prefOpfsBar" style="width:${opfsMb.toFixed(0)}%"></i></div>
           </div>
           <div class="pref-card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
               <div>
                 <b style="font-size:12.5px;display:block">Factory Studio Defaults</b>
-                <span class="hint">Restore haptics, 6 px snap, 1.0× zoom &amp; WAV default.</span>
+                <span class="hint">Restore WAV export default &amp; continuous autosave.</span>
               </div>
               <button type="button" class="btn sm danger" id="btnResetPrefs">Reset Prefs</button>
             </div>
@@ -37063,66 +38689,16 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 
     $$('#modalBody [data-ptab]').forEach((tab) => tab.addEventListener('click', () => {
       const k = tab.dataset.ptab;
-      $$('#modalBody [data-ptab]').forEach((t) => t.setAttribute('aria-selected', t === tab));
+      $$('#modalBody [data-ptab]').forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
       $$('#modalBody [data-ppane]').forEach((p) => { p.hidden = p.dataset.ppane !== k; });
+      if (k === 'midi' && MidiLearn.supported && !MidiLearn.access) MidiLearn.connect();
       haptic(5);
     }));
-
-    const refreshHapticDiag = () => {
-      if ($('#prefHapticDiag')) {
-        $('#prefHapticDiag').textContent = HapticDiag.lastReason || (HapticDiag.supported ? 'Web Vibration API ready' : 'Web Vibration API unavailable on this browser');
-        $('#prefHapticDiag').style.color = HapticDiag.lastOk === false ? '#ff9f0a' : 'var(--acc)';
-      }
-    };
-    if ($('#btnTestHaptic')) {
-      $('#btnTestHaptic').addEventListener('click', () => {
-        const viz = $('#prefSnapViz');
-        if (viz) { viz.classList.add('is-pulsing'); setTimeout(() => viz.classList.remove('is-pulsing'), 340); }
-        if (!Prefs.haptic) {
-          toast('Enable Haptic feedback first', 'info', 1800);
-          return;
-        }
-        const ok = haptic([24, 34, 28], true);
-        refreshHapticDiag();
-        if (!ok) toast(HapticDiag.lastReason || 'Vibration blocked by browser/device', 'info', 3000);
-      });
-    }
-
-    $('#prefHaptic').addEventListener('change', (e) => { Prefs.haptic = e.target.checked; savePrefs(); if (Prefs.haptic) { haptic(24, true); refreshHapticDiag(); } });
-    $('#prefHapticScrub').addEventListener('change', (e) => { Prefs.hapticScrub = e.target.checked; savePrefs(); if (Prefs.hapticScrub) { haptic(18, true); refreshHapticDiag(); } });
-    $$('#prefPowerPills button').forEach((b) => b.addEventListener('click', () => {
-      Prefs.hapticPower = b.dataset.pwr || 'medium'; savePrefs();
-      if ($('#prefPowerOut')) $('#prefPowerOut').textContent = Prefs.hapticPower.toUpperCase();
-      $$('#prefPowerPills button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-      haptic(22, true);
-      refreshHapticDiag();
-    }));
-
-    const applySnap = (v) => {
-      Prefs.snapPx = parseFloat(v); savePrefs();
-      $('#prefSnapPx').value = String(Prefs.snapPx);
-      if ($('#prefSnapOut')) $('#prefSnapOut').textContent = Prefs.snapPx === 0 ? 'Off' : Prefs.snapPx + ' px';
-      if ($('#prefSnapHalo')) $('#prefSnapHalo').style.width = haloW(Prefs.snapPx);
-      $$('#prefSnapPills button').forEach((b) => b.setAttribute('aria-pressed', parseFloat(b.dataset.snap) === Prefs.snapPx));
-      haptic(6);
-    };
-    $$('#prefSnapPills button').forEach((b) => b.addEventListener('click', () => applySnap(b.dataset.snap)));
-    $('#prefSnapPx').addEventListener('change', (e) => applySnap(e.target.value));
-
-    const applyZoom = (v) => {
-      Prefs.zoomSens = parseFloat(v) || 1; savePrefs();
-      $('#prefZoomSens').value = String(Prefs.zoomSens);
-      if ($('#prefZoomOut')) $('#prefZoomOut').textContent = Prefs.zoomSens.toFixed(1) + '×';
-      $$('#prefZoomPills button').forEach((b) => b.setAttribute('aria-pressed', parseFloat(b.dataset.zoom) === Prefs.zoomSens));
-      haptic(5);
-    };
-    $$('#prefZoomPills button').forEach((b) => b.addEventListener('click', () => applyZoom(b.dataset.zoom)));
-    $('#prefZoomSens').addEventListener('change', (e) => applyZoom(e.target.value));
 
     const applyCodec = (v) => {
       Prefs.defExport = v; savePrefs();
       $('#prefDefExport').value = v;
-      $$('#prefCodecGrid button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.codec === v));
+      $$('#prefCodecGrid button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.codec === v ? 'true' : 'false'));
       if ($('#exFormat') && $('#exFormat').querySelector(`option[value="${Prefs.defExport}"]`)) {
         $('#exFormat').value = Prefs.defExport;
         $('#exFormat').dispatchEvent(new Event('change'));
@@ -37131,6 +38707,27 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     };
     $$('#prefCodecGrid button').forEach((b) => b.addEventListener('click', () => applyCodec(b.dataset.codec)));
     $('#prefDefExport').addEventListener('change', (e) => applyCodec(e.target.value));
+
+    if ($('#btnPrefToneTest')) {
+      $('#btnPrefToneTest').addEventListener('click', async () => {
+        try {
+          const c = AC();
+          if (c.state === 'suspended') await c.resume();
+          const t0 = c.currentTime;
+          const osc = c.createOscillator(), g = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, t0);
+          osc.frequency.exponentialRampToValueAtTime(660, t0 + 0.14);
+          g.gain.setValueAtTime(0.001, t0);
+          g.gain.linearRampToValueAtTime(0.14, t0 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.34);
+          osc.connect(g); g.connect(master || c.destination);
+          osc.start(t0); osc.stop(t0 + 0.36);
+          haptic(8);
+          toast('Output tone test sent to monitor', 'info', 1600);
+        } catch (err) { toast('Audio output test failed: ' + err.message, 'err'); }
+      });
+    }
 
     $('#prefAutosave').addEventListener('change', (e) => {
       Prefs.autosave = e.target.checked; savePrefs();
@@ -37144,6 +38741,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         syncHistory();
         await OPFSSwap.clearAll();
         if ($('#prefOpfsInfo')) $('#prefOpfsInfo').textContent = '0 B · Cache cleared';
+        if ($('#prefOpfsBar')) $('#prefOpfsBar').style.width = '2%';
         toast('OPFS swap cache cleared', 'ok', 1800);
       });
     }
@@ -37152,7 +38750,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         Object.assign(Prefs, { haptic: true, hapticScrub: true, hapticPower: 'medium', snapPx: 6, defExport: 'wav', autosave: true, zoomSens: 1.0 });
         savePrefs();
         toast('Preferences reset to studio defaults', 'ok', 2000);
-        showPrefsModal();
+        showPrefsModal('audio');
       });
     }
 
@@ -37784,6 +39382,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       ['Ctrl + O', 'Open file'], ['Ctrl + K', 'Command palette'], ['?', 'This dialog'],
     ];
     $('#modalTitle').textContent = 'Keyboard shortcuts';
+    if ($('#modalIcon')) {
+      $('#modalIcon').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.8-.9 1.4v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></svg>';
+    }
     $('#modalBody').innerHTML = rows.map((r) => '<div class="shortcut"><span>' + r[1] + '</span><span class="keys"><kbd>' + r[0] + '</kbd></span></div>').join('')
       + '<p class="hint" style="margin:12px 0 0">Everything runs locally in your browser — audio never leaves this device. Drag the purple handles to set a cut, drag inside the selection to move it, pinch or scroll to zoom, drop a file anywhere to open it, and hold “original” in the effects sheet to A/B your edits.</p>';
     $('#modal').classList.add('on'); $('#modalClose').focus();
@@ -38054,7 +39655,28 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     $('#btnUndo').addEventListener('click', undo);
     $('#btnRedo').addEventListener('click', redo);
     $('#btnHelp').addEventListener('click', showHelp);
-    $('#btnPrefs').addEventListener('click', showPrefsModal);
+    $('#btnPrefs').addEventListener('click', () => showPrefsModal('audio'));
+    if ($('#btnClipGuard')) {
+      $('#btnClipGuard').addEventListener('click', () => {
+        if (ClipGuard.latchedClip) {
+          ClipGuard.latchedClip = false;
+          ClipGuard.holdDb = ClipGuard.enabled ? Math.min(-1.0, ClipGuard.bufDb) : ClipGuard.bufDb;
+          if (!ClipGuard.enabled) {
+            ClipGuard.enabled = true;
+            syncClipGuardNodes();
+            toast('Cleared clip alert & armed -1.0 dBTP Clip Guard', 'ok', 2000);
+          } else {
+            toast('Cleared clip peak alert', 'info', 1600);
+          }
+        } else {
+          ClipGuard.enabled = !ClipGuard.enabled;
+          syncClipGuardNodes();
+          toast(ClipGuard.enabled ? 'True-Peak Clip Guard ON (-1.0 dBTP ceiling)' : 'Clip Guard bypassed — monitoring raw inter-sample peaks', ClipGuard.enabled ? 'ok' : 'info', 2100);
+        }
+        renderClipGuardBadge();
+        haptic(6);
+      });
+    }
     if ($('#btnOpenMacros')) $('#btnOpenMacros').addEventListener('click', openMacrosModal);
     renderMacroQuickRow();
     $('#btnSmartTapTempo').addEventListener('click', () => { haptic(6); triggerTapTempo(); });
@@ -38065,6 +39687,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       $$('#sideTabs [data-stab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.stab === tab));
       $$('#sidebar > .panel[data-stab]').forEach((pn) => { pn.hidden = pn.dataset.stab !== tab; });
       if (tab === 'fx') setTimeout(drawEqCurve, 40);
+      if (tab === 'layers') setTimeout(drawSoundstageOrbit, 40);
     }
     $('#sideTabs').addEventListener('click', (e) => {
       const b = e.target.closest('[data-stab]');
@@ -38257,9 +39880,40 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if ($('#recPreRollBtn')) {
       $('#recPreRollBtn').addEventListener('click', () => {
         RecAnchor.usePreRoll = !RecAnchor.usePreRoll;
+        if (RecAnchor.usePreRoll && RecAnchor.preRollMode === 'off') RecAnchor.preRollMode = '2s';
         syncRecUI();
         haptic(5);
       });
+    }
+    if ($('#recPreRollPills')) {
+      $('#recPreRollPills').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-preroll]');
+        if (!b) return;
+        const m = b.dataset.preroll;
+        RecAnchor.preRollMode = m;
+        RecAnchor.usePreRoll = m !== 'off';
+        syncRecUI();
+        haptic(5);
+      });
+    }
+    if ($('#recAutoPunchBtn')) {
+      $('#recAutoPunchBtn').addEventListener('click', () => {
+        RecAnchor.autoPunchOut = !RecAnchor.autoPunchOut;
+        if (RecAnchor.autoPunchOut) RecAnchor.mode = 'selection';
+        renderRecAnchorBar();
+        syncRecUI();
+        haptic(6);
+      });
+    }
+    if ($('#recPreClickBtn')) {
+      $('#recPreClickBtn').addEventListener('click', () => {
+        RecAnchor.preClick = !RecAnchor.preClick;
+        syncRecUI();
+        haptic(5);
+      });
+    }
+    if ($('#recPunchReplaceBtn')) {
+      $('#recPunchReplaceBtn').addEventListener('click', () => commitRecording('punch'));
     }
     if ($('#recDestPills')) {
       $('#recDestPills').addEventListener('click', (e) => {
@@ -38517,6 +40171,15 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           drawOverview();
         }
       };
+      let ovTap = { t: 0, x: 0, downX: 0, moved: false };
+      let lastOvFitAt = 0;
+      const triggerOvFit = () => {
+        const now = performance.now();
+        if (now - lastOvFitAt < 320 || !hasAudio) return;
+        lastOvFitAt = now;
+        smoothFitView();
+        haptic(8);
+      };
       ov.addEventListener('pointerdown', (e) => {
         if (!hasAudio) return;
         const r = ov.getBoundingClientRect();
@@ -38526,12 +40189,33 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const zoomed = win < total - 0.05;
         mode = (zoomed && t >= V.x0 && t <= V.x0 + win) ? 'pan' : 'seek';
         startX = e.clientX; startX0 = V.x0;
+        ovTap.downX = e.clientX; ovTap.moved = false;
         ov.setPointerCapture(e.pointerId);
         if (mode === 'seek') ovMove(e);
       });
-      ov.addEventListener('pointermove', ovMove);
-      ov.addEventListener('pointerup', () => { mode = null; });
+      ov.addEventListener('pointermove', (e) => {
+        if (mode && Math.abs(e.clientX - ovTap.downX) > 6) ovTap.moved = true;
+        ovMove(e);
+      });
+      ov.addEventListener('pointerup', (e) => {
+        const wasTap = !ovTap.moved;
+        mode = null;
+        if (wasTap && e.pointerType !== 'mouse') {
+          const now = performance.now();
+          if ((now - ovTap.t) < 320 && Math.abs(e.clientX - ovTap.x) < 26) {
+            ovTap.t = 0;
+            triggerOvFit();
+          } else {
+            ovTap.t = now; ovTap.x = e.clientX;
+          }
+        }
+      });
       ov.addEventListener('pointercancel', () => { mode = null; });
+      ov.addEventListener('dblclick', (e) => {
+        if (!hasAudio) return;
+        e.preventDefault();
+        triggerOvFit();
+      });
     })();
     if ($('#vol')) {
       const vol = $('#vol');
@@ -38880,6 +40564,32 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     });
     $('#btnTrim').addEventListener('click', doTrim);
     $('#btnDelete').addEventListener('click', doDelete);
+    if ($('#spLoop')) $('#spLoop').addEventListener('click', () => {
+      if (!hasAudio) return;
+      const [a] = selRange();
+      P.loop = true;
+      P.t = a / S.rate;
+      syncTransport();
+      play();
+      haptic(6);
+    });
+    if ($('#spDel')) $('#spDel').addEventListener('click', () => { haptic(7); doDelete(); });
+    if ($('#spTrim')) $('#spTrim').addEventListener('click', () => { haptic(7); doTrim(); });
+    if ($('#spDenoise')) $('#spDenoise').addEventListener('click', () => {
+      if (!hasAudio) return;
+      const prevScope = P.scope;
+      P.scope = 'sel';
+      doDenoise();
+      P.scope = prevScope;
+      haptic(7);
+    });
+    if ($('#spExport')) $('#spExport').addEventListener('click', () => { haptic(6); exportSelection(); });
+    if ($('#spClose')) $('#spClose').addEventListener('click', () => {
+      const [a, b] = selRange();
+      selPillDismissedKey = a + ':' + b;
+      if ($('#selActionPill')) $('#selActionPill').hidden = true;
+      haptic(4);
+    });
     if ($('#btnSplitT1Quick')) $('#btnSplitT1Quick').addEventListener('click', () => { closeOverlays(); splitAtPlayheadRegion(); haptic(6); });
     $('#btnSilence').addEventListener('click', doSilence);
     $('#btnInsertSil').addEventListener('click', doInsertSilence);
@@ -39174,6 +40884,18 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           instPeakDb = maxPk > 1e-6 ? 20 * Math.log10(maxPk) : -96;
           if (instPeakDb > -0.5) VuState.clipUntil = nowMs + 900;
 
+          const tpLin = Math.max(measureChannelTruePeak4x(timeBufL, 1), measureChannelTruePeak4x(timeBufR, 1));
+          const tpDb = tpLin > 1e-6 ? 20 * Math.log10(tpLin) : -96;
+          ClipGuard.liveDb = tpDb;
+          if (tpDb >= ClipGuard.holdDb) {
+            ClipGuard.holdDb = tpDb;
+            ClipGuard.clipUntil = nowMs + 1400;
+          } else if (nowMs > ClipGuard.clipUntil) {
+            ClipGuard.holdDb = Math.max(tpDb, ClipGuard.holdDb - 0.65);
+          }
+          if (tpDb > 0.0) ClipGuard.latchedClip = true;
+          renderClipGuardBadge();
+
           const mDrawer = $('#meterDrawer');
           if (mDrawer && mDrawer.classList.contains('on')) {
             const rms = Math.sqrt(sqSum / timeBufL.length);
@@ -39430,5 +41152,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   else init();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a629444f18217f3f',t:'MTc5NjAzNTU3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a629444f18217f3f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67d5a0f4813a5c2',t:'MTc5NjkxNzI2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67d5a0f4813a5c2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
