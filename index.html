@@ -2031,50 +2031,6 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 .rec-anchor-chip[aria-pressed="true"] {
   background: rgba(48, 209, 88, .18); border-color: rgba(48, 209, 88, .55); color: #dcffe6;
 }
-.rec-mic-deck {
-  display: flex; flex-direction: column; gap: 8px; padding: 11px 12px;
-  border-radius: 18px;
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(48, 209, 88, .08), transparent 55%),
-    linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02));
-  border: 1px solid rgba(255, 255, 255, .13);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
-}
-.rec-mic-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.rec-mic-title {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: var(--txt-3);
-}
-.rec-mic-head-r { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
-.rec-mic-kind {
-  font: 620 10.5px/1.15 ui-monospace, monospace; color: #c7ffd7;
-  padding: 3px 9px; border-radius: var(--r-pill);
-  background: rgba(48, 209, 88, .14); border: 1px solid rgba(48, 209, 88, .36);
-  max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.rec-source-chips {
-  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
-}
-.rec-source-chips::-webkit-scrollbar { display: none; }
-.rec-mic-chip {
-  flex: none; display: inline-flex; align-items: center; gap: 6px;
-  height: 30px; padding: 0 11px; border-radius: var(--r-pill);
-  font-size: 11.5px; font-weight: 600; color: var(--txt-2);
-  background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .11);
-  max-width: 195px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  transition: background var(--fast), border-color var(--fast), color var(--fast), transform var(--fast);
-}
-.rec-mic-chip:hover { color: var(--txt); background: rgba(255, 255, 255, .09); }
-.rec-mic-chip:active { transform: scale(.96); }
-.rec-mic-chip[aria-pressed="true"] {
-  background: linear-gradient(180deg, rgba(48, 209, 88, .24), rgba(100, 210, 255, .16));
-  border-color: rgba(48, 209, 88, .56); color: #eafff0;
-  box-shadow: 0 4px 12px -6px rgba(48, 209, 88, .55);
-}
-.rec-mic-select-row { display: flex; align-items: center; gap: 7px; }
-.rec-mic-select-row select { flex: 1; min-width: 0; height: 34px; font-size: 12px; }
 .rec-cue-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .65px; color: var(--txt-3);
@@ -3571,6 +3527,7 @@ body.midi-learn-active [data-midi-target].midi-armed {
               <div class="divider"></div>
               <div class="btn-row">
                 <button class="btn sm primary" id="btnOpenChopper">🎛 8 / 16-Pad Transient Chopper…</button>
+                <button class="btn sm" id="btnOpenStemSplitTool">✨ Smart Stem Separation…</button>
                 <button class="btn sm" id="btnOpenPodcastBuilder">Podcast Intro / Outro Builder…</button>
               </div>
             </div></div></div>
@@ -3778,19 +3735,7 @@ body.midi-learn-active [data-midi-target].midi-armed {
       </div>
     </div>
 
-    <div class="rec-mic-deck" id="recMicDeck">
-      <div class="rec-mic-head">
-        <span class="rec-mic-title">Voice Input · Mic / Bluetooth / Wired</span>
-        <div class="rec-mic-head-r">
-          <span class="rec-mic-kind" id="recMicKindBadge">Device Mic</span>
-          <button type="button" class="btn sm" id="recRefreshMicBtn" title="Scan for Bluetooth or wired headset microphones" style="min-height:24px;padding:0 8px;font-size:10.5px">↻ Scan</button>
-        </div>
-      </div>
-      <div class="rec-source-chips" id="recSourceChips" role="group" aria-label="Quick select microphone input"></div>
-      <div class="rec-mic-select-row">
-        <select id="recDevice" aria-label="Select microphone: Device, Bluetooth, or Wired Headset"><option value="">Default microphone (Device / Active)</option></select>
-      </div>
-    </div>
+    <select id="recDevice" hidden aria-hidden="true"><option value="">Auto</option></select>
 
     <div class="rec-stage" id="recStage">
       <canvas id="recCanvas" aria-label="Live microphone input waveform"></canvas>
@@ -26973,7 +26918,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           S.data = out;
         }
       }, 'Separating stems');
-      toast(`Replaced ${scope === 'sel' ? 'selection' : 'Track 1'} with isolated ${stemNames[dest] || dest}`, 'ok', 2400);
+      toast(`Replaced ${(a === 0 && b === S.data[0].length) ? 'Track 1' : 'selection'} with isolated ${stemNames[dest] || dest}`, 'ok', 2400);
       return;
     }
 
@@ -39119,27 +39064,42 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
   function classifyAudioInput(label) {
     const s = (label || '').toLowerCase();
-    if (!s || s === 'default' || /^default\b/.test(s)) return { kind: 'Device Mic', icon: '📱', short: (label || 'Device Mic').replace(/^default\s*-\s*/i, '').slice(0, 22) || 'Device Mic' };
-    if (/bluetooth|airpods|buds|hands-free|hfp|a2dp|headset.*bt|wf-|wh-|beats|bose|jbl|sony|oneplus|realme|boat/.test(s)) {
-      return { kind: 'Bluetooth', icon: '🎧', short: label.replace(/\s*\([^)]*hands-free[^)]*\)/i, '').slice(0, 22) };
+    if (!s || s === 'default' || /^default\b/.test(s)) return { kind: 'Device Mic', icon: '📱', short: (label || 'Device Mic').replace(/^default\s*-\s*/i, '').slice(0, 22) || 'Device Mic', prio: 0 };
+    if (/headset|headphone|earphone|earpiece|wired|3\.5|jack|aux|external/.test(s) && !/bluetooth|airpods|buds|hands-free|hfp|a2dp|wireless/.test(s)) {
+      return { kind: 'Wired Headset', icon: '🔌', short: label.slice(0, 22), prio: 3 };
     }
-    if (/headset|headphone|earphone|earpiece|wired|3\.5|jack|aux|external|line/.test(s)) {
-      return { kind: 'Wired Headset', icon: '🔌', short: label.slice(0, 22) };
+    if (/bluetooth|airpods|buds|hands-free|hfp|a2dp|headset.*bt|wf-|wh-|beats|bose|jbl|sony|oneplus|realme|boat|wireless/.test(s)) {
+      return { kind: 'Bluetooth', icon: '🎧', short: label.replace(/\s*\([^)]*hands-free[^)]*\)/i, '').slice(0, 22), prio: 2 };
     }
     if (/usb|scarlett|focusrite|rode|shure|yeti|blue |interface|podcast|condenser/.test(s)) {
-      return { kind: 'USB / Studio', icon: '🎛️', short: label.slice(0, 22) };
+      return { kind: 'USB / Studio', icon: '🎛️', short: label.slice(0, 22), prio: 1 };
     }
-    return { kind: 'Device Mic', icon: '📱', short: label.slice(0, 22) };
+    return { kind: 'Device Mic', icon: '📱', short: label.slice(0, 22), prio: 0 };
+  }
+  function pickBestAutoInputDevice(devs) {
+    if (!devs || !devs.length) return null;
+    let best = null;
+    let bestPrio = 0;
+    for (const d of devs) {
+      if (!d.deviceId || d.deviceId === 'default' || d.deviceId === 'communications') continue;
+      if (!d.label) continue;
+      const info = classifyAudioInput(d.label);
+      if (info.prio > bestPrio) {
+        bestPrio = info.prio;
+        best = d;
+      }
+    }
+    return best;
   }
   async function refreshMicDevices() {
     const sel = $('#recDevice');
-    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
     try {
       const allDevs = await navigator.mediaDevices.enumerateDevices();
       const devs = allDevs.filter((d) => d.kind === 'audioinput');
       if (sel) {
         const cur = sel.value;
-        sel.innerHTML = '<option value="">Default microphone (Device / Active)</option>';
+        sel.innerHTML = '<option value="">Auto (Headset or Device Mic)</option>';
         devs.forEach((d, idx) => {
           const info = classifyAudioInput(d.label);
           const opt = document.createElement('option');
@@ -39149,40 +39109,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         });
         if (cur && [...sel.options].some((o) => o.value === cur)) sel.value = cur;
       }
-      const chipsHost = $('#recSourceChips');
-      if (chipsHost) {
-        chipsHost.innerHTML = '';
-        const curVal = sel ? sel.value : '';
-        const addChip = (devId, labelText, active) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'rec-mic-chip';
-          b.setAttribute('aria-pressed', String(!!active));
-          b.textContent = labelText;
-          b.title = labelText;
-          b.addEventListener('click', async () => {
-            if ($('#recDevice')) $('#recDevice').value = devId;
-            if (!recActive) {
-              const ok = await armMicMonitor();
-              if (ok) toast(`Mic ready: ${labelText}`, 'ok', 1800);
-            }
-            syncRecUI();
-            haptic(6);
-          });
-          chipsHost.appendChild(b);
-        };
-        addChip('', '📱 Default Mic', !curVal);
-        devs.forEach((d, idx) => {
-          if (d.deviceId === 'default') return;
-          const info = classifyAudioInput(d.label);
-          const lbl = d.label ? `${info.icon} ${info.short}` : `🎙 Input ${idx + 1}`;
-          addChip(d.deviceId, lbl, curVal === d.deviceId);
-        });
-      }
       if ($('#prefInDevice')) {
         const pIn = $('#prefInDevice');
         const curIn = pIn.value || (sel ? sel.value : '');
-        pIn.innerHTML = '<option value="">Default microphone</option>';
+        pIn.innerHTML = '<option value="">Auto (Headset or Device Mic)</option>';
         devs.forEach((d, idx) => {
           const opt = document.createElement('option');
           opt.value = d.deviceId;
@@ -39205,24 +39135,19 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         if (curOut && [...pOut.options].some((o) => o.value === curOut)) pOut.value = curOut;
       }
       updateRecIoSummary();
-    } catch (e) {}
+      return devs;
+    } catch (e) { return []; }
   }
   function updateRecIoSummary() {
     const pill = $('#recIoSummary');
     const chNames = { auto: 'Auto / Mono', ch1: 'Input 1 (L)', ch2: 'Input 2 (R)', stereo: 'Stereo 1–2' };
     const mode = ($('#recChanMode') && $('#recChanMode').value) || 'auto';
     const liveTrack = recStream && recStream.getAudioTracks && recStream.getAudioTracks()[0];
-    const sel = $('#recDevice');
-    const selLabel = (sel && sel.selectedOptions && sel.selectedOptions[0]) ? sel.selectedOptions[0].textContent : 'Default';
-    const rawLabel = (liveTrack && liveTrack.label) || selLabel;
+    const rawLabel = (liveTrack && liveTrack.label) || 'Device Mic';
     const info = classifyAudioInput(rawLabel);
-    if ($('#recMicKindBadge')) {
-      $('#recMicKindBadge').textContent = `${info.icon} ${info.kind}`;
-      $('#recMicKindBadge').title = rawLabel;
-    }
     if (!pill) return;
     const srTxt = ctx ? (Math.round(ctx.sampleRate / 100) / 10) + ' kHz' : '48 kHz';
-    pill.textContent = `${chNames[mode] || mode} · ${info.short} · ${srTxt}`;
+    pill.textContent = `${chNames[mode] || mode} · ${info.kind} · ${srTxt}`;
   }
   async function applyAudioOutputDevice(deviceId) {
     Prefs.outDeviceId = deviceId || '';
@@ -39531,31 +39456,59 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const isExtChan = chanMode !== 'auto';
     const clean = prof === 'clean' && !isExtChan;
     const podcast = prof === 'podcast' && !isExtChan;
-    const devId = $('#recDevice') ? $('#recDevice').value : '';
-    const audioCfg = {
-      echoCancellation: clean || podcast,
-      noiseSuppression: clean || podcast,
-      autoGainControl: clean
+    const manualDevId = $('#recDevice') ? $('#recDevice').value : '';
+    const buildCfg = (id) => {
+      const cfg = {
+        echoCancellation: clean || podcast,
+        noiseSuppression: clean || podcast,
+        autoGainControl: clean
+      };
+      if (isExtChan) cfg.channelCount = 2;
+      if (id) cfg.deviceId = { exact: id };
+      return cfg;
     };
-    if (isExtChan) audioCfg.channelCount = 2;
-    if (devId) audioCfg.deviceId = { exact: devId };
-    try {
+    const acquireWithDev = async (id) => {
       try {
-        recStream = await navigator.mediaDevices.getUserMedia({ audio: audioCfg });
+        return await navigator.mediaDevices.getUserMedia({ audio: buildCfg(id) });
       } catch (cfgErr) {
-        if (devId) {
+        if (id) {
           try {
-            recStream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: devId } } });
+            return await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: id } } });
           } catch (devErr) {
-            recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            if ($('#recDevice')) $('#recDevice').value = '';
-            toast('Selected headset/mic unavailable — using device default mic', 'info', 2600);
+            return await navigator.mediaDevices.getUserMedia({ audio: true });
           }
-        } else {
-          recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
+        return await navigator.mediaDevices.getUserMedia({ audio: true });
+      }
+    };
+    try {
+      let targetId = manualDevId;
+      if (!targetId) {
+        const preDevs = await refreshMicDevices();
+        const bestPre = pickBestAutoInputDevice(preDevs);
+        if (bestPre) targetId = bestPre.deviceId;
+      }
+      recStream = await acquireWithDev(targetId);
+      const postDevs = await refreshMicDevices();
+      if (!manualDevId) {
+        const bestPost = pickBestAutoInputDevice(postDevs);
+        const curTrack = recStream && recStream.getAudioTracks && recStream.getAudioTracks()[0];
+        const curId = curTrack && curTrack.getSettings ? curTrack.getSettings().deviceId : '';
+        if (bestPost && bestPost.deviceId && bestPost.deviceId !== curId) {
+          try {
+            const switched = await navigator.mediaDevices.getUserMedia({ audio: buildCfg(bestPost.deviceId) });
+            recStream.getTracks().forEach((t) => t.stop());
+            recStream = switched;
+          } catch (_) {
+            try {
+              const switchedMin = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: bestPost.deviceId } } });
+              recStream.getTracks().forEach((t) => t.stop());
+              recStream = switchedMin;
+            } catch (_) {}
+          }
+          await refreshMicDevices();
         }
       }
-      await refreshMicDevices();
       const c = AC();
       if (c.state === 'suspended') await c.resume().catch(() => {});
       recRate = c.sampleRate || 48000;
@@ -39621,7 +39574,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     $('#recBadge').classList.toggle('live', !!isRec);
     $('#recBadge').classList.toggle('paused', !!isPaused);
     $('#recBadge').classList.toggle('ready', !isRec && !isPaused && !!recStream);
-    $('#recBadgeTxt').textContent = isRec ? 'Recording' : isPaused ? 'Paused' : (recStream ? 'Mic ready' : 'Mic idle');
+    const liveTrack = recStream && recStream.getAudioTracks && recStream.getAudioTracks()[0];
+    const activeInfo = liveTrack ? classifyAudioInput(liveTrack.label) : null;
+    $('#recBadgeTxt').textContent = isRec
+      ? 'Recording'
+      : isPaused
+        ? 'Paused'
+        : (recStream ? (activeInfo ? activeInfo.kind : 'Mic ready') : 'Mic idle');
     const dest = $('#recDest');
     if (dest) {
       if (dest.querySelector('[value="layer"]')) dest.querySelector('[value="layer"]').disabled = false;
@@ -39709,7 +39668,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
                       : (isOverdubOn
                           ? `Voice mic + Track 1 cue @ ${RecAnchor.label} (${fmtTime(RecAnchor.sec, true)})`
                           : `Solo voice mic ready → ${curDest === 'stem' ? 'Stem T3' : curDest === 'insert' ? 'Insert T1' : 'New Track'} (Track 1 stays silent)`))
-                  : 'Solo voice mic ready · pick Device, Bluetooth, or Wired Headset above'));
+                  : 'Solo voice mic ready · auto-selects headset or device mic'));
     }
     if ($('#recApplyBtn')) {
       if (!hasAudio || curDest === 'new') {
@@ -40366,6 +40325,45 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
 
   /* ----------------------------------------------------- command palette */
+  function switchSideTab(tab) {
+    if (window.innerWidth < 760) {
+      if (tab === 'fx') {
+        const fxP = $('#fxHost') && $('#fxHost').closest('.panel');
+        if (fxP) { fxP.hidden = false; openSheet('Effects', fxP, { tab: 'fx' }); setTimeout(drawEqCurve, 320); }
+        return;
+      }
+      if (tab === 'layers') {
+        const lp = $('#layersHost') && $('#layersHost').closest('.panel');
+        if (lp) { lp.hidden = false; openSheet('Tracks & Rack', lp, { tab: 'layers' }); }
+        return;
+      }
+      if (tab === 'export') {
+        syncExportScopeUI();
+        openSheet('Export', $('#exportHost'), { tab: 'export' });
+        return;
+      }
+    }
+    $$('#sideTabs [data-stab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.stab === tab));
+    $$('#sidebar > .panel[data-stab]').forEach((pn) => { pn.hidden = pn.dataset.stab !== tab; });
+    if (tab === 'fx') setTimeout(drawEqCurve, 40);
+    if (tab === 'layers') setTimeout(drawSoundstageOrbit, 40);
+  }
+  function openFxModule(accSelector) {
+    switchSideTab('fx');
+    const acc = $(accSelector);
+    if (!acc) return;
+    if (acc.classList.contains('is-filtered-out') && typeof applyFxCategoryFilter === 'function') applyFxCategoryFilter('all');
+    acc.classList.add('open');
+    acc.classList.remove('is-jump-flash');
+    void acc.offsetWidth;
+    acc.classList.add('is-jump-flash');
+    setTimeout(() => acc.classList.remove('is-jump-flash'), 900);
+    if (acc.dataset.fxAccIdx != null && typeof pushRecentFx === 'function') pushRecentFx(Number(acc.dataset.fxAccIdx));
+    setTimeout(() => {
+      acc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (acc.id === 'matchEqAcc' && !MatchEQ.trackBands && hasAudio) MatchEQ.analyzeTrack();
+    }, window.innerWidth < 760 ? 220 : 60);
+  }
   const CMD_ICONS = {
     Playback: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 5 19 12 7 19 7 5"/></svg>',
     Edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>',
@@ -40463,7 +40461,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     { t: 'Time stretch', cat: 'Effects', sub: 'Change tempo without pitch shift', run: doStretch },
     { t: 'Pitch & formant shift', cat: 'Effects', sub: 'Duration-preserving transpose + vocal formant lock', run: doPitch },
     { t: 'Formant shift (timbre)', cat: 'Effects', sub: 'Warp vocal tract resonance independently', run: doFormant },
-    { t: 'Match EQ & Reference Mastering', cat: 'Effects', isNew: true, sub: 'Clone tonal balance from preset or reference file', run: () => { switchSideTab('fx'); if ($('#matchEqAcc')) { $('#matchEqAcc').classList.add('open'); if (!MatchEQ.trackBands && hasAudio) MatchEQ.analyzeTrack(); } } },
+    { t: 'Match EQ & Reference Mastering', cat: 'Effects', isNew: true, sub: 'Clone tonal balance from preset or reference file', run: () => openFxModule('#matchEqAcc') },
     { t: 'Add volume envelope point', cat: 'Effects', sub: 'Drop keyframe at playhead', run: () => { addEnvPoint(P.t, -6); } },
     { t: 'Apply volume envelope', cat: 'Effects', sub: 'Bake automation curve into audio', run: doApplyEnvelope },
     { t: 'Remove DC offset', cat: 'Effects', sub: 'Center waveform around zero', run: doDC },
@@ -40496,21 +40494,22 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     { t: 'Apply M/S Stereo Width & Bass Lock', cat: 'Effects', sub: 'Widen stereo while keeping bass mono', run: doStereoShape },
     { t: 'Remove center vocals (Karaoke)', cat: 'Effects', sub: 'M/S vocal removal keeping stereo music', run: () => doVocalTool('remove') },
     { t: 'Isolate center vocals', cat: 'Effects', sub: 'Extract lead center voice via M/S masking', run: () => doVocalTool('isolate') },
-    { t: 'Smart Stem Separation (Vocals / Drums / Bass / Other)', cat: 'Effects', isNew: true, sub: 'STFT + HPSS split into multitrack stems', run: () => { switchSideTab('fx'); if ($('#stemSepAcc')) $('#stemSepAcc').classList.add('open'); } },
-    { t: '3-Band Multiband Mastering Compressor', cat: 'Effects', isNew: true, sub: 'Linkwitz-Riley Low/Mid/High mastering dynamics', run: () => { switchSideTab('fx'); if ($('#multibandAcc')) $('#multibandAcc').classList.add('open'); } },
-    { t: 'Binaural 3D Spatial Panner & Custom IR', cat: 'Effects', isNew: true, sub: '360° HRTF spatial radar & custom .wav impulse loader', run: () => { switchSideTab('fx'); if ($('#spatialAcc')) $('#spatialAcc').classList.add('open'); } },
+    { t: 'Smart Stem Separation (Vocals / Drums / Bass / Other)', cat: 'Effects', isNew: true, sub: 'Open STFT + HPSS stem isolator panel', run: () => openFxModule('#stemSepAcc') },
+    { t: 'Smart Stem Separation: Run Now (Auto 4-Stem Split)', cat: 'Smart', isNew: true, sub: 'Immediately separate Vocals, Drums, Bass & Other into multitrack lanes', run: () => { if ($('#stemModeSeg [data-stemmode="4stem"]')) $('#stemModeSeg [data-stemmode="4stem"]').click(); if ($('#stemDest')) $('#stemDest').value = 'multitrack'; runSmartStemSeparation(); } },
+    { t: '3-Band Multiband Mastering Compressor', cat: 'Effects', isNew: true, sub: 'Linkwitz-Riley Low/Mid/High mastering dynamics', run: () => openFxModule('#multibandAcc') },
+    { t: 'Binaural 3D Spatial Panner & Custom IR', cat: 'Effects', isNew: true, sub: '360° HRTF spatial radar & custom .wav impulse loader', run: () => openFxModule('#spatialAcc') },
     { t: '8/16-Pad Transient Chopper & Sample Slicer', cat: 'Smart', isNew: true, sub: 'Auto-slice transients into touch pads, record & bounce beats', run: () => showChopperModal() },
     { t: 'Web MIDI Controller Learn & Audio I/O', cat: 'Playback', isNew: true, sub: 'Bind MIDI knobs/pads & route external USB audio interfaces', run: () => showPrefsModal('midi') },
     { t: 'Sidechain Spectral Carve (Track 1 → Track 2)', cat: 'Track', isNew: true, sub: 'Dynamic vocal-pocket EQ carve on Track 2', run: () => { openLayersPanel(); Layer.duck = true; Layer.duckMode = 'carve'; computeDuckCurve(); renderLayersUI(); syncMixNodes(); } },
-    { t: 'Stereo Vocal Doubler & Harmony Stacker', cat: 'Effects', isNew: true, sub: 'Formant-safe micro-detune L/R double or choir harmony', run: () => { switchSideTab('fx'); if ($('#vocalDoubleAcc')) $('#vocalDoubleAcc').classList.add('open'); } },
+    { t: 'Stereo Vocal Doubler & Harmony Stacker', cat: 'Effects', isNew: true, sub: 'Formant-safe micro-detune L/R double or choir harmony', run: () => openFxModule('#vocalDoubleAcc') },
     { t: 'Export FX Preset Chain (.json)', cat: 'Effects', sub: 'Download shareable .sonora-preset.json', run: () => { if ($('#btnExportUserPresets')) $('#btnExportUserPresets').click(); } },
-    { t: 'Live AudioWorklet FX Engine (Zero-Bake)', cat: 'Effects', isNew: true, sub: 'Real-time tape warmth, chorus, echo, lo-fi & auto-pan', run: () => { switchSideTab('fx'); if ($('#workletFxAcc')) $('#workletFxAcc').classList.add('open'); } },
+    { t: 'Live AudioWorklet FX Engine (Zero-Bake)', cat: 'Effects', isNew: true, sub: 'Real-time tape warmth, chorus, echo, lo-fi & auto-pan', run: () => openFxModule('#workletFxAcc') },
     { t: 'Split Track 2 clip at playhead', cat: 'Track', sub: 'Non-destructive slice on Track 2 lane', run: splitT2AtPlayhead },
     { t: 'Crossfade Track 2 clips', cat: 'Track', sub: 'Equal-power 80 ms fade between touching Track 2 clips', run: () => crossfadeT2Clips(80) },
     { t: 'Split Track 3 clip at playhead', cat: 'Track', sub: 'Non-destructive slice on Track 3 stems lane', run: () => splitT3AtPlayhead() },
     { t: 'Close Track 3 gaps', cat: 'Track', sub: 'Ripple-pack Track 3 stems consecutively', run: closeT3Gaps },
-    { t: 'Export Lossless FLAC', cat: 'Track', sub: 'Pure-JS RFC 9639 24-bit/16-bit lossless FLAC export', run: () => { switchSideTab('export'); const f = document.querySelector('[data-fmt="flac"]'); if (f) f.click(); } },
-    { t: 'Export 32-bit Float WAV', cat: 'Track', sub: 'Studio IEEE float master WAV export', run: () => { switchSideTab('export'); const f = document.querySelector('[data-fmt="wav32"]'); if (f) f.click(); } },
+    { t: 'Export Lossless FLAC', cat: 'Track', sub: 'Pure-JS RFC 9639 24-bit/16-bit lossless FLAC export', run: () => { switchSideTab('export'); const f = document.querySelector('[data-export-preset="flac"]'); if (f) f.click(); } },
+    { t: 'Export 32-bit Float WAV', cat: 'Track', sub: 'Studio IEEE float master WAV export', run: () => { switchSideTab('export'); const f = document.querySelector('[data-export-preset="wav32"]'); if (f) f.click(); } },
 
     { t: 'Zoom in', cat: 'View', sub: 'Inspect waveform detail', k: '+', run: () => zoomAt(1.4) },
     { t: 'Zoom out', cat: 'View', sub: 'See wider timeline', k: '−', run: () => zoomAt(1 / 1.4) },
@@ -42276,15 +42275,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         haptic(6);
       });
     }
-    if ($('#recRefreshMicBtn')) {
-      $('#recRefreshMicBtn').addEventListener('click', async () => {
-        await refreshMicDevices();
-        if (!recActive) await armMicMonitor();
-        syncRecUI();
-        toast('Audio inputs refreshed — ready for Device, Bluetooth & Wired mics', 'ok', 2000);
-        haptic(6);
-      });
-    }
     if ($('#recDest')) {
       $('#recDest').addEventListener('change', () => { renderRecAnchorBar(); syncRecUI(); });
     }
@@ -42344,7 +42334,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
       navigator.mediaDevices.addEventListener('devicechange', async () => {
         await refreshMicDevices();
-        if (!recActive && panelNode && panelNode.id === 'recordPanel') await armMicMonitor();
+        if (!recActive && panelNode && panelNode.id === 'recordPanel') {
+          await armMicMonitor();
+          syncRecUI();
+        }
       });
     }
     $('#recGain').addEventListener('input', syncRecGainMonitor);
@@ -42865,6 +42858,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       edit('Ringtone 0.5s fades', async () => { D.fade(S.data, S.rate, [a, b], 500, 'cos', 'both'); }).then(exportSelection);
     });
     if ($('#btnOpenChopper')) $('#btnOpenChopper').addEventListener('click', showChopperModal);
+    if ($('#btnOpenStemSplitTool')) $('#btnOpenStemSplitTool').addEventListener('click', () => {
+      if (!hasAudio) return toast('Open an audio file first', 'info');
+      openFxModule('#stemSepAcc');
+    });
     $('#btnOpenPodcastBuilder').addEventListener('click', openPodcastBuilder);
     $('#btnPodIntroPick').addEventListener('click', () => $('#podIntroInput').click());
     $('#btnPodOutroPick').addEventListener('click', () => $('#podOutroInput').click());
