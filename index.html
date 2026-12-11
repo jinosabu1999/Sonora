@@ -1464,6 +1464,49 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
   color: var(--txt-3); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
 }
 .eq-tilt-zero:hover { color: #fff; background: rgba(255, 255, 255, .14); }
+.eq-dyn-bar {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 8px 10px; border-radius: 12px;
+  background: rgba(48, 209, 88, .05); border: 1px solid rgba(48, 209, 88, .18);
+}
+.eq-dyn-bar.off {
+  background: rgba(255, 255, 255, .03); border-color: rgba(255, 255, 255, .08);
+}
+.eq-dyn-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.eq-dyn-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 650;
+  color: var(--txt-2); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12);
+  transition: background var(--fast), color var(--fast), border-color var(--fast);
+}
+.eq-dyn-toggle[aria-pressed="true"] {
+  background: rgba(48, 209, 88, .22); color: #d8ffe4; border-color: rgba(48, 209, 88, .55);
+}
+.eq-dyn-toggle .led {
+  width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .3);
+}
+.eq-dyn-toggle[aria-pressed="true"] .led {
+  background: #30d158; box-shadow: 0 0 8px rgba(48, 209, 88, .85);
+}
+.eq-dyn-gr {
+  font: 650 10.5px/1 ui-monospace, monospace; color: #7ef2a3;
+}
+.eq-dyn-bar.off .eq-dyn-gr { color: var(--txt-3); }
+.autotune-box {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 9px 10px; border-radius: 12px;
+  background: rgba(100, 210, 255, .05); border: 1px solid rgba(100, 210, 255, .18);
+}
+.autotune-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.autotune-head strong { font-size: 12px; color: var(--txt-1); }
+.autotune-badge {
+  font: 650 10.5px/1.2 ui-monospace, monospace; color: #7ce2ff;
+  padding: 3px 8px; border-radius: 999px; background: rgba(100, 210, 255, .12);
+}
 .eq-readout {
   position: absolute; top: 7px; right: 8px; pointer-events: none;
   padding: 3px 8px; border-radius: 999px; font: 600 10.5px/1.2 ui-monospace, monospace;
@@ -2404,6 +2447,94 @@ body.overlay-open { overflow: hidden; }
 }
 .phase-wrap output { font: 650 11.5px/1 ui-monospace, monospace; min-width: 44px; text-align: right; color: var(--green); }
 
+.gonio-box {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 9px 10px; border-radius: 13px; background: var(--well);
+  border: 1px solid rgba(255,255,255,.09);
+}
+.gonio-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.gonio-title {
+  font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: var(--txt-3); font-weight: 660;
+}
+.gonio-meta {
+  display: flex; align-items: center; gap: 6px;
+}
+.gonio-stats { font: 650 10.5px/1 ui-monospace, monospace; color: var(--acc); }
+.gonio-mode-btn {
+  padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 650;
+  color: var(--txt-2); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+}
+.gonio-mode-btn:hover { color: #fff; background: rgba(100,210,255,.18); }
+#gonioCanvas {
+  display: block; width: 100%; height: 168px; border-radius: 10px;
+  background: radial-gradient(circle at 50% 62%, rgba(22, 30, 44, .75), rgba(7, 9, 14, .98));
+  border: 1px solid rgba(255,255,255,.08);
+}
+.gonio-foot {
+  display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--txt-3);
+}
+.gonio-ms-bar {
+  flex: 1; height: 6px; border-radius: 999px; overflow: hidden; display: flex;
+  background: rgba(255,255,255,.08);
+}
+.gonio-ms-mid { background: #64d2ff; height: 100%; transition: width 70ms linear; }
+.gonio-ms-side { background: #bf5af2; height: 100%; transition: width 70ms linear; }
+.gonio-warn {
+  font: 650 10px/1 ui-monospace, monospace; padding: 2px 7px; border-radius: 999px;
+  background: rgba(48,209,88,.14); color: #7ef2a3;
+}
+.gonio-warn.wide { background: rgba(255,214,10,.16); color: #ffe066; }
+.gonio-warn.bad { background: rgba(255,69,58,.2); color: #ff827a; }
+
+.tx-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tx-mode-seg {
+  display: inline-flex; padding: 2px; border-radius: 999px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+}
+.tx-mode-seg button {
+  padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 640; color: var(--txt-2);
+}
+.tx-mode-seg button[aria-pressed="true"] { background: rgba(100,210,255,.22); color: #e8f8ff; }
+.tx-mode-seg button[data-txmode="cut"][aria-pressed="true"] { background: rgba(255,69,58,.24); color: #ffd4d1; }
+.tx-raw {
+  width: 100%; padding: 7px 9px; border-radius: 10px; font: 450 11.5px/1.35 inherit;
+  background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.11); color: var(--txt);
+  resize: vertical;
+}
+.tx-chip-grid {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  max-height: 210px; overflow-y: auto; padding: 8px; border-radius: 11px;
+  background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.09);
+}
+.tx-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 540; line-height: 1.25;
+  color: var(--txt); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+  transition: transform 80ms ease, background 100ms ease, border-color 100ms ease;
+}
+.tx-chip:hover { background: rgba(100,210,255,.14); border-color: rgba(100,210,255,.4); }
+.tx-chip.is-pause {
+  font: 600 10px/1.2 ui-monospace, monospace; color: var(--txt-3);
+  background: rgba(255,255,255,.03); border-style: dashed;
+}
+.tx-chip.is-filler {
+  border-color: rgba(255,159,10,.45); background: rgba(255,159,10,.12); color: #ffd18a;
+}
+.tx-chip.is-range {
+  border-color: rgba(100,210,255,.65); background: rgba(100,210,255,.18);
+}
+.tx-chip.is-active {
+  background: rgba(100,210,255,.32); border-color: #7ce2ff; color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(124,226,255,.45);
+}
+.tx-chip.is-cut {
+  text-decoration: line-through; text-decoration-thickness: 1.8px;
+  color: rgba(255,160,154,.72); background: rgba(255,69,58,.12);
+  border-color: rgba(255,69,58,.42);
+}
+
 .hist-timeline { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 260px; overflow-y: auto; }
 .hist-chip {
   display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border-radius: 13px;
@@ -2848,6 +2979,25 @@ body.midi-learn-active [data-midi-target].midi-armed {
           <div class="phase-track"><div class="phase-mid"></div><div class="phase-dot" id="mPhaseDot"></div></div>
           <output id="mPhaseVal">+1.00</output>
         </div>
+        <div class="gonio-box" id="gonioBox">
+          <div class="gonio-head">
+            <span class="gonio-title">Lissajous Goniometer &amp; Phase Scope</span>
+            <div class="gonio-meta">
+              <span class="gonio-stats" id="gonioStatsOut">Width 0% · Center</span>
+              <button type="button" class="gonio-mode-btn" id="btnGonioMode" title="Switch between X/Y Lissajous and Polar Vectorscope">Lissajous</button>
+            </div>
+          </div>
+          <canvas id="gonioCanvas" width="640" height="336" aria-label="Lissajous Goniometer stereo phase scope"></canvas>
+          <div class="gonio-foot">
+            <span>Mid</span>
+            <div class="gonio-ms-bar" title="Mid vs Side stereo energy ratio">
+              <div class="gonio-ms-mid" id="gonioMidFill" style="width:100%"></div>
+              <div class="gonio-ms-side" id="gonioSideFill" style="width:0%"></div>
+            </div>
+            <span>Side</span>
+            <span class="gonio-warn" id="gonioPhaseWarn">In-Phase</span>
+          </div>
+        </div>
       </div>
 
       <div class="speed-drawer" id="speedDrawer" aria-label="Playback speed control">
@@ -3061,6 +3211,36 @@ body.midi-learn-active [data-midi-target].midi-armed {
               <div class="btn-row">
                 <button class="btn sm primary" id="btnOpenChopper">🎛 8 / 16-Pad Transient Chopper…</button>
                 <button class="btn sm" id="btnOpenPodcastBuilder">Podcast Intro / Outro Builder…</button>
+              </div>
+            </div></div></div>
+          </div>
+
+          <div class="acc" data-acc id="transcriptAcc">
+            <button class="acc-h" type="button"><span class="dot"></span>Word-chip transcript editor<span class="caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+            <div class="acc-b"><div><div class="inner">
+              <div class="tx-toolbar">
+                <div class="tx-mode-seg" id="txModeSeg" role="group" aria-label="Word chip tap action">
+                  <button type="button" data-txmode="seek" aria-pressed="true" title="Tap words to seek & select audio">Seek / Select</button>
+                  <button type="button" data-txmode="cut" aria-pressed="false" title="Tap words to mark for removal (strikethrough)">Cut Words</button>
+                </div>
+                <button type="button" class="btn sm" id="btnTxAutoSeg" title="Detect spoken phrase/word chips & pauses directly from audio">Auto-segment</button>
+                <button type="button" class="btn sm" id="btnTxDictate" title="Dictate live words via browser Speech API">Dictate</button>
+                <button type="button" class="btn sm" id="btnTxFlagFillers" title="Mark filler words & long pauses for removal">Flag fillers</button>
+              </div>
+              <textarea id="txRawInput" class="tx-raw" rows="2" placeholder="Paste script, SRT/VTT subtitles, or tap Auto-segment / Dictate to build interactive word chips…"></textarea>
+              <div class="btn-row">
+                <button type="button" class="btn sm" id="btnTxAlign">Align script to audio</button>
+                <button type="button" class="btn sm" id="btnTxImport">Import .txt / .srt</button>
+                <input type="file" id="txFileInput" accept=".txt,.srt,.vtt,text/plain" hidden>
+                <output id="txStatsOut" style="margin-left:auto;font:600 10.5px/1.2 ui-monospace,monospace;color:var(--txt-3)">0 words</output>
+              </div>
+              <div class="tx-chip-grid" id="txChipGrid"><p class="empty-note" style="margin:2px 0">Tap <b>Auto-segment</b> or paste text &amp; tap <b>Align script to audio</b>.</p></div>
+              <label class="checkrow"><input type="checkbox" id="chkTxSkipCut"><span>Preview playback skipping struck-through words</span></label>
+              <div class="btn-row">
+                <button type="button" class="btn sm primary" id="btnTxApplyCuts" disabled>Apply text cuts (15ms XF)</button>
+                <button type="button" class="btn sm" id="btnTxCopyClean" disabled>Copy clean text</button>
+                <button type="button" class="btn sm" id="btnTxExportSrt" disabled>.srt</button>
+                <button type="button" class="btn sm" id="btnTxExportVtt" disabled>.vtt</button>
               </div>
             </div></div></div>
           </div>
@@ -20207,6 +20387,64 @@ lamejs();
     return data;
   }
 
+  function dynamicEq(data, fs, bands, dynOpts, onProgress) {
+    const o = dynOpts || {};
+    const thrDb = clamp(o.thresholdDb == null ? -22 : o.thresholdDb, -48, 0);
+    const amt = clamp((o.amountPct == null ? 65 : o.amountPct) / 100, 0, 1);
+    const blk = Math.max(32, Math.round(fs * 0.008));
+    const out = data.map((ch) => Float32Array.from(ch));
+    const totalSteps = Math.max(1, out.length * Math.max(1, bands.length));
+    let done = 0;
+
+    for (let c = 0; c < out.length; c++) {
+      let buf = out[c];
+      const n = buf.length;
+      for (let bi = 0; bi < bands.length; bi++) {
+        const b = bands[bi];
+        if (b.type === 'highpass') {
+          if (b.f > 25) buf = applyBiquad(buf, biquadCoeffs('highpass', b.f, 0, b.q || 0.707, fs));
+          done++;
+          if (onProgress) onProgress(done / totalSteps);
+          continue;
+        }
+        if (Math.abs(b.gain || 0) < 0.05) {
+          done++;
+          if (onProgress) onProgress(done / totalSteps);
+          continue;
+        }
+        const scType = b.type === 'lowshelf' ? 'lowpass' : (b.type === 'highshelf' ? 'highpass' : 'bandpass');
+        const scQ = b.type === 'peaking' ? clamp(b.q || 1.0, 0.7, 3.0) : 0.707;
+        const sc = applyBiquad(buf, biquadCoeffs(scType, clamp(b.f, 25, fs * 0.46), 0, scQ, fs));
+        const res = new Float32Array(n);
+        let env = 0;
+        let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+        for (let pos = 0; pos < n; pos += blk) {
+          const end = Math.min(n, pos + blk);
+          let sq = 0;
+          for (let i = pos; i < end; i++) { const v = sc[i]; sq += v * v; }
+          const rms = Math.sqrt(sq / Math.max(1, end - pos));
+          const bandDb = 20 * Math.log10(Math.max(rms, 1e-6));
+          const over = clamp((bandDb - thrDb) / 18, 0, 1);
+          env += (over > env ? 0.45 : 0.14) * (over - env);
+          const dynGain = b.gain * ((1 - amt) + amt * env);
+          const cf = biquadCoeffs(b.type, clamp(b.f, 25, fs * 0.46), dynGain, b.q || 1.0, fs);
+          const b0 = cf.b0, b1 = cf.b1, b2 = cf.b2, a1 = cf.a1, a2 = cf.a2;
+          for (let i = pos; i < end; i++) {
+            const x = buf[i];
+            const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+            x2 = x1; x1 = x; y2 = y1; y1 = y;
+            res[i] = y;
+          }
+        }
+        buf = res;
+        done++;
+        if (onProgress) onProgress(done / totalSteps);
+      }
+      out[c] = buf;
+    }
+    return out;
+  }
+
   /* --------------------------------------------------------------- reverb */
   function makeIR(sampleRate, opts) {
     const o = opts || {};
@@ -20679,6 +20917,302 @@ lamejs();
       if (onProgress) onProgress((c + 1) / data.length);
     }
     return out;
+  }
+
+  /* ------------------------------------ Scale-Locked Pitch Correction (Auto-Tune) */
+  const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  const SCALE_INTERVALS = {
+    chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    major: [0, 2, 4, 5, 7, 9, 11],
+    minor: [0, 2, 3, 5, 7, 8, 10],
+    pentMajor: [0, 2, 4, 7, 9],
+    pentMinor: [0, 3, 5, 7, 10],
+    dorian: [0, 2, 3, 5, 7, 9, 10],
+  };
+
+  function detectPitchMcLeod(frame, fs) {
+    const N = frame.length;
+    const minLag = Math.max(16, Math.floor(fs / 1000));
+    const maxLag = Math.min(N - 4, Math.ceil(fs / 65));
+    if (maxLag <= minLag + 4) return { hz: 0, clarity: 0 };
+    let sqAll = 0;
+    for (let i = 0; i < N; i++) sqAll += frame[i] * frame[i];
+    const rms = Math.sqrt(sqAll / N);
+    if (rms < 0.008) return { hz: 0, clarity: 0 };
+
+    const nsdf = new Float32Array(maxLag + 1);
+    let globalMax = 0;
+    for (let tau = minLag; tau <= maxLag; tau++) {
+      let acf = 0, m = 0;
+      const lim = N - tau;
+      for (let i = 0; i < lim; i++) {
+        const a = frame[i], b = frame[i + tau];
+        acf += a * b;
+        m += a * a + b * b;
+      }
+      const val = m > 1e-12 ? (2 * acf) / m : 0;
+      nsdf[tau] = val;
+      if (val > globalMax) globalMax = val;
+    }
+    if (globalMax < 0.54) return { hz: 0, clarity: globalMax };
+
+    // Key maximum: first positive lobe peaking >= 0.88 * globalMax after an initial dip
+    let sawNeg = false;
+    let bestTau = -1, bestVal = -1;
+    const thresh = globalMax * 0.88;
+    let inPos = false, lobeTau = -1, lobeVal = -1;
+    for (let tau = minLag; tau <= maxLag; tau++) {
+      const v = nsdf[tau];
+      if (!sawNeg) {
+        if (v < 0.15) sawNeg = true;
+        continue;
+      }
+      if (v > 0) {
+        if (!inPos) { inPos = true; lobeTau = tau; lobeVal = v; }
+        else if (v > lobeVal) { lobeVal = v; lobeTau = tau; }
+      } else if (inPos) {
+        if (lobeVal >= thresh) { bestTau = lobeTau; bestVal = lobeVal; break; }
+        inPos = false; lobeVal = -1;
+      }
+    }
+    if (bestTau < 0 && inPos && lobeVal >= thresh) { bestTau = lobeTau; bestVal = lobeVal; }
+    if (bestTau < 0) {
+      // Fallback to global maximum
+      for (let tau = minLag; tau <= maxLag; tau++) {
+        if (nsdf[tau] >= globalMax - 1e-6) { bestTau = tau; bestVal = nsdf[tau]; break; }
+      }
+    }
+    if (bestTau <= minLag || bestTau >= maxLag) return { hz: bestTau > 0 ? fs / bestTau : 0, clarity: Math.max(0, bestVal) };
+    const y0 = nsdf[bestTau - 1], y1 = nsdf[bestTau], y2 = nsdf[bestTau + 1];
+    const den = 2 * (y0 - 2 * y1 + y2);
+    const shift = Math.abs(den) > 1e-9 ? clamp((y0 - y2) / den, -0.5, 0.5) : 0;
+    const tauRefined = bestTau + shift;
+    return { hz: fs / tauRefined, clarity: clamp(bestVal, 0, 1) };
+  }
+
+  function nearestScaleMidi(midi, keyIdx, scaleName) {
+    const ivs = SCALE_INTERVALS[scaleName] || SCALE_INTERVALS.chromatic;
+    const key = ((keyIdx || 0) % 12 + 12) % 12;
+    const baseOct = Math.floor(midi / 12) - 1;
+    let bestNote = Math.round(midi), bestDist = 999;
+    for (let oct = baseOct; oct <= baseOct + 2; oct++) {
+      for (let i = 0; i < ivs.length; i++) {
+        const cand = oct * 12 + key + ivs[i];
+        const d = Math.abs(cand - midi);
+        if (d < bestDist) { bestDist = d; bestNote = cand; }
+      }
+    }
+    return bestNote;
+  }
+
+  function analyzeVocalKey(data, fs) {
+    if (!data || !data[0] || !data[0].length) return { keyIdx: 0, keyName: 'C', scale: 'major', minMidi: 60, maxMidi: 60, voicedFrames: 0 };
+    const mono = data[0];
+    const winN = Math.min(mono.length, Math.max(512, Math.round(fs * 0.042)));
+    const frame = new Float32Array(winN);
+    const hist = new Float64Array(12);
+    let voiced = 0, minM = 127, maxM = 0;
+    const samples = Math.min(90, Math.max(12, Math.floor(mono.length / Math.max(1, Math.round(fs * 0.05)))));
+    const step = Math.max(1, Math.floor((mono.length - winN) / samples));
+    for (let pos = 0; pos + winN <= mono.length; pos += step) {
+      let sq = 0;
+      for (let i = 0; i < winN; i++) {
+        const v = mono[pos + i];
+        frame[i] = v;
+        sq += v * v;
+      }
+      const res = detectPitchMcLeod(frame, fs);
+      if (res.hz >= 65 && res.hz <= 1050 && res.clarity >= 0.58) {
+        const midi = 69 + 12 * Math.log2(res.hz / 440);
+        const pc = ((Math.round(midi) % 12) + 12) % 12;
+        hist[pc] += res.clarity * Math.sqrt(sq / winN);
+        voiced++;
+        if (midi < minM) minM = midi;
+        if (midi > maxM) maxM = midi;
+      }
+    }
+    if (!voiced) return { keyIdx: 0, keyName: 'C', scale: 'major', minMidi: 60, maxMidi: 60, voicedFrames: 0 };
+    let bestKey = 0, bestScale = 'major', bestScore = -1;
+    const totalW = hist.reduce((a, b) => a + b, 0) || 1;
+    for (const sc of ['major', 'minor']) {
+      const ivs = SCALE_INTERVALS[sc];
+      for (let k = 0; k < 12; k++) {
+        let inSum = 0;
+        for (let i = 0; i < ivs.length; i++) inSum += hist[(k + ivs[i]) % 12];
+        // Slight bonus for root & 5th anchor
+        const anchor = hist[k] * 0.14 + hist[(k + 7) % 12] * 0.08;
+        const score = (inSum + anchor) / totalW;
+        if (score > bestScore) { bestScore = score; bestKey = k; bestScale = sc; }
+      }
+    }
+    return {
+      keyIdx: bestKey,
+      keyName: NOTE_NAMES[bestKey],
+      scale: bestScale,
+      minMidi: Math.round(minM),
+      maxMidi: Math.round(maxM),
+      voicedFrames: voiced,
+    };
+  }
+
+  function autoTune(data, fs, opts, onProgress) {
+    const o = opts || {};
+    const keyIdx = o.keyIdx || 0;
+    const scale = o.scale || 'major';
+    const retuneMs = clamp(o.retuneMs == null ? 22 : o.retuneMs, 0, 140);
+    const amount = clamp((o.amountPct == null ? 85 : o.amountPct) / 100, 0, 1);
+    const humanize = clamp((o.humanizePct == null ? 25 : o.humanizePct) / 100, 0, 1);
+
+    const n = data[0] ? data[0].length : 0;
+    if (!n || amount < 0.01) return data.map((ch) => Float32Array.from(ch));
+
+    // Shared mono guide track for pitch contour & PSOLA marks so stereo stays phase-locked
+    const mono = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let s = 0;
+      for (let c = 0; c < data.length; c++) s += data[c][i];
+      mono[i] = s / data.length;
+    }
+
+    const hopMs = 10;
+    const hop = Math.max(64, Math.round(fs * (hopMs / 1000)));
+    const winN = Math.max(256, Math.round(fs * 0.042));
+    const halfW = winN >> 1;
+    const nFrames = Math.max(1, Math.ceil(n / hop));
+    const rawHz = new Float32Array(nFrames);
+    const clarity = new Float32Array(nFrames);
+    const frame = new Float32Array(winN);
+
+    for (let f = 0; f < nFrames; f++) {
+      const center = Math.min(n - 1, f * hop);
+      const s0 = center - halfW;
+      for (let i = 0; i < winN; i++) {
+        const idx = s0 + i;
+        frame[i] = (idx >= 0 && idx < n) ? mono[idx] : 0;
+      }
+      const res = detectPitchMcLeod(frame, fs);
+      rawHz[f] = res.hz;
+      clarity[f] = res.clarity;
+      if (onProgress && (f & 15) === 0) onProgress(0.35 * (f / nFrames));
+    }
+
+    // Median-3 smoothing on voiced MIDI to reject isolated octave glitches
+    const midiSmooth = new Float32Array(nFrames);
+    const voiced = new Uint8Array(nFrames);
+    for (let f = 0; f < nFrames; f++) {
+      if (rawHz[f] >= 65 && rawHz[f] <= 1050 && clarity[f] >= 0.56) {
+        const vals = [];
+        for (let d = -1; d <= 1; d++) {
+          const j = f + d;
+          if (j >= 0 && j < nFrames && rawHz[j] >= 65 && rawHz[j] <= 1050 && clarity[j] >= 0.52) {
+            vals.push(69 + 12 * Math.log2(rawHz[j] / 440));
+          }
+        }
+        vals.sort((a, b) => a - b);
+        midiSmooth[f] = vals.length ? vals[vals.length >> 1] : (69 + 12 * Math.log2(rawHz[f] / 440));
+        voiced[f] = 1;
+      }
+    }
+
+    // Smooth target semitone shift per frame
+    const shiftSt = new Float32Array(nFrames);
+    const coef = retuneMs <= 1 ? 0 : Math.exp(-hopMs / retuneMs);
+    let curShift = 0;
+    for (let f = 0; f < nFrames; f++) {
+      if (voiced[f]) {
+        const curM = midiSmooth[f];
+        const targetM = nearestScaleMidi(curM, keyIdx, scale);
+        let delta = targetM - curM;
+        if (humanize > 0 && Math.abs(delta) < 0.45) {
+          delta *= (1 - humanize * 0.55);
+        }
+        const desired = clamp(delta * amount, -7, 7);
+        curShift = curShift * coef + desired * (1 - coef);
+        shiftSt[f] = curShift;
+      } else {
+        curShift *= 0.7;
+        shiftSt[f] = 0;
+      }
+    }
+
+    // Analysis pitch marks (shared from mono peak locations)
+    const pm = [];
+    let pos = 0;
+    while (pos < n) {
+      const f = clamp(Math.floor(pos / hop), 0, nFrames - 1);
+      if (voiced[f] && midiSmooth[f] > 0) {
+        const hz = 440 * Math.pow(2, (midiSmooth[f] - 69) / 12);
+        const T0 = clamp(fs / hz, fs / 1050, fs / 65);
+        const searchR = Math.max(4, Math.round(T0 * 0.25));
+        let bestI = clamp(Math.round(pos), 0, n - 1);
+        let bestV = -1e9;
+        const lo = Math.max(0, bestI - searchR), hi = Math.min(n - 1, bestI + searchR);
+        for (let k = lo; k <= hi; k++) {
+          if (mono[k] > bestV) { bestV = mono[k]; bestI = k; }
+        }
+        pm.push({ idx: bestI, T0, voiced: true });
+        pos = bestI + T0;
+      } else {
+        pm.push({ idx: Math.round(pos), T0: hop, voiced: false });
+        pos += hop;
+      }
+    }
+    if (!pm.length) return data.map((ch) => Float32Array.from(ch));
+
+    // TD-PSOLA synthesis per channel (preserves formants naturally!)
+    const outAll = [];
+    for (let c = 0; c < data.length; c++) {
+      const ch = data[c];
+      const out = new Float32Array(n);
+      const wsum = new Float32Array(n);
+      let synT = 0;
+      let pCursor = 0;
+      while (synT < n) {
+        const f = clamp(Math.floor(synT / hop), 0, nFrames - 1);
+        while (pCursor + 1 < pm.length && Math.abs(pm[pCursor + 1].idx - synT) < Math.abs(pm[pCursor].idx - synT)) {
+          pCursor++;
+        }
+        const mark = pm[pCursor];
+        const T0 = mark.T0;
+        const st = shiftSt[f];
+        const isV = voiced[f] && mark.voiced && Math.abs(st) >= 0.02;
+        if (!isV) {
+          // Unvoiced or zero shift: pass dry Hann-windowed grain so consonants stay untouched
+          const W = Math.max(32, Math.round(T0));
+          const centerS = Math.round(synT);
+          for (let k = -W; k <= W; k++) {
+            const dstI = centerS + k;
+            if (dstI < 0 || dstI >= n) continue;
+            const w = 0.5 * (1 + Math.cos((Math.PI * k) / W));
+            out[dstI] += ch[dstI] * w;
+            wsum[dstI] += w;
+          }
+          synT += Math.max(32, T0);
+        } else {
+          const ratio = Math.pow(2, -st / 12);
+          const T0syn = clamp(T0 * ratio, fs / 1200, fs / 55);
+          const W = Math.max(24, Math.round(T0));
+          const centerA = mark.idx;
+          const centerS = Math.round(synT);
+          for (let k = -W; k <= W; k++) {
+            const srcI = centerA + k;
+            const dstI = centerS + k;
+            if (dstI < 0 || dstI >= n) continue;
+            const sv = (srcI >= 0 && srcI < n) ? ch[srcI] : 0;
+            const w = 0.5 * (1 + Math.cos((Math.PI * k) / W));
+            out[dstI] += sv * w;
+            wsum[dstI] += w;
+          }
+          synT += T0syn;
+        }
+      }
+      for (let i = 0; i < n; i++) {
+        out[i] = wsum[i] > 1e-4 ? softLimitSample(out[i] / wsum[i], 0.995) : ch[i];
+      }
+      outAll.push(out);
+      if (onProgress) onProgress(0.35 + 0.65 * ((c + 1) / data.length));
+    }
+    return outAll;
   }
 
   /* ----------------------------------------------------- spectral denoise */
@@ -21541,6 +22075,7 @@ lamejs();
       const op = ops[i];
       switch (op.t) {
         case 'eq': out = out.map((ch) => applyEq(ch, sampleRate, op.bands || [], op.extra)); break;
+        case 'dynamicEq': out = dynamicEq(out, sampleRate, op.bands || [], op.dyn || {}); break;
         case 'reverb': out = out.map((ch) => reverb(ch, sampleRate, op)); break;
         case 'gain': gain(out, full(), op.db || 0); break;
         case 'normalize': normalize(out, full(), op); break;
@@ -22719,9 +23254,9 @@ lamejs();
     FFT, getFFT, hann, nextPow2, clamp, dbToLin, linToDb, lerp, smoothstep, smootherstep,
     resample, resampleChannel, fade, applyFade, gain, removeDC, peakOf, rmsOf, stats, normalize,
     overlapAdd, silence, reverseRegion, deleteRegion, insertSilence, trim, mixChannels, toStereo, extractChannel, swapChannels, stereoShape, stereoDelay, masterImagerAndLimit, scanClipping, declip, scanClicks, declick, synthJingle, vocalTools, separateStems, chorus, echoDelay, lofi, autopan, dereverb, synthesizeRoomTone, patchSilentGaps, spectralBandOp,
-    concat, crossfade, biquadCoeffs, applyBiquad, eqCurve, applyEq, eq, makeIR, fftConvolve, reverb,
+    concat, crossfade, biquadCoeffs, applyBiquad, eqCurve, applyEq, eq, dynamicEq, makeIR, fftConvolve, reverb,
     measureLufs, compress, multibandCompress, vocalDouble, spectralCarve, deess, deplosive, tameBreaths, scanVocalClean, applyEnvelope, applyVarispeedEnvelope, vocalRider, crosstalkGate,
-    stretchChannel, stretch, wsolaChannel, wsola, pitchShiftChannel, pitchShift, formantShiftChannel, formantShift,
+    stretchChannel, stretch, wsolaChannel, wsola, pitchShiftChannel, pitchShift, formantShiftChannel, formantShift, NOTE_NAMES, analyzeVocalKey, autoTune,
     MATCH_EQ_BANDS, analyzeSpectrumBands, matchEq, makeNoiseProfile, denoise,
     process, spectrogram, spectroColor, spectralRepair, encodeWav, encodeFlac, encodeMp3,
   };
@@ -23022,6 +23557,9 @@ self.onmessage = function (e) {
       case 'pitch': r = D.pitchShift(m.data, m.rate, m.semitones, m.opts || {}, function (p) {
         self.postMessage({ id: m.id, prog: p });
       }); break;
+      case 'autoTune': r = D.autoTune(m.data, m.rate, m.opts || {}, function (p) {
+        self.postMessage({ id: m.id, prog: p });
+      }); break;
       case 'formant': r = D.formantShift(m.data, m.rate, m.formantSt, m.opts || {}, function (p) {
         self.postMessage({ id: m.id, prog: p });
       }); break;
@@ -23171,6 +23709,7 @@ self.onmessage = function (e) {
       case 'process': return D.process(m.ops, m.data, m.rate, p);
       case 'stretch': return D.stretch(m.data, m.rate, m.ratio, m.opts || {}, p);
       case 'pitch': return D.pitchShift(m.data, m.rate, m.semitones, m.opts || {}, p);
+      case 'autoTune': return D.autoTune(m.data, m.rate, m.opts || {}, p);
       case 'formant': return D.formantShift(m.data, m.rate, m.formantSt, m.opts || {}, p);
       case 'matchEq': return D.matchEq(m.data, m.rate, m.deltaBandsDb, m.amount, p);
       case 'denoise': return m.data.map((ch, idx) => D.denoise(ch, m.rate, m.opts || {}, (cp) => p((idx + cp) / Math.max(1, m.data.length))));
@@ -23647,6 +24186,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     s.start(t0, from, gLen);
   }
   let fxHpNode = null, fxGainNode = null, fxLowNode = null, fxLowMidNode = null, fxMidNode = null, fxPresNode = null, fxHighNode = null;
+  const DynEQ = { enabled: false, thresholdDb: -22, amountPct: 65, liveScale: [0, 0, 0, 0, 0], liveGains: [0, 0, 0, 0, 0], grMaxDb: 0 };
   let fxDeEssNode = null, fxCompNode = null, fxMakeupNode = null, fxLimiterNode = null, fxEnvNode = null;
   let spatialInNode = null, spatialOutNode = null, spatialPanner = null, spatialDryGain = null, spatialPreDelay = null, spatialConvolver = null, spatialWetGain = null;
   let _msWired = false, _spatialWired = false;
@@ -24144,6 +24684,20 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         }
       }
     }
+    if (Regions && Regions.list) {
+      for (const reg of Regions.list) {
+        if (reg._liveGain && reg._liveGain.gain) {
+          reg._liveGain.gain.setTargetAtTime(reg.mute ? 0 : Math.pow(10, (reg.gainDb || 0) / 20), t, 0.015);
+        }
+      }
+    }
+    if (Layer && Layer.clips) {
+      for (const cl of Layer.clips) {
+        if (cl._liveGain && cl._liveGain.gain) {
+          cl._liveGain.gain.setTargetAtTime(cl.mute ? 0 : Math.pow(10, (cl.gainDb || 0) / 20), t, 0.015);
+        }
+      }
+    }
     syncSendBusWiring();
     syncRefSwitchNodes();
   }
@@ -24159,19 +24713,25 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const hp = useHpEq ? (val('#eqHp') || 20) : 20;
       fxHpNode.frequency.setTargetAtTime(hp, t, 0.015);
       fxGainNode.gain.setTargetAtTime(g, t, 0.015);
-      fxLowNode.gain.setTargetAtTime(useHpEq ? (val('#eqLow') || 0) : 0, t, 0.015);
+      const dynIdleMul = DynEQ.enabled ? (1 - clamp(DynEQ.amountPct / 100, 0, 1)) : 1;
+      const bandGain = (idx, staticG) => {
+        if (!useHpEq) return 0;
+        if (DynEQ.enabled && P.playing) return DynEQ.liveGains[idx] || 0;
+        return staticG * dynIdleMul;
+      };
+      fxLowNode.gain.setTargetAtTime(bandGain(0, val('#eqLow') || 0), t, 0.015);
       if (fxLowMidNode) {
         fxLowMidNode.frequency.setTargetAtTime(val('#eqLowMidF') || 320, t, 0.015);
-        fxLowMidNode.gain.setTargetAtTime(useHpEq ? (val('#eqLowMid') || 0) : 0, t, 0.015);
+        fxLowMidNode.gain.setTargetAtTime(bandGain(1, val('#eqLowMid') || 0), t, 0.015);
       }
       fxMidNode.frequency.setTargetAtTime(val('#eqMidF') || 1200, t, 0.015);
       fxMidNode.Q.setTargetAtTime(val('#eqMidQ') || 1, t, 0.015);
-      fxMidNode.gain.setTargetAtTime(useHpEq ? (val('#eqMid') || 0) : 0, t, 0.015);
+      fxMidNode.gain.setTargetAtTime(bandGain(2, val('#eqMid') || 0), t, 0.015);
       if (fxPresNode) {
         fxPresNode.frequency.setTargetAtTime(val('#eqPresF') || 3600, t, 0.015);
-        fxPresNode.gain.setTargetAtTime(useHpEq ? (val('#eqPres') || 0) : 0, t, 0.015);
+        fxPresNode.gain.setTargetAtTime(bandGain(3, val('#eqPres') || 0), t, 0.015);
       }
-      fxHighNode.gain.setTargetAtTime(useHpEq ? (val('#eqHigh') || 0) : 0, t, 0.015);
+      fxHighNode.gain.setTargetAtTime(bandGain(4, val('#eqHigh') || 0), t, 0.015);
 
       const deAmt = useDeEss ? (val('#fxDeEssAmt') || 0) : 0;
       fxDeEssNode.frequency.setTargetAtTime(val('#fxDeEssFreq') || 6500, t, 0.015);
@@ -24529,16 +25089,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const baseG = Math.pow(10, (clip.gainDb || 0) / 20);
       const fi = Math.min((clip.fadeInMs || 0) / 1000 / rate, playDur * 0.45);
       const fo = Math.min((clip.fadeOutMs || 0) / 1000 / rate, playDur * 0.45);
-      if (fi > 0.004 && (bufOff - inS) < fi) {
-        g.gain.setValueAtTime(0.0001, startWhen);
-        g.gain.linearRampToValueAtTime(baseG, startWhen + fi);
-      } else {
-        g.gain.setValueAtTime(baseG, startWhen);
-      }
-      if (fo > 0.004) {
-        g.gain.setValueAtTime(baseG, Math.max(startWhen, startWhen + playDur - fo));
-        g.gain.linearRampToValueAtTime(0.0001, startWhen + playDur);
-      }
+      applyCosClipFade(g.gain, baseG, startWhen, playDur, fi, fo, bufOff - inS);
       const pNode = c.createStereoPanner ? c.createStereoPanner() : null;
       const outNode = pNode || g;
       clip._liveGain = g;
@@ -24559,6 +25110,22 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       }
       s.start(startWhen, bufOff, playDur * rate);
       Stems.sources.push(s);
+    }
+  }
+
+  function applyCosClipFade(gp, bG, sw, pD, fIn, fOut, offsetInto) {
+    const N = 16;
+    if (fIn > 0.004 && offsetInto < fIn) {
+      const curve = new Float32Array(N);
+      for (let k = 0; k < N; k++) curve[k] = Math.max(0.0001, bG * 0.5 * (1 - Math.cos(Math.PI * (k / (N - 1)))));
+      gp.setValueCurveAtTime(curve, sw, fIn);
+    } else {
+      gp.setValueAtTime(bG, sw);
+    }
+    if (fOut > 0.004) {
+      const curve = new Float32Array(N);
+      for (let k = 0; k < N; k++) curve[k] = Math.max(0.0001, bG * 0.5 * (1 + Math.cos(Math.PI * (k / (N - 1)))));
+      gp.setValueCurveAtTime(curve, Math.max(sw, sw + pD - fOut), fOut);
     }
   }
 
@@ -24592,16 +25159,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const baseG = Math.pow(10, (reg.gainDb || 0) / 20);
       const fi = Math.min((reg.fadeInMs || 0) / 1000 / rate, playDur * 0.45);
       const fo = Math.min((reg.fadeOutMs || 0) / 1000 / rate, playDur * 0.45);
-      if (fi > 0.004 && (bufOff - inS) < fi) {
-        g.gain.setValueAtTime(0.0001, startWhen);
-        g.gain.linearRampToValueAtTime(baseG, startWhen + fi);
-      } else {
-        g.gain.setValueAtTime(baseG, startWhen);
-      }
-      if (fo > 0.004) {
-        g.gain.setValueAtTime(baseG, Math.max(startWhen, startWhen + playDur - fo));
-        g.gain.linearRampToValueAtTime(0.0001, startWhen + playDur);
-      }
+      applyCosClipFade(g.gain, baseG, startWhen, playDur, fi, fo, bufOff - inS);
+      reg._liveGain = g;
       s.connect(g);
       g.connect(comparing ? master : mainTrackGainNode);
       s.start(startWhen, bufOff, playDur * rate);
@@ -24652,16 +25211,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const baseG = Math.pow(10, (cl.gainDb || 0) / 20);
         const fi = Math.min((cl.fadeInMs || 0) / 1000 / rate, playDur * 0.45);
         const fo = Math.min((cl.fadeOutMs || 0) / 1000 / rate, playDur * 0.45);
-        if (fi > 0.004 && (bufOff - inS) < fi) {
-          g.gain.setValueAtTime(0.0001, startWhen);
-          g.gain.linearRampToValueAtTime(baseG, startWhen + fi);
-        } else {
-          g.gain.setValueAtTime(baseG, startWhen);
-        }
-        if (fo > 0.004) {
-          g.gain.setValueAtTime(baseG, Math.max(startWhen, startWhen + playDur - fo));
-          g.gain.linearRampToValueAtTime(0.0001, startWhen + playDur);
-        }
+        applyCosClipFade(g.gain, baseG, startWhen, playDur, fi, fo, bufOff - inS);
+        cl._liveGain = g;
         s.connect(g);
         g.connect(Layer.gainNode);
         s.start(startWhen, bufOff, playDur * rate);
@@ -26118,13 +26669,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
   function doEq() {
     const [a, b] = effRange();
-    edit('EQ', async () => {
+    const useDyn = !!DynEQ.enabled;
+    edit(useDyn ? 'Dynamic EQ' : 'EQ', async () => {
       const bands = bandsFromUI();
       const seg = S.data.map((ch) => ch.slice(a, b));
-      const out = await runTask({ act: 'process', ops: [{ t: 'eq', bands }], data: cloneData(seg), rate: S.rate },
-        (p) => busy(true, 'EQ', p));
+      const op = useDyn
+        ? { t: 'dynamicEq', bands, dyn: { thresholdDb: DynEQ.thresholdDb, amountPct: DynEQ.amountPct } }
+        : { t: 'eq', bands };
+      const out = await runTask({ act: 'process', ops: [op], data: cloneData(seg), rate: S.rate },
+        (p) => busy(true, useDyn ? 'Dynamic EQ' : 'EQ', p));
       S.data = splice(a, b, out);
-    }, 'Applying EQ').then(() => { resetEq(); syncLiveFxNodes(); });
+    }, useDyn ? 'Applying Dynamic EQ' : 'Applying EQ').then(() => { resetEq(); syncLiveFxNodes(); });
   }
   function doReverb() {
     const [a, b] = effRange();
@@ -26184,6 +26739,50 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       S.data = splice(a, b, out);
       Sel.b = a + out[0].length;
     }, 'Shifting formants');
+  }
+  function midiToNoteStr(m) {
+    const names = D.NOTE_NAMES || ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    const pc = ((Math.round(m) % 12) + 12) % 12;
+    const oct = Math.floor(Math.round(m) / 12) - 1;
+    return names[pc] + oct;
+  }
+  function doDetectVocalKey() {
+    if (!hasAudio || !S.data) return;
+    const [a, b] = effRange();
+    const seg = S.data.map((ch) => ch.subarray(a, b));
+    const res = D.analyzeVocalKey(seg, S.rate);
+    if (!res || !res.voicedFrames) {
+      if ($('#fxTuneKeyStatus')) $('#fxTuneKeyStatus').textContent = 'No pitched vocal found';
+      return toast('No clear monophonic vocal pitch detected in range', 'info');
+    }
+    if ($('#fxTuneKey')) $('#fxTuneKey').value = String(res.keyIdx);
+    if ($('#fxTuneScale')) $('#fxTuneScale').value = res.scale;
+    const scLabel = res.scale === 'minor' ? 'Min' : 'Maj';
+    const rangeTxt = `${midiToNoteStr(res.minMidi)}–${midiToNoteStr(res.maxMidi)}`;
+    if ($('#fxTuneKeyStatus')) $('#fxTuneKeyStatus').textContent = `${res.keyName} ${scLabel} · ${rangeTxt}`;
+    toast(`Detected key: ${res.keyName} ${res.scale} (${rangeTxt})`, 'ok');
+    haptic(6);
+  }
+  function doAutoTune() {
+    if (!hasAudio || !S.data) return;
+    const [a, b] = effRange();
+    const keyIdx = $('#fxTuneKey') ? parseInt($('#fxTuneKey').value, 10) || 0 : 0;
+    const scale = $('#fxTuneScale') ? $('#fxTuneScale').value : 'major';
+    const retuneMs = $('#fxTuneSpeed') ? val('#fxTuneSpeed') : 22;
+    const amountPct = $('#fxTuneAmt') ? val('#fxTuneAmt') : 85;
+    const humanizePct = $('#fxTuneHuman') ? val('#fxTuneHuman') : 25;
+    const keyName = (D.NOTE_NAMES || [])[keyIdx] || 'C';
+    edit(`Auto-Tune (${keyName} ${scale})`, async () => {
+      const seg = S.data.map((ch) => ch.slice(a, b));
+      const out = await runTask({
+        act: 'autoTune',
+        data: cloneData(seg),
+        rate: S.rate,
+        opts: { keyIdx, scale, retuneMs, amountPct, humanizePct },
+      }, (p) => busy(true, `Auto-Tune (${keyName} ${scale})`, p));
+      S.data = splice(a, b, out);
+      Sel.b = a + out[0].length;
+    }, 'Tuning vocal');
   }
 
   /* -------------------------------------------- Match EQ & Reference Curves */
@@ -26778,6 +27377,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
     if (typeof syncSpecBrushUI === 'function') syncSpecBrushUI();
     JumpCut.preview = false; JumpCut.skipPlay = false;
+    if (typeof TxEd !== 'undefined') {
+      TxEd.chips = []; TxEd.anchorIdx = -1; TxEd.activeIdx = -1; TxEd.skipCut = false;
+      if ($('#chkTxSkipCut')) $('#chkTxSkipCut').checked = false;
+      if (typeof renderTxChips === 'function') renderTxChips();
+    }
     if ($('#chkSilQuickSkip')) $('#chkSilQuickSkip').checked = false;
     if ($('#chkJumpQuickSkip')) $('#chkJumpQuickSkip').checked = false;
     if ($('#skipPreviewNote')) $('#skipPreviewNote').hidden = true;
@@ -27451,8 +28055,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             hiPts[px] = mx; loPts[px] = mn;
           }
         }
-        for (let i = 0; i < nPx; i++) { const y = mid2 - hiPts[i] * amp2; i ? c.lineTo(i, y) : c.moveTo(i, y); }
-        for (let i = nPx - 1; i >= 0; i--) c.lineTo(i, mid2 - loPts[i] * amp2);
+        const layerG = Math.pow(10, clamp((Layer.gainDb || 0) / 20, -1.2, 0.6));
+        for (let i = 0; i < nPx; i++) { const y = mid2 - clamp(hiPts[i] * layerG, -1, 1) * amp2; i ? c.lineTo(i, y) : c.moveTo(i, y); }
+        for (let i = nPx - 1; i >= 0; i--) c.lineTo(i, mid2 - clamp(loPts[i] * layerG, -1, 1) * amp2);
         c.closePath(); c.fill();
         const rawName = (Layer.name || 'Bed');
         const shortT2 = rawName.length > 20 ? rawName.slice(0, 18) + '…' : rawName;
@@ -27507,6 +28112,121 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const nyq = (S.rate || 48000) / 2;
     const frac = Math.pow(clamp(hz / Math.max(1, nyq), 0, 1), 1 / 1.55);
     return ln.top + (1 - frac) * ln.mainH;
+  }
+  function clipGainToY(gainDb, yTop, h) {
+    const pad = Math.min(8, h * 0.14);
+    const usable = Math.max(12, h - pad * 2);
+    const norm = clamp((clamp(gainDb || 0, -24, 12) + 24) / 36, 0, 1);
+    return yTop + pad + (1 - norm) * usable;
+  }
+  function yToClipGain(y, yTop, h) {
+    const pad = Math.min(8, h * 0.14);
+    const usable = Math.max(12, h - pad * 2);
+    const norm = clamp(1 - (y - (yTop + pad)) / usable, 0, 1);
+    return Number((Math.round((norm * 36 - 24) * 2) / 2).toFixed(1));
+  }
+  function clipGainPillRect(x0, x1, yTop, h, gainDb, canvasWidth) {
+    const cw = x1 - x0;
+    if (cw < 28) return null;
+    const visL = Math.max(4, x0 + 24);
+    const visR = Math.min((canvasWidth || 800) - 4, x1 - 24);
+    const cx = visR > visL ? (visL + visR) * 0.5 : (x0 + x1) * 0.5;
+    const gy = clipGainToY(gainDb, yTop, h);
+    const pw = cw >= 56 ? 46 : 34;
+    const ph = 14;
+    return { cx, gy, x: cx - pw * 0.5, y: gy - ph * 0.5, w: pw, h: ph };
+  }
+  function drawCurvedClipFades(c, x0, x1, y, h, fiPx, foPx, fillCol, strokeCol) {
+    const steps = 14;
+    if (fiPx > 2) {
+      c.save();
+      c.fillStyle = fillCol;
+      c.beginPath();
+      c.moveTo(x0, y);
+      c.lineTo(x0 + fiPx, y);
+      for (let s = steps; s >= 0; s--) {
+        const u = s / steps;
+        const px = x0 + fiPx * u;
+        const env = 0.5 * (1 - Math.cos(Math.PI * u));
+        c.lineTo(px, y + h * (1 - env));
+      }
+      c.closePath();
+      c.fill();
+      c.strokeStyle = strokeCol;
+      c.lineWidth = 1.45;
+      c.beginPath();
+      for (let s = 0; s <= steps; s++) {
+        const u = s / steps;
+        const px = x0 + fiPx * u;
+        const env = 0.5 * (1 - Math.cos(Math.PI * u));
+        const py = y + h * (1 - env);
+        s === 0 ? c.moveTo(px, py) : c.lineTo(px, py);
+      }
+      c.stroke();
+      c.restore();
+    }
+    if (foPx > 2) {
+      c.save();
+      c.fillStyle = fillCol;
+      c.beginPath();
+      c.moveTo(x1, y);
+      c.lineTo(x1 - foPx, y);
+      for (let s = 0; s <= steps; s++) {
+        const u = s / steps;
+        const px = (x1 - foPx) + foPx * u;
+        const env = 0.5 * (1 + Math.cos(Math.PI * u));
+        c.lineTo(px, y + h * (1 - env));
+      }
+      c.closePath();
+      c.fill();
+      c.strokeStyle = strokeCol;
+      c.lineWidth = 1.45;
+      c.beginPath();
+      for (let s = 0; s <= steps; s++) {
+        const u = s / steps;
+        const px = (x1 - foPx) + foPx * u;
+        const env = 0.5 * (1 + Math.cos(Math.PI * u));
+        const py = y + h * (1 - env);
+        s === 0 ? c.moveTo(px, py) : c.lineTo(px, py);
+      }
+      c.stroke();
+      c.restore();
+    }
+  }
+  function drawClipGainOverlay(c, x0, x1, yTop, h, gainDb, accentCol, isHot, canvasWidth) {
+    const cw = x1 - x0;
+    if (cw < 28) return;
+    const gDb = gainDb || 0;
+    const gy = clipGainToY(gDb, yTop, h);
+    const y0 = clipGainToY(0, yTop, h);
+    c.save();
+    if (Math.abs(gDb) >= 0.1 || isHot) {
+      c.strokeStyle = 'rgba(255,255,255,.16)';
+      c.lineWidth = 1;
+      c.setLineDash([3, 3]);
+      c.beginPath(); c.moveTo(Math.max(0, x0 + 2), y0); c.lineTo(Math.min(canvasWidth, x1 - 2), y0); c.stroke();
+      c.setLineDash([]);
+    }
+    c.strokeStyle = isHot ? '#ffffff' : accentCol;
+    c.globalAlpha = isHot ? 0.95 : (Math.abs(gDb) >= 0.1 ? 0.82 : 0.42);
+    c.lineWidth = isHot ? 1.8 : 1.2;
+    c.beginPath(); c.moveTo(Math.max(0, x0 + 2), gy); c.lineTo(Math.min(canvasWidth, x1 - 2), gy); c.stroke();
+    c.globalAlpha = 1;
+    const rect = clipGainPillRect(x0, x1, yTop, h, gDb, canvasWidth);
+    if (rect) {
+      c.fillStyle = isHot ? accentCol : 'rgba(10, 14, 22, .88)';
+      c.strokeStyle = isHot ? '#ffffff' : accentCol;
+      c.lineWidth = isHot ? 1.5 : 1.1;
+      roundRect(c, rect.x, rect.y, rect.w, rect.h, 7);
+      c.fill(); c.stroke();
+      c.fillStyle = isHot ? '#05070c' : '#f4f7fb';
+      c.font = '700 8.5px ui-monospace, monospace';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      const txt = (gDb > 0 ? '+' : '') + gDb.toFixed(1) + (rect.w >= 42 ? 'dB' : '');
+      c.fillText(txt, rect.cx, rect.gy + 0.3, rect.w - 6);
+      c.textAlign = 'left';
+    }
+    c.restore();
   }
   function drawFx() {
     // overlay only: the visible canvas was just blitted from baseLayer by render()
@@ -27715,18 +28435,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           c.clip();
           const fiPx = Math.min(cw * 0.48, Math.max(0, (cl.fadeInMs || 0) / 1000) * V.pps);
           const foPx = Math.min(cw * 0.48, Math.max(0, (cl.fadeOutMs || 0) / 1000) * V.pps);
-          if (fiPx > 2) {
-            c.fillStyle = 'rgba(4, 10, 8, .55)';
-            c.beginPath(); c.moveTo(cx0, t2y0); c.lineTo(cx0 + fiPx, t2y0); c.lineTo(cx0, t2y0 + t2h); c.closePath(); c.fill();
-            c.strokeStyle = '#7ef2a3'; c.lineWidth = 1.3;
-            c.beginPath(); c.moveTo(cx0, t2y0 + t2h); c.lineTo(cx0 + fiPx, t2y0); c.stroke();
-          }
-          if (foPx > 2) {
-            c.fillStyle = 'rgba(4, 10, 8, .55)';
-            c.beginPath(); c.moveTo(cx1, t2y0); c.lineTo(cx1 - foPx, t2y0); c.lineTo(cx1, t2y0 + t2h); c.closePath(); c.fill();
-            c.strokeStyle = '#7ef2a3'; c.lineWidth = 1.3;
-            c.beginPath(); c.moveTo(cx1 - foPx, t2y0); c.lineTo(cx1, t2y0 + t2h); c.stroke();
-          }
+          drawCurvedClipFades(c, cx0, cx1, t2y0, t2h, fiPx, foPx, 'rgba(4, 10, 8, .55)', '#7ef2a3');
           const pillW = Math.min(cw - 10, 148);
           if (pillW >= 22) {
             c.fillStyle = cl.mute ? 'rgba(130, 145, 138, .75)' : (isSel2 ? '#7ef2a3' : 'rgba(48, 209, 88, .88)');
@@ -27737,6 +28446,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             c.fillText(`T2 · ${cl.name}${cl.mute ? ' (M)' : ''}`, cx0 + 8, t2y0 + 10.5, pillW - 8);
           }
           c.restore();
+          drawClipGainOverlay(c, cx0, cx1, t2y0, t2h, cl.gainDb || 0, '#7ef2a3', !!(drag && drag.mode === 't2ClipGain' && drag.clipIdx === i), canvasW);
           if (cw >= 24) {
             for (const [edgeX, edgeMode] of [[cx0, 't2ClipTrimL'], [cx1, 't2ClipTrimR']]) {
               if (edgeX < -8 || edgeX > canvasW + 8) continue;
@@ -27761,18 +28471,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         if (!Layer.loopBed && t2x1 >= 0 && t2x0 <= canvasW) {
           const fiPx = Math.min((t2x1 - t2x0) * 0.48, Math.max(0, (Layer.fadeInMs || 0) / 1000) * V.pps);
           const foPx = Math.min((t2x1 - t2x0) * 0.48, Math.max(0, (Layer.fadeOutMs || 0) / 1000) * V.pps);
-          if (fiPx > 2) {
-            c.fillStyle = 'rgba(4, 10, 8, .55)';
-            c.beginPath(); c.moveTo(t2x0, t2y0); c.lineTo(t2x0 + fiPx, t2y0); c.lineTo(t2x0, t2y0 + t2h); c.closePath(); c.fill();
-            c.strokeStyle = '#7ef2a3'; c.lineWidth = 1.4;
-            c.beginPath(); c.moveTo(t2x0, t2y0 + t2h); c.lineTo(t2x0 + fiPx, t2y0); c.stroke();
-          }
-          if (foPx > 2) {
-            c.fillStyle = 'rgba(4, 10, 8, .55)';
-            c.beginPath(); c.moveTo(t2x1, t2y0); c.lineTo(t2x1 - foPx, t2y0); c.lineTo(t2x1, t2y0 + t2h); c.closePath(); c.fill();
-            c.strokeStyle = '#7ef2a3'; c.lineWidth = 1.4;
-            c.beginPath(); c.moveTo(t2x1 - foPx, t2y0); c.lineTo(t2x1, t2y0 + t2h); c.stroke();
-          }
+          drawCurvedClipFades(c, t2x0, t2x1, t2y0, t2h, fiPx, foPx, 'rgba(4, 10, 8, .55)', '#7ef2a3');
+          drawClipGainOverlay(c, t2x0, t2x1, t2y0, t2h, Layer.gainDb || 0, '#7ef2a3', !!(drag && drag.mode === 't2Gain'), canvasW);
           // Left & right trim edge grips
           for (const [edgeX, activeEdge] of [[t2x0, 't2TrimL'], [t2x1, 't2TrimR']]) {
             if (edgeX < -10 || edgeX > canvasW + 10) continue;
@@ -27789,6 +28489,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             c.strokeStyle = '#08090d'; c.lineWidth = 1.6;
             c.beginPath(); c.arc(fx, t2y0 + 5, isHot ? 6 : 4.5, 0, TAU); c.fill(); c.stroke();
           }
+        } else if (Layer.loopBed) {
+          drawClipGainOverlay(c, 0, canvasW, t2y0, t2h, Layer.gainDb || 0, '#7ef2a3', !!(drag && drag.mode === 't2Gain'), canvasW);
         }
       }
       // Track 2 Automation Curve (Volume or Pan)
@@ -27843,21 +28545,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         c.stroke();
         c.clip();
 
-        // Fade-in & Fade-out ramps
+        // Fade-in & Fade-out ramps (equal-power curved envelope)
         const fiPx = Math.min(rw * 0.48, Math.max(0, (rg.fadeInMs || 0) / 1000) * V.pps);
         const foPx = Math.min(rw * 0.48, Math.max(0, (rg.fadeOutMs || 0) / 1000) * V.pps);
-        if (fiPx > 2) {
-          c.fillStyle = 'rgba(6, 10, 18, .48)';
-          c.beginPath(); c.moveTo(rx0, ry); c.lineTo(rx0 + fiPx, ry); c.lineTo(rx0, ry + rh); c.closePath(); c.fill();
-          c.strokeStyle = 'rgba(124, 226, 255, .85)'; c.lineWidth = 1.25;
-          c.beginPath(); c.moveTo(rx0, ry + rh); c.lineTo(rx0 + fiPx, ry); c.stroke();
-        }
-        if (foPx > 2) {
-          c.fillStyle = 'rgba(6, 10, 18, .48)';
-          c.beginPath(); c.moveTo(rx1, ry); c.lineTo(rx1 - foPx, ry); c.lineTo(rx1, ry + rh); c.closePath(); c.fill();
-          c.strokeStyle = 'rgba(124, 226, 255, .85)'; c.lineWidth = 1.25;
-          c.beginPath(); c.moveTo(rx1 - foPx, ry); c.lineTo(rx1, ry + rh); c.stroke();
-        }
+        drawCurvedClipFades(c, rx0, rx1, ry, rh, fiPx, foPx, 'rgba(6, 10, 18, .48)', 'rgba(124, 226, 255, .9)');
 
         const pillW = Math.min(rw - 10, 132);
         if (pillW >= 20) {
@@ -27870,6 +28561,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           c.fillText(tag, rx0 + 9, ry + 11.5, Math.max(8, pillW - 8));
         }
         c.restore();
+
+        drawClipGainOverlay(c, rx0, rx1, ry, rh, rg.gainDb || 0, '#7ce2ff', !!(drag && drag.mode === 'regGain' && drag.regIdx === i), canvasW);
 
         // Trim edge grips + Fade dots
         if (rw >= 24) {
@@ -27889,6 +28582,36 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           }
         }
       }
+      c.restore();
+    } else if (!Env.enabled && (!SpecBrush.active || (P.waveMode !== 'spec' && P.waveMode !== 'mix'))) {
+      // Single-clip Track 1 Gain Handle & horizontal gain line (MainMix.gainDb)
+      const gDb1 = MainMix.gainDb || 0;
+      const gy1 = clipGainToY(gDb1, top, lanesFx.mainH);
+      const isHot1 = !!(drag && drag.mode === 't1Gain');
+      c.save();
+      c.beginPath(); c.rect(0, top, canvasW, lanesFx.mainH); c.clip();
+      if (Math.abs(gDb1) >= 0.1 || isHot1) {
+        const y0Db1 = clipGainToY(0, top, lanesFx.mainH);
+        c.strokeStyle = 'rgba(255,255,255,.12)';
+        c.lineWidth = 1;
+        c.setLineDash([3, 3]);
+        c.beginPath(); c.moveTo(0, y0Db1); c.lineTo(canvasW, y0Db1); c.stroke();
+        c.setLineDash([]);
+        c.strokeStyle = isHot1 ? '#ffffff' : 'rgba(100, 210, 255, .65)';
+        c.lineWidth = isHot1 ? 1.8 : 1.15;
+        c.beginPath(); c.moveTo(0, gy1); c.lineTo(canvasW, gy1); c.stroke();
+      }
+      const px1 = 34;
+      c.fillStyle = isHot1 ? '#7ce2ff' : 'rgba(10, 14, 22, .86)';
+      c.strokeStyle = isHot1 ? '#ffffff' : 'rgba(100, 210, 255, .72)';
+      c.lineWidth = isHot1 ? 1.5 : 1.05;
+      roundRect(c, px1 - 26, gy1 - 7.5, 52, 15, 7.5);
+      c.fill(); c.stroke();
+      c.fillStyle = isHot1 ? '#04060a' : '#d8f3ff';
+      c.font = '700 8.5px ui-monospace, monospace';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText((gDb1 > 0 ? '+' : '') + gDb1.toFixed(1) + 'dB', px1, gy1 + 0.3, 46);
+      c.textAlign = 'left';
       c.restore();
     }
 
@@ -27972,7 +28695,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const sw = Math.max(12, sx1 - sx0);
         const isMuted3 = !!(Stems.mute || st.mute);
         const isSel3 = Stems.selectedId === st.id && ClipSel.track === 't3';
-        const isDragStem = drag && (drag.mode === 'stem' || drag.mode === 'stemTrimL' || drag.mode === 'stemTrimR' || drag.mode === 'stemFadeIn' || drag.mode === 'stemFadeOut') && drag.stemIdx === i;
+        const isDragStem = drag && (drag.mode === 'stem' || drag.mode === 'stemTrimL' || drag.mode === 'stemTrimR' || drag.mode === 'stemFadeIn' || drag.mode === 'stemFadeOut' || drag.mode === 'stemGain') && drag.stemIdx === i;
         c.save();
         roundRect(c, sx0, sy, sw, sh, 7);
         c.fillStyle = isMuted3 ? 'rgba(130, 120, 145, .10)' : (isDragStem ? 'rgba(191, 90, 242, .42)' : (isSel3 ? 'rgba(191, 90, 242, .30)' : 'rgba(191, 90, 242, .20)'));
@@ -27981,34 +28704,24 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         c.lineWidth = (isDragStem || isSel3) ? 1.7 : 1.1;
         c.stroke();
         c.clip();
-        // Mini-waveform inside trimmed T3 clip
+        // Mini-waveform inside trimmed T3 clip (scaled by clip gainDb)
         const ch3 = st.data[0];
         if (!st.peaksCache) st.peaksCache = buildClipPeaks(st.data);
         const mid3 = sy + sh * 0.56, amp3 = Math.max(4, sh * 0.34);
+        const stemG = Math.pow(10, clamp((st.gainDb || 0) / 20, -1.2, 0.6));
         const pxStart = Math.max(0, Math.floor(sx0)), pxEnd = Math.min(canvasW, Math.ceil(sx0 + sw));
         c.fillStyle = isMuted3 ? 'rgba(200, 190, 215, .24)' : 'rgba(235, 195, 255, .56)';
         for (let px = pxStart; px < pxEnd; px += 2) {
           const frac = (px - sx0) / Math.max(1, sx1 - sx0);
           const s0 = clamp(Math.floor((inS + frac * sDur) * st.rate), 0, ch3.length - 1);
           const pk = st.peaksCache ? Math.max(Math.abs(st.peaksCache.mx[(s0 / PYR_BLK) | 0] || 0), Math.abs(st.peaksCache.mn[(s0 / PYR_BLK) | 0] || 0)) : Math.abs(ch3[s0]);
-          const bh = Math.max(1.5, pk * amp3 * 2);
+          const bh = Math.max(1.5, clamp(pk * stemG, 0, 1) * amp3 * 2);
           c.fillRect(px, mid3 - bh * 0.5, 1.4, bh);
         }
-        // Fade-in & Fade-out ramps
+        // Fade-in & Fade-out curved ramps
         const fiPx = Math.min(sw * 0.48, Math.max(0, (st.fadeInMs || 0) / 1000) * V.pps);
         const foPx = Math.min(sw * 0.48, Math.max(0, (st.fadeOutMs || 0) / 1000) * V.pps);
-        if (fiPx > 2) {
-          c.fillStyle = 'rgba(10, 6, 16, .55)';
-          c.beginPath(); c.moveTo(sx0, sy); c.lineTo(sx0 + fiPx, sy); c.lineTo(sx0, sy + sh); c.closePath(); c.fill();
-          c.strokeStyle = '#e6b8ff'; c.lineWidth = 1.25;
-          c.beginPath(); c.moveTo(sx0, sy + sh); c.lineTo(sx0 + fiPx, sy); c.stroke();
-        }
-        if (foPx > 2) {
-          c.fillStyle = 'rgba(10, 6, 16, .55)';
-          c.beginPath(); c.moveTo(sx1, sy); c.lineTo(sx1 - foPx, sy); c.lineTo(sx1, sy + sh); c.closePath(); c.fill();
-          c.strokeStyle = '#e6b8ff'; c.lineWidth = 1.25;
-          c.beginPath(); c.moveTo(sx1 - foPx, sy); c.lineTo(sx1, sy + sh); c.stroke();
-        }
+        drawCurvedClipFades(c, sx0, sx1, sy, sh, fiPx, foPx, 'rgba(10, 6, 16, .55)', '#e6b8ff');
         if (sw >= 26) {
           c.fillStyle = isMuted3 ? 'rgba(220, 210, 230, .65)' : '#f8ebff';
           c.font = '700 9.5px ui-monospace, monospace';
@@ -28016,6 +28729,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           c.fillText(`T3 · ${st.name.slice(0, 12)}${st.mute ? ' (M)' : ''} · +${st.offsetSec.toFixed(1)}s`, Math.max(4, sx0 + 6), sy + 3, Math.max(8, sw - 10));
         }
         c.restore();
+        drawClipGainOverlay(c, sx0, sx1, sy, sh, st.gainDb || 0, '#e6b8ff', !!(drag && drag.mode === 'stemGain' && drag.stemIdx === i), canvasW);
         // Trim edge grips + Fade dots outside clip
         if (sw >= 24) {
           for (const [edgeX, edgeMode] of [[sx0, 'stemTrimL'], [sx1, 'stemTrimR']]) {
@@ -28037,28 +28751,34 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       c.restore();
     }
 
-    // Live alignment / trim / fade guide + tooltip while dragging Track 1 Region, Track 2, or Track 3 layer
-    if (drag && /^(t2|stem|reg)/.test(drag.mode)) {
+    // Live alignment / trim / fade / gain guide + tooltip while dragging Track 1 Region, Track 2, or Track 3 layer
+    if (drag && /^(t2|stem|reg|t1Gain)/.test(drag.mode)) {
+      const isT1G = drag.mode === 't1Gain';
       const isT2Clip = drag.mode.startsWith('t2Clip');
       const isT2 = drag.mode.startsWith('t2');
       const isReg = drag.mode.startsWith('reg');
       const rg = isReg ? Regions.list[drag.regIdx] : null;
       const cl2 = isT2Clip ? Layer.clips[drag.clipIdx] : null;
-      const st = (!isT2 && !isReg) ? Stems.clips[drag.stemIdx] : null;
-      let guideT = isReg ? (rg ? rg.offsetSec : 0) : (isT2Clip ? (cl2 ? cl2.offsetSec : 0) : (isT2 ? Layer.offset : (st ? st.offsetSec : 0)));
+      const st = (!isT2 && !isReg && !isT1G) ? Stems.clips[drag.stemIdx] : null;
+      let guideT = isT1G ? xToT(34) : (isReg ? (rg ? rg.offsetSec : 0) : (isT2Clip ? (cl2 ? cl2.offsetSec : 0) : (isT2 ? Layer.offset : (st ? st.offsetSec : 0))));
       let lbl = (isReg ? `${rg ? rg.name : 'Clip'}: ` : (isT2Clip ? `T2 ${cl2 ? cl2.name : 'Clip'}: ` : (isT2 ? 'T2 Start: ' : 'Clip Start: '))) + (guideT >= 0 ? '+' : '') + guideT.toFixed(2) + ' s' + (drag.snapT != null ? ' (Snap)' : '');
-      if (isReg && rg) {
+      if (isT1G) {
+        const g = MainMix.gainDb || 0;
+        lbl = `Track 1 Gain: ${g > 0 ? '+' : ''}${g.toFixed(1)} dB`;
+      } else if (isReg && rg) {
         const spanR = regionTrimmedSpan(rg);
         if (drag.mode === 'regTrimL') { guideT = rg.offsetSec; lbl = `In: ${(rg.trimInSec || 0).toFixed(2)}s`; }
         else if (drag.mode === 'regTrimR') { guideT = rg.offsetSec + spanR.playDur; lbl = `Dur: ${spanR.playDur.toFixed(2)}s`; }
         else if (drag.mode === 'regFadeIn') { guideT = rg.offsetSec + (rg.fadeInMs || 0) / 1000; lbl = `Fade In: ${Math.round(rg.fadeInMs || 0)}ms`; }
         else if (drag.mode === 'regFadeOut') { guideT = rg.offsetSec + spanR.playDur - (rg.fadeOutMs || 0) / 1000; lbl = `Fade Out: ${Math.round(rg.fadeOutMs || 0)}ms`; }
+        else if (drag.mode === 'regGain') { const g = rg.gainDb || 0; guideT = rg.offsetSec + spanR.playDur * 0.5; lbl = `Clip Gain: ${g > 0 ? '+' : ''}${g.toFixed(1)} dB`; }
       } else if (isT2Clip && cl2) {
         const span2 = layerClipTrimmedSpan(cl2);
         if (drag.mode === 't2ClipTrimL') { guideT = cl2.offsetSec; lbl = `T2 In: ${(cl2.trimInSec || 0).toFixed(2)}s`; }
         else if (drag.mode === 't2ClipTrimR') { guideT = cl2.offsetSec + span2.playDur; lbl = `T2 Dur: ${span2.playDur.toFixed(2)}s`; }
         else if (drag.mode === 't2ClipFadeIn') { guideT = cl2.offsetSec + (cl2.fadeInMs || 0) / 1000; lbl = `T2 Fade In: ${Math.round(cl2.fadeInMs || 0)}ms`; }
         else if (drag.mode === 't2ClipFadeOut') { guideT = cl2.offsetSec + span2.playDur - (cl2.fadeOutMs || 0) / 1000; lbl = `T2 Fade Out: ${Math.round(cl2.fadeOutMs || 0)}ms`; }
+        else if (drag.mode === 't2ClipGain') { const g = cl2.gainDb || 0; guideT = cl2.offsetSec + span2.playDur * 0.5; lbl = `T2 Gain: ${g > 0 ? '+' : ''}${g.toFixed(1)} dB`; }
       } else if (drag.mode === 't2TrimL') {
         guideT = Layer.offset;
         lbl = `T2 In: ${(Layer.trimInSec || 0).toFixed(2)}s`;
@@ -28073,6 +28793,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const span = layerTrimmedSpan();
         guideT = Layer.offset + span.playDur - (Layer.fadeOutMs || 0) / 1000;
         lbl = `T2 Fade Out: ${Math.round(Layer.fadeOutMs || 0)}ms`;
+      } else if (drag.mode === 't2Gain') {
+        const span = layerTrimmedSpan();
+        const g = Layer.gainDb || 0;
+        guideT = Layer.loopBed ? xToT(canvasW * 0.5) : (Layer.offset + span.playDur * 0.5);
+        lbl = `T2 Gain: ${g > 0 ? '+' : ''}${g.toFixed(1)} dB`;
       } else if (st && drag.mode === 'stemTrimL') {
         guideT = st.offsetSec;
         lbl = `Clip In: ${(st.trimInSec || 0).toFixed(2)}s`;
@@ -28087,6 +28812,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const span = stemTrimmedSpan(st);
         guideT = st.offsetSec + span.playDur - (st.fadeOutMs || 0) / 1000;
         lbl = `Fade Out: ${Math.round(st.fadeOutMs || 0)}ms`;
+      } else if (st && drag.mode === 'stemGain') {
+        const span = stemTrimmedSpan(st);
+        const g = st.gainDb || 0;
+        guideT = st.offsetSec + span.playDur * 0.5;
+        lbl = `T3 Gain: ${g > 0 ? '+' : ''}${g.toFixed(1)} dB`;
       }
       const gx = clamp(tToX(guideT), 1, canvasW - 1);
       c.save();
@@ -28165,6 +28895,29 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         c.fillRect(cx0, top, Math.max(2, cx1 - cx0), h);
       }
       c.restore();
+    }
+
+    // Transcript struck-through word cuts overlay
+    if (typeof TxEd !== 'undefined' && TxEd.chips.length) {
+      let drewAny = false;
+      for (let i = 0; i < TxEd.chips.length; i++) {
+        const tc = TxEd.chips[i];
+        if (!tc.cut) continue;
+        const tx0 = tToX(tc.t0), tx1 = tToX(tc.t1);
+        if (tx1 < 0 || tx0 > canvasW) continue;
+        if (!drewAny) { c.save(); c.font = '600 9px ui-monospace, monospace'; c.textBaseline = 'top'; drewAny = true; }
+        const tw = Math.max(2, tx1 - tx0);
+        c.fillStyle = 'rgba(255, 69, 58, .22)';
+        c.fillRect(tx0, top, tw, h);
+        c.strokeStyle = 'rgba(255, 69, 58, .72)';
+        c.lineWidth = 1;
+        c.strokeRect(tx0 + 0.5, top + 0.5, Math.max(2, tw - 1), h - 1);
+        if (tw > 22 && tc.kind === 'word') {
+          c.fillStyle = '#ff8a80';
+          c.fillText('✂ ' + tc.text.slice(0, 10), tx0 + 3, top + 3, tw - 6);
+        }
+      }
+      if (drewAny) c.restore();
     }
 
     // Jump-cut / quick-skip gap preview overlay
@@ -28519,7 +29272,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   function hitTestStemTarget(x, y) {
     const lanes = getTimelineLanes();
     if (!lanes.hasT3 || y < lanes.t3Top || y > lanes.t3Top + lanes.t3H) return null;
-    const sy = lanes.t3Top + 3;
+    const sy = lanes.t3Top + 3, sh = Math.max(20, lanes.t3H - 6);
     for (let i = Stems.clips.length - 1; i >= 0; i--) {
       const st = Stems.clips[i];
       if (st.mute) continue;
@@ -28527,6 +29280,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const sx0 = tToX(st.offsetSec);
       const sx1 = tToX(st.offsetSec + playDur);
       if (x < sx0 - 10 || x > Math.max(sx0 + 18, sx1 + 10)) continue;
+      const gRect = clipGainPillRect(sx0, sx1, sy, sh, st.gainDb || 0, canvasW);
+      if (gRect && Math.abs(x - gRect.cx) <= 26 && Math.abs(y - gRect.gy) <= 12) return { mode: 'stemGain', stemIdx: i };
       const fiPx = Math.min((sx1 - sx0) * 0.48, Math.max(0, (st.fadeInMs || 0) / 1000) * V.pps);
       const foPx = Math.min((sx1 - sx0) * 0.48, Math.max(0, (st.fadeOutMs || 0) / 1000) * V.pps);
       const fiX = sx0 + Math.max(7, fiPx), foX = sx1 - Math.max(7, foPx);
@@ -28543,14 +29298,16 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   function hitTestT2Target(x, y) {
     const lanes = getTimelineLanes();
     if (!lanes.hasT2 || y < lanes.t2Top || y > lanes.t2Top + lanes.t2H) return null;
+    const t2y0 = lanes.t2Top + 2, t2h = Math.max(18, lanes.t2H - 4);
     if (Layer.clips && Layer.clips.length) {
-      const t2y0 = lanes.t2Top + 2;
       for (let i = Layer.clips.length - 1; i >= 0; i--) {
         const cl = Layer.clips[i];
         const { playDur } = layerClipTrimmedSpan(cl);
         const cx0 = tToX(cl.offsetSec), cx1 = tToX(cl.offsetSec + playDur);
         if (x < cx0 - 12 || x > Math.max(cx0 + 18, cx1 + 12)) continue;
         const cw = cx1 - cx0;
+        const gRect = clipGainPillRect(cx0, cx1, t2y0, t2h, cl.gainDb || 0, canvasW);
+        if (gRect && Math.abs(x - gRect.cx) <= 26 && Math.abs(y - gRect.gy) <= 12) return { mode: 't2ClipGain', clipIdx: i };
         const fiPx = Math.min(cw * 0.48, Math.max(0, (cl.fadeInMs || 0) / 1000) * V.pps);
         const foPx = Math.min(cw * 0.48, Math.max(0, (cl.fadeOutMs || 0) / 1000) * V.pps);
         const fiX = cx0 + Math.max(7, fiPx), foX = cx1 - Math.max(7, foPx);
@@ -28569,7 +29326,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const { playDur } = layerTrimmedSpan();
       const t2x0 = tToX(Layer.offset);
       const t2x1 = tToX(Layer.offset + playDur);
-      const t2y0 = lanes.t2Top + 2;
+      const gRect = clipGainPillRect(t2x0, t2x1, t2y0, t2h, Layer.gainDb || 0, canvasW);
+      if (gRect && Math.abs(x - gRect.cx) <= 26 && Math.abs(y - gRect.gy) <= 12) return { mode: 't2Gain', clipIdx: -1 };
       const fiPx = Math.min((t2x1 - t2x0) * 0.48, Math.max(0, (Layer.fadeInMs || 0) / 1000) * V.pps);
       const foPx = Math.min((t2x1 - t2x0) * 0.48, Math.max(0, (Layer.fadeOutMs || 0) / 1000) * V.pps);
       const fiX = t2x0 + Math.max(7, fiPx), foX = t2x1 - Math.max(7, foPx);
@@ -28579,6 +29337,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       }
       if (Math.abs(x - t2x0) <= 12 && t2x1 - t2x0 >= 24) return { mode: 't2TrimL', clipIdx: -1 };
       if (Math.abs(x - t2x1) <= 12 && t2x1 - t2x0 >= 24) return { mode: 't2TrimR', clipIdx: -1 };
+    } else {
+      const gRect = clipGainPillRect(0, canvasW, t2y0, t2h, Layer.gainDb || 0, canvasW);
+      if (gRect && Math.abs(x - gRect.cx) <= 26 && Math.abs(y - gRect.gy) <= 12) return { mode: 't2Gain', clipIdx: -1 };
     }
     return { mode: 't2', clipIdx: -1 };
   }
@@ -28586,13 +29347,15 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (!Regions.list.length) return null;
     const lanes = getTimelineLanes();
     if (y < lanes.top || y > lanes.top + lanes.mainH) return null;
-    const ry = lanes.top + 2;
+    const ry = lanes.top + 2, rh = Math.max(24, lanes.mainH - 4);
     for (let i = Regions.list.length - 1; i >= 0; i--) {
       const rg = Regions.list[i];
       const { playDur } = regionTrimmedSpan(rg);
       const rx0 = tToX(rg.offsetSec), rx1 = tToX(rg.offsetSec + playDur);
       if (x < rx0 - 12 || x > Math.max(rx0 + 18, rx1 + 12)) continue;
       const rw = rx1 - rx0;
+      const gRect = clipGainPillRect(rx0, rx1, ry, rh, rg.gainDb || 0, canvasW);
+      if (gRect && Math.abs(x - gRect.cx) <= 26 && Math.abs(y - gRect.gy) <= 12) return { mode: 'regGain', regIdx: i };
       const fiPx = Math.min(rw * 0.48, Math.max(0, (rg.fadeInMs || 0) / 1000) * V.pps);
       const foPx = Math.min(rw * 0.48, Math.max(0, (rg.fadeOutMs || 0) / 1000) * V.pps);
       const fiX = rx0 + Math.max(7, fiPx), foX = rx1 - Math.max(7, foPx);
@@ -28651,6 +29414,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (stHit) return stHit.mode;
       const rgHit = hitTestRegionTarget(x, y);
       if (rgHit) return rgHit.mode;
+      if (!Regions.list.length && !Env.enabled) {
+        const lanes = getTimelineLanes();
+        if (y >= lanes.top && y <= lanes.top + lanes.mainH && x >= 4 && x <= 68) {
+          const gy1 = clipGainToY(MainMix.gainDb || 0, lanes.top, lanes.mainH);
+          if (Math.abs(y - gy1) <= 13) return 't1Gain';
+        }
+      }
     }
     if (Math.abs(x - px) <= 18 && Math.abs(x - xa) > 14 && Math.abs(x - xb) > 14) return 'scrub';
     if (Math.abs(x - xa) <= tol) return 'a';
@@ -28826,7 +29596,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       drag = { mode: 'specPaint', id: e.pointerId, sx: p.x, sy: p.y, moved: false };
       haptic(6); fxDirty = true; return;
     }
-    if (mode === 'regMove' || mode === 'regTrimL' || mode === 'regTrimR' || mode === 'regFadeIn' || mode === 'regFadeOut') {
+    if (mode === 't1Gain') {
+      drag = { mode: 't1Gain', id: e.pointerId, sx: p.x, sy: p.y, gain0: MainMix.gainDb || 0, moved: false };
+      haptic(6); fxDirty = true; return;
+    }
+    if (mode === 'regMove' || mode === 'regTrimL' || mode === 'regTrimR' || mode === 'regFadeIn' || mode === 'regFadeOut' || mode === 'regGain') {
       const hitRg = hitTestRegionTarget(p.x, p.y);
       const regIdx = hitRg ? hitRg.regIdx : -1;
       const rg = Regions.list[regIdx];
@@ -28837,13 +29611,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           mode, regIdx, id: e.pointerId, sx: p.x, sy: p.y, t0: xToT(p.x),
           off0: rg.offsetSec, trimIn0: rg.trimInSec || 0, trimOut0: rg.trimOutSec || 0,
           fadeIn0: (rg.fadeInMs || 0) / 1000, fadeOut0: (rg.fadeOutMs || 0) / 1000,
-          moved: false, snapT: null,
+          gain0: rg.gainDb || 0, moved: false, snapT: null,
         };
         if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
         haptic(6); fxDirty = true; return;
       }
     }
-    if (mode === 't2ClipMove' || mode === 't2ClipTrimL' || mode === 't2ClipTrimR' || mode === 't2ClipFadeIn' || mode === 't2ClipFadeOut') {
+    if (mode === 't2ClipMove' || mode === 't2ClipTrimL' || mode === 't2ClipTrimR' || mode === 't2ClipFadeIn' || mode === 't2ClipFadeOut' || mode === 't2ClipGain') {
       const hit2 = hitTestT2Target(p.x, p.y);
       const clipIdx = hit2 ? hit2.clipIdx : -1;
       const cl = Layer.clips[clipIdx];
@@ -28854,24 +29628,24 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           mode, clipIdx, id: e.pointerId, sx: p.x, sy: p.y, t0: xToT(p.x),
           off0: cl.offsetSec, trimIn0: cl.trimInSec || 0, trimOut0: cl.trimOutSec || 0,
           fadeIn0: (cl.fadeInMs || 0) / 1000, fadeOut0: (cl.fadeOutMs || 0) / 1000,
-          moved: false, snapT: null,
+          gain0: cl.gainDb || 0, moved: false, snapT: null,
         };
         if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
         haptic(6); fxDirty = true; return;
       }
     }
-    if (mode === 't2' || mode === 't2TrimL' || mode === 't2TrimR' || mode === 't2FadeIn' || mode === 't2FadeOut') {
+    if (mode === 't2' || mode === 't2TrimL' || mode === 't2TrimR' || mode === 't2FadeIn' || mode === 't2FadeOut' || mode === 't2Gain') {
       ClipSel.track = 't2';
       drag = {
         mode, id: e.pointerId, sx: p.x, sy: p.y, t0: xToT(p.x),
         off0: Layer.offset, trimIn0: Layer.trimInSec || 0, trimOut0: Layer.trimOutSec || 0,
         fadeIn0: (Layer.fadeInMs || 0) / 1000, fadeOut0: (Layer.fadeOutMs || 0) / 1000,
-        moved: false, snapT: null,
+        gain0: Layer.gainDb || 0, moved: false, snapT: null,
       };
       if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
       haptic(6); fxDirty = true; return;
     }
-    if (mode === 'stem' || mode === 'stemTrimL' || mode === 'stemTrimR' || mode === 'stemFadeIn' || mode === 'stemFadeOut') {
+    if (mode === 'stem' || mode === 'stemTrimL' || mode === 'stemTrimR' || mode === 'stemFadeIn' || mode === 'stemFadeOut' || mode === 'stemGain') {
       const hitSt = hitTestStemTarget(p.x, p.y);
       const stemIdx = hitSt ? hitSt.stemIdx : hitTestStemAt(p.x, p.y);
       const st = Stems.clips[stemIdx];
@@ -28881,7 +29655,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         mode, stemIdx, id: e.pointerId, sx: p.x, sy: p.y, t0: xToT(p.x),
         off0: st ? st.offsetSec : 0, trimIn0: st ? (st.trimInSec || 0) : 0, trimOut0: st ? (st.trimOutSec || 0) : 0,
         fadeIn0: st ? ((st.fadeInMs || 0) / 1000) : 0, fadeOut0: st ? ((st.fadeOutMs || 0) / 1000) : 0,
-        moved: false, snapT: null,
+        gain0: st ? (st.gainDb || 0) : 0, moved: false, snapT: null,
       };
       if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
       haptic(6); fxDirty = true; return;
@@ -28913,7 +29687,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (hasAudio && !drag) {
         const p = canvasXY(e);
         const h = hitTest(p.x, p.y);
-        baseCv.style.cursor = (h === 't2' || h === 't2ClipMove' || h === 'stem' || h === 'regMove') ? 'grab' : ((h === 't2TrimL' || h === 't2TrimR' || h === 't2FadeIn' || h === 't2FadeOut' || h === 't2ClipTrimL' || h === 't2ClipTrimR' || h === 't2ClipFadeIn' || h === 't2ClipFadeOut' || h === 'stemTrimL' || h === 'stemTrimR' || h === 'stemFadeIn' || h === 'stemFadeOut' || h === 'regTrimL' || h === 'regTrimR' || h === 'regFadeIn' || h === 'regFadeOut') ? 'ew-resize' : ((h === 'scrub' || h === 'specPaint') ? 'crosshair' : 'ew-resize'));
+        baseCv.style.cursor = (h === 't1Gain' || h === 'regGain' || h === 't2ClipGain' || h === 't2Gain' || h === 'stemGain') ? 'ns-resize' : ((h === 't2' || h === 't2ClipMove' || h === 'stem' || h === 'regMove') ? 'grab' : ((h === 't2TrimL' || h === 't2TrimR' || h === 't2FadeIn' || h === 't2FadeOut' || h === 't2ClipTrimL' || h === 't2ClipTrimR' || h === 't2ClipFadeIn' || h === 't2ClipFadeOut' || h === 'stemTrimL' || h === 'stemTrimR' || h === 'stemFadeIn' || h === 'stemFadeOut' || h === 'regTrimL' || h === 'regTrimR' || h === 'regFadeIn' || h === 'regFadeOut') ? 'ew-resize' : ((h === 'scrub' || h === 'specPaint') ? 'crosshair' : 'ew-resize')));
       }
       return;
     }
@@ -29145,6 +29919,47 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         fxDirty = true;
       }
       return;
+    } else if (drag.mode === 't1Gain') {
+      const lanes = getTimelineLanes();
+      MainMix.gainDb = yToClipGain(p.y, lanes.top, lanes.mainH);
+      syncMixNodes();
+      if (typeof syncMixerConsoleUI === 'function') syncMixerConsoleUI();
+      fxDirty = true;
+      return;
+    } else if (drag.mode === 'regGain') {
+      const rg = Regions.list[drag.regIdx];
+      if (rg) {
+        const lanes = getTimelineLanes();
+        rg.gainDb = yToClipGain(p.y, lanes.top + 2, Math.max(24, lanes.mainH - 4));
+        syncMixNodes();
+        baseDirty = true; fxDirty = true;
+      }
+      return;
+    } else if (drag.mode === 't2ClipGain') {
+      const cl = Layer.clips[drag.clipIdx];
+      if (cl) {
+        const lanes = getTimelineLanes();
+        cl.gainDb = yToClipGain(p.y, lanes.t2Top + 2, Math.max(18, lanes.t2H - 4));
+        syncMixNodes();
+        baseDirty = true; fxDirty = true;
+      }
+      return;
+    } else if (drag.mode === 't2Gain') {
+      const lanes = getTimelineLanes();
+      Layer.gainDb = yToClipGain(p.y, lanes.t2Top + 2, Math.max(18, lanes.t2H - 4));
+      syncMixNodes();
+      if (typeof syncMixerConsoleUI === 'function') syncMixerConsoleUI();
+      baseDirty = true; fxDirty = true;
+      return;
+    } else if (drag.mode === 'stemGain') {
+      const st = Stems.clips[drag.stemIdx];
+      if (st) {
+        const lanes = getTimelineLanes();
+        st.gainDb = yToClipGain(p.y, lanes.t3Top + 3, Math.max(20, lanes.t3H - 6));
+        syncMixNodes();
+        fxDirty = true;
+      }
+      return;
     } else if (drag.mode === 'env') {
       drag.moved = true;
       const rulerH = 22, top = rulerH + 2, h = canvasH - top - 6;
@@ -29320,8 +30135,33 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         }
         if (typeof syncSpecBrushUI === 'function') syncSpecBrushUI();
         fxDirty = true; haptic(6);
+      } else if (drag.mode === 't1Gain') {
+        const nowG = performance.now();
+        if (!drag.moved && e.type !== 'pointercancel' && (nowG - (window._lastGainTapAt || 0)) < 340) {
+          MainMix.gainDb = 0;
+          window._lastGainTapAt = 0;
+          toast('Track 1 Gain reset to 0.0 dB', 'info');
+        } else if (!drag.moved && e.type !== 'pointercancel') {
+          window._lastGainTapAt = nowG;
+        }
+        syncMixNodes();
+        if (typeof syncMixerConsoleUI === 'function') syncMixerConsoleUI();
+        fxDirty = true;
+        scheduleSave();
+        haptic(5);
       } else if (/^reg/.test(drag.mode)) {
+        if (drag.mode === 'regGain' && !drag.moved && e.type !== 'pointercancel') {
+          const nowG = performance.now();
+          if ((nowG - (window._lastGainTapAt || 0)) < 340 && Regions.list[drag.regIdx]) {
+            Regions.list[drag.regIdx].gainDb = 0;
+            window._lastGainTapAt = 0;
+            toast('Clip Gain reset to 0.0 dB', 'info');
+          } else {
+            window._lastGainTapAt = nowG;
+          }
+        }
         clampView();
+        syncMixNodes();
         renderRegionList(); renderLayersUI();
         if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
         baseDirty = fxDirty = true;
@@ -29336,7 +30176,21 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           renderMarkers(); fxDirty = true; scheduleSave();
         }
       } else if (/^(t2|stem)/.test(drag.mode) && drag.mode !== 't2Auto') {
+        if ((drag.mode === 't2ClipGain' || drag.mode === 't2Gain' || drag.mode === 'stemGain') && !drag.moved && e.type !== 'pointercancel') {
+          const nowG = performance.now();
+          if ((nowG - (window._lastGainTapAt || 0)) < 340) {
+            if (drag.mode === 't2ClipGain' && Layer.clips[drag.clipIdx]) Layer.clips[drag.clipIdx].gainDb = 0;
+            else if (drag.mode === 't2Gain') Layer.gainDb = 0;
+            else if (drag.mode === 'stemGain' && Stems.clips[drag.stemIdx]) Stems.clips[drag.stemIdx].gainDb = 0;
+            window._lastGainTapAt = 0;
+            toast('Clip Gain reset to 0.0 dB', 'info');
+          } else {
+            window._lastGainTapAt = nowG;
+          }
+        }
         clampView();
+        syncMixNodes();
+        if (typeof syncMixerConsoleUI === 'function') syncMixerConsoleUI();
         renderLayersUI(); renderStemList();
         if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
         baseDirty = fxDirty = true;
@@ -29705,6 +30559,16 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         <div class="knob"><b id="eqPresOut">0</b><span id="eqPresFOut">3.6 kHz</span><input type="range" id="eqPres" min="-18" max="18" step="0.5" value="0"></div>
         <div class="knob"><b id="eqHighOut">0</b><span>9 kHz</span><input type="range" id="eqHigh" min="-18" max="18" step="0.5" value="0"></div>
       </div>
+      <div class="eq-dyn-bar off" id="eqDynBar">
+        <div class="eq-dyn-head">
+          <button type="button" class="eq-dyn-toggle" id="btnEqDynToggle" aria-pressed="false" title="Modulate active EQ bands dynamically by per-band signal level"><span class="led"></span>Dynamic EQ Mode</button>
+          <span class="eq-dyn-gr" id="eqDynGrOut">Static EQ</span>
+        </div>
+        <div class="grid-2" id="eqDynControls" hidden>
+          <div><div class="range-row"><label for="eqDynThr">Threshold</label><output id="eqDynThrOut">-22 dB</output></div><input type="range" id="eqDynThr" min="-42" max="-6" step="1" value="-22"></div>
+          <div><div class="range-row"><label for="eqDynAmt">Dynamic depth</label><output id="eqDynAmtOut">65%</output></div><input type="range" id="eqDynAmt" min="10" max="100" step="5" value="65"></div>
+        </div>
+      </div>
       <div><div class="range-row"><label for="eqHp">High-pass rumble cut</label><output id="eqHpOut">Off</output></div><input type="range" id="eqHp" min="20" max="250" step="5" value="20"></div>
       <div class="grid-2">
         <div><div class="range-row"><label for="eqLowMidF">Low-Mid freq</label><output id="eqLowMidFVal">320 Hz</output></div><input type="range" id="eqLowMidF" min="80" max="850" step="10" value="320"></div>
@@ -29874,6 +30738,42 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       <div class="btn-row">
         <button class="btn sm primary" data-act="pitch">Apply pitch &amp; formant</button>
         <button class="btn sm" data-act="formant">Formant only</button>
+      </div>
+      <div class="divider"></div>
+      <div class="autotune-box">
+        <div class="autotune-head">
+          <strong>Scale-Locked Pitch Correction (Auto-Tune)</strong>
+          <span class="autotune-badge" id="fxTuneKeyStatus">Key: Auto / C Maj</span>
+        </div>
+        <p class="hint" style="margin:0">Formant-preserving TD-PSOLA vocal tuning snaps monophonic pitch to the chosen musical key and scale.</p>
+        <div class="grid-2">
+          <div class="field"><label for="fxTuneKey">Root key</label>
+            <select id="fxTuneKey">
+              <option value="0">C</option><option value="1">C# / Db</option><option value="2">D</option><option value="3">Eb</option>
+              <option value="4">E</option><option value="5">F</option><option value="6">F# / Gb</option><option value="7">G</option>
+              <option value="8">Ab</option><option value="9">A</option><option value="10">Bb</option><option value="11">B</option>
+            </select>
+          </div>
+          <div class="field"><label for="fxTuneScale">Scale</label>
+            <select id="fxTuneScale">
+              <option value="major" selected>Major</option>
+              <option value="minor">Natural Minor</option>
+              <option value="pentMajor">Pentatonic Major</option>
+              <option value="pentMinor">Pentatonic Minor</option>
+              <option value="dorian">Dorian</option>
+              <option value="chromatic">Chromatic (All Notes)</option>
+            </select>
+          </div>
+        </div>
+        <div><div class="range-row"><label for="fxTuneSpeed">Retune speed (0 ms = hard tune)</label><output id="fxTuneSpeedOut">22 ms</output></div><input type="range" id="fxTuneSpeed" min="0" max="100" step="2" value="22"></div>
+        <div class="grid-2">
+          <div><div class="range-row"><label for="fxTuneAmt">Correction</label><output id="fxTuneAmtOut">85%</output></div><input type="range" id="fxTuneAmt" min="10" max="100" step="5" value="85"></div>
+          <div><div class="range-row"><label for="fxTuneHuman">Humanize</label><output id="fxTuneHumanOut">25%</output></div><input type="range" id="fxTuneHuman" min="0" max="100" step="5" value="25"></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn sm" data-act="detectKey">Detect vocal key</button>
+          <button type="button" class="btn sm accent" data-act="autoTune">Apply Auto-Tune</button>
+        </div>
       </div>
     </div></div></div>
   </div>
@@ -30605,6 +31505,499 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     } catch (e) {
       toast('Could not start speech recognition: ' + e.message, 'err');
       stopSpeechMarkers();
+    }
+  }
+
+  /* ------------------------------------ Word-Chip Transcript Editor (TxEd) */
+  const TxEd = {
+    chips: [],
+    mode: 'seek',
+    anchorIdx: -1,
+    activeIdx: -1,
+    skipCut: false,
+    lastJumpAt: 0,
+    sr: null,
+    nextId: 1,
+    fillerRe: /^(um+|uh+|er+|ah+|hmm+|eh+|like|basically|actually|literally|sorta|kinda|you\s*know)$/i,
+  };
+
+  function detectAudioSpeechBursts() {
+    if (!hasAudio || !S.data || !S.data[0]) return [];
+    const ch = S.data[0];
+    const fs = S.rate || 44100;
+    const n = ch.length;
+    const totalS = n / fs;
+    const frameS = Math.max(64, Math.round(fs * 0.02));
+    const nf = Math.max(1, Math.floor(n / frameS));
+    const env = new Float32Array(nf);
+    const sorted = [];
+    for (let f = 0; f < nf; f++) {
+      const s0 = f * frameS;
+      let sq = 0;
+      for (let i = s0; i < s0 + frameS; i++) { const v = ch[i]; sq += v * v; }
+      const r = Math.sqrt(sq / frameS);
+      env[f] = r;
+      sorted.push(r);
+    }
+    sorted.sort((a, b) => a - b);
+    const floorRms = Math.max(0.004, sorted[Math.floor(nf * 0.15)] || 0.004);
+    const peakRms = sorted[Math.floor(nf * 0.95)] || 0.1;
+    const thr = clamp(Math.max(floorRms * 2.8, peakRms * 0.09), 0.008, 0.16);
+    const minPauseFrames = Math.max(3, Math.round(0.18 / 0.02));
+    const bursts = [];
+    let inSpeech = false, bStart = 0, quietRun = 0;
+    for (let f = 0; f < nf; f++) {
+      if (env[f] >= thr) {
+        if (!inSpeech) { inSpeech = true; bStart = f; }
+        quietRun = 0;
+      } else if (inSpeech) {
+        quietRun++;
+        if (quietRun >= minPauseFrames) {
+          const bEnd = f - quietRun + 1;
+          if ((bEnd - bStart) * 0.02 >= 0.09) bursts.push({ t0: bStart * 0.02, t1: bEnd * 0.02, env });
+          inSpeech = false;
+          quietRun = 0;
+        }
+      }
+    }
+    if (inSpeech) {
+      const bEnd = nf;
+      if ((bEnd - bStart) * 0.02 >= 0.09) bursts.push({ t0: bStart * 0.02, t1: Math.min(totalS, bEnd * 0.02), env });
+    }
+    if (!bursts.length && totalS > 0.05) bursts.push({ t0: 0, t1: totalS, env });
+    return bursts;
+  }
+
+  function autoSegmentAudioToChips() {
+    if (!hasAudio || !S.data || !S.data[0]) return toast('Load audio first', 'info');
+    const totalS = dur();
+    const bursts = detectAudioSpeechBursts();
+    const chips = [];
+    let wordNum = 1;
+    let cursor = 0;
+    const pushPause = (t0, t1) => {
+      if (t1 - t0 >= 0.22) {
+        chips.push({ id: TxEd.nextId++, text: `[${(t1 - t0).toFixed(1)}s]`, t0, t1, kind: 'pause', cut: false, filler: false });
+      }
+    };
+    for (let bi = 0; bi < bursts.length; bi++) {
+      const b = bursts[bi];
+      if (b.t0 > cursor) pushPause(cursor, b.t0);
+      const bDur = b.t1 - b.t0;
+      const env = b.env;
+      // Sub-segment bursts > 0.55 s at local envelope valleys (syllable/word boundaries)
+      const segPts = [b.t0];
+      if (bDur > 0.55 && env) {
+        let lastCut = b.t0;
+        const f0 = Math.floor(b.t0 / 0.02) + 4;
+        const f1 = Math.min(env.length - 4, Math.floor(b.t1 / 0.02) - 4);
+        for (let f = f0; f <= f1; f++) {
+          const ft = f * 0.02;
+          if (ft - lastCut < 0.28 || b.t1 - ft < 0.25) continue;
+          if (env[f] <= env[f - 1] && env[f] <= env[f + 1] && env[f] < (env[f - 2] + env[f + 2]) * 0.42) {
+            segPts.push(ft);
+            lastCut = ft;
+          }
+        }
+      }
+      segPts.push(b.t1);
+      for (let si = 0; si < segPts.length - 1; si++) {
+        const s0 = segPts[si], s1 = segPts[si + 1];
+        const mk = Markers.list.find((m) => m.t >= s0 - 0.15 && m.t <= s1 + 0.15 && m.name);
+        const label = mk ? mk.name.slice(0, 18) : `phrase·${wordNum}`;
+        const isFiller = TxEd.fillerRe.test(label);
+        chips.push({ id: TxEd.nextId++, text: label, t0: s0, t1: s1, kind: 'word', cut: false, filler: isFiller });
+        wordNum++;
+      }
+      cursor = b.t1;
+    }
+    if (totalS > cursor) pushPause(cursor, totalS);
+    TxEd.chips = chips;
+    TxEd.anchorIdx = -1;
+    TxEd.activeIdx = -1;
+    renderTxChips();
+    fxDirty = true;
+    toast(`Segmented ${chips.filter((c) => c.kind === 'word').length} spoken chips & ${chips.filter((c) => c.kind === 'pause').length} pauses`, 'ok', 2200);
+    haptic(6);
+  }
+
+  function parseSubTs(s) {
+    const m = String(s || '').trim().replace(',', '.').match(/(?:(\d+):)?(\d+):(\d+(?:\.\d+)?)/);
+    if (!m) return NaN;
+    const h = m[1] ? parseFloat(m[1]) : 0;
+    const min = parseFloat(m[2]) || 0;
+    const sec = parseFloat(m[3]) || 0;
+    return h * 3600 + min * 60 + sec;
+  }
+
+  function alignScriptToChips(rawText) {
+    if (!hasAudio || !S.data || !S.data[0]) return toast('Load audio first', 'info');
+    const txt = (rawText || '').trim();
+    if (!txt) return autoSegmentAudioToChips();
+    const totalS = dur();
+    const chips = [];
+
+    // 1. Check for SRT / VTT cue timestamps
+    const cueBlocks = [];
+    const lines = txt.replace(/\r/g, '').split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const m = lines[i].match(/([\d:,.]+)\s*-->\s*([\d:,.]+)/);
+      if (m) {
+        const t0 = clamp(parseSubTs(m[1]), 0, totalS);
+        const t1 = clamp(parseSubTs(m[2]), t0 + 0.05, totalS);
+        const body = [];
+        let j = i + 1;
+        while (j < lines.length && lines[j].trim() !== '') {
+          body.push(lines[j].trim());
+          j++;
+        }
+        i = j;
+        const phrase = body.join(' ').replace(/<[^>]+>/g, '').trim();
+        if (phrase) cueBlocks.push({ t0, t1, phrase });
+      }
+    }
+    const wordWeight = (w) => {
+      const syl = (w.match(/[aeiouy]+/gi) || []).length;
+      return Math.max(1, syl * 1.4 + w.length * 0.25);
+    };
+    const distributeWords = (words, t0, t1) => {
+      const wts = words.map(wordWeight);
+      const sumW = wts.reduce((a, b) => a + b, 0) || 1;
+      let cur = t0;
+      for (let i = 0; i < words.length; i++) {
+        const wDur = (t1 - t0) * (wts[i] / sumW);
+        const nt = i === words.length - 1 ? t1 : cur + wDur;
+        const clean = words[i].replace(/^[("'“]+|[)"'”.,!?;:]+$/g, '');
+        chips.push({
+          id: TxEd.nextId++,
+          text: words[i],
+          t0: cur,
+          t1: nt,
+          kind: 'word',
+          cut: false,
+          filler: TxEd.fillerRe.test(clean),
+        });
+        cur = nt;
+      }
+    };
+
+    if (cueBlocks.length) {
+      let cursor = 0;
+      for (const cb of cueBlocks) {
+        if (cb.t0 - cursor >= 0.25) {
+          chips.push({ id: TxEd.nextId++, text: `[${(cb.t0 - cursor).toFixed(1)}s]`, t0: cursor, t1: cb.t0, kind: 'pause', cut: false, filler: false });
+        }
+        const words = cb.phrase.split(/\s+/).filter(Boolean);
+        if (words.length) distributeWords(words, cb.t0, cb.t1);
+        cursor = cb.t1;
+      }
+      if (totalS - cursor >= 0.25) {
+        chips.push({ id: TxEd.nextId++, text: `[${(totalS - cursor).toFixed(1)}s]`, t0: cursor, t1: totalS, kind: 'pause', cut: false, filler: false });
+      }
+    } else {
+      // 2. Plain text -> forced energy-weighted alignment across speech bursts
+      const words = txt.split(/\s+/).filter(Boolean);
+      if (!words.length) return;
+      const bursts = detectAudioSpeechBursts();
+      const totalSpeech = bursts.reduce((a, b) => a + (b.t1 - b.t0), 0) || totalS;
+      const weights = words.map(wordWeight);
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+      let wIdx = 0;
+      let cursor = 0;
+      for (let bi = 0; bi < bursts.length && wIdx < words.length; bi++) {
+        const b = bursts[bi];
+        if (b.t0 - cursor >= 0.25) {
+          chips.push({ id: TxEd.nextId++, text: `[${(b.t0 - cursor).toFixed(1)}s]`, t0: cursor, t1: b.t0, kind: 'pause', cut: false, filler: false });
+        }
+        const bFrac = (b.t1 - b.t0) / totalSpeech;
+        const targetW = totalW * bFrac;
+        const bWords = [];
+        let accW = 0;
+        while (wIdx < words.length) {
+          if (bi < bursts.length - 1 && bWords.length > 0 && accW + weights[wIdx] * 0.5 > targetW) break;
+          bWords.push(words[wIdx]);
+          accW += weights[wIdx];
+          wIdx++;
+        }
+        if (bWords.length) distributeWords(bWords, b.t0, b.t1);
+        cursor = b.t1;
+      }
+      if (totalS - cursor >= 0.25) {
+        chips.push({ id: TxEd.nextId++, text: `[${(totalS - cursor).toFixed(1)}s]`, t0: cursor, t1: totalS, kind: 'pause', cut: false, filler: false });
+      }
+    }
+
+    TxEd.chips = chips;
+    TxEd.anchorIdx = -1;
+    TxEd.activeIdx = -1;
+    renderTxChips();
+    fxDirty = true;
+    toast(`Aligned ${chips.filter((c) => c.kind === 'word').length} word chips to audio`, 'ok', 2200);
+    haptic(6);
+  }
+
+  function renderTxChips() {
+    const grid = $('#txChipGrid');
+    if (!grid) return;
+    grid.replaceChildren();
+    if (!TxEd.chips.length) {
+      const p = document.createElement('p');
+      p.className = 'empty-note';
+      p.style.margin = '2px 0';
+      p.innerHTML = 'Tap <b>Auto-segment</b> or paste text &amp; tap <b>Align script to audio</b>.';
+      grid.appendChild(p);
+    } else {
+      const frag = document.createDocumentFragment();
+      TxEd.chips.forEach((ch, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tx-chip'
+          + (ch.kind === 'pause' ? ' is-pause' : '')
+          + (ch.filler ? ' is-filler' : '')
+          + (ch.cut ? ' is-cut' : '')
+          + (idx === TxEd.activeIdx ? ' is-active' : '');
+        b.dataset.txidx = String(idx);
+        b.textContent = ch.text;
+        b.title = `${fmtTime(ch.t0, true)}–${fmtTime(ch.t1, true)} · Tap to ${TxEd.mode === 'cut' ? 'toggle cut' : 'seek/select'} · Double-tap to rename`;
+        b.addEventListener('click', (ev) => {
+          if (TxEd.mode === 'cut' || ev.altKey) {
+            ch.cut = !ch.cut;
+            renderTxChips();
+            fxDirty = true;
+            haptic(5);
+            return;
+          }
+          if (ev.shiftKey && TxEd.anchorIdx >= 0 && TxEd.anchorIdx < TxEd.chips.length) {
+            const lo = Math.min(TxEd.anchorIdx, idx), hi = Math.max(TxEd.anchorIdx, idx);
+            const r0 = TxEd.chips[lo].t0, r1 = TxEd.chips[hi].t1;
+            Sel.a = clamp(Math.round(r0 * S.rate), 0, S.data[0].length);
+            Sel.b = clamp(Math.round(r1 * S.rate), Sel.a + 1, S.data[0].length);
+            syncSelectionUI();
+            grid.querySelectorAll('.tx-chip').forEach((el, k) => el.classList.toggle('is-range', k >= lo && k <= hi));
+            seek(r0, false);
+            haptic(6);
+            return;
+          }
+          TxEd.anchorIdx = idx;
+          TxEd.activeIdx = idx;
+          Sel.a = clamp(Math.round(ch.t0 * S.rate), 0, S.data[0].length);
+          Sel.b = clamp(Math.round(ch.t1 * S.rate), Sel.a + 1, S.data[0].length);
+          syncSelectionUI();
+          const px = tToX(ch.t0);
+          if (px < 10 || px > canvasW - 30) {
+            V.x0 = clamp(ch.t0 - (canvasW * 0.25) / V.pps, 0, Math.max(0, dur() - canvasW / V.pps));
+            baseDirty = true;
+          }
+          seek(ch.t0, false);
+          grid.querySelectorAll('.tx-chip').forEach((el, k) => {
+            el.classList.toggle('is-active', k === idx);
+            el.classList.toggle('is-range', k === idx);
+          });
+          haptic(5);
+        });
+        b.addEventListener('dblclick', (ev) => {
+          ev.stopPropagation();
+          if (ch.kind === 'pause') return;
+          const next = prompt('Edit word chip text:', ch.text);
+          if (next !== null && next.trim()) {
+            ch.text = next.trim();
+            ch.filler = TxEd.fillerRe.test(ch.text.replace(/^[("'“]+|[)"'”.,!?;:]+$/g, ''));
+            renderTxChips();
+          }
+        });
+        frag.appendChild(b);
+      });
+      grid.appendChild(frag);
+    }
+    const wordCnt = TxEd.chips.filter((c) => c.kind === 'word').length;
+    const cutChips = TxEd.chips.filter((c) => c.cut);
+    const cutSec = cutChips.reduce((a, c) => a + Math.max(0, c.t1 - c.t0), 0);
+    if ($('#txStatsOut')) {
+      $('#txStatsOut').textContent = cutChips.length
+        ? `${wordCnt} words · ${cutChips.length} cuts (-${cutSec.toFixed(2)}s)`
+        : `${wordCnt} words`;
+    }
+    if ($('#btnTxApplyCuts')) $('#btnTxApplyCuts').disabled = !cutChips.length;
+    if ($('#btnTxCopyClean')) $('#btnTxCopyClean').disabled = !wordCnt;
+    if ($('#btnTxExportSrt')) $('#btnTxExportSrt').disabled = !wordCnt;
+    if ($('#btnTxExportVtt')) $('#btnTxExportVtt').disabled = !wordCnt;
+  }
+
+  function flagTxFillers() {
+    if (!TxEd.chips.length) autoSegmentAudioToChips();
+    let flagged = 0;
+    for (const c of TxEd.chips) {
+      if ((c.kind === 'word' && c.filler) || (c.kind === 'pause' && (c.t1 - c.t0) >= 0.55)) {
+        if (!c.cut) flagged++;
+        c.cut = true;
+      }
+    }
+    renderTxChips();
+    fxDirty = true;
+    toast(flagged ? `Flagged ${flagged} filler words & long pauses` : 'No new fillers or long pauses found', flagged ? 'ok' : 'info', 2200);
+    haptic(6);
+  }
+
+  function applyTxCuts() {
+    if (!hasAudio || !S.data || !S.data[0]) return;
+    const rawCuts = TxEd.chips.filter((c) => c.cut && c.t1 > c.t0 + 0.01)
+      .map((c) => ({ a: clamp(Math.round(c.t0 * S.rate), 0, S.data[0].length), b: clamp(Math.round(c.t1 * S.rate), 0, S.data[0].length) }))
+      .filter((r) => r.b - r.a > 16)
+      .sort((x, y) => x.a - y.a);
+    if (!rawCuts.length) return toast('Mark at least one word or pause chip to cut', 'info');
+    const merged = [];
+    const xfS = Math.max(8, Math.round(0.015 * S.rate));
+    for (const r of rawCuts) {
+      if (merged.length && r.a <= merged[merged.length - 1].b + xfS) {
+        merged[merged.length - 1].b = Math.max(merged[merged.length - 1].b, r.b);
+      } else {
+        merged.push({ a: r.a, b: r.b });
+      }
+    }
+    const totalLen = S.data[0].length;
+    const segs = [];
+    let prev = 0;
+    for (const r of merged) {
+      if (r.a > prev) segs.push([prev, r.a]);
+      prev = r.b;
+    }
+    if (prev < totalLen) segs.push([prev, totalLen]);
+    const outLen = segs.reduce((n, s) => n + (s[1] - s[0]), 0);
+    if (outLen < 64) return toast('Cannot delete entire track', 'err');
+
+    const mapSampleAfterCut = (smp) => {
+      let removedBefore = 0;
+      for (const r of merged) {
+        if (smp <= r.a) break;
+        if (smp >= r.b) removedBefore += (r.b - r.a);
+        else { removedBefore += (smp - r.a); break; }
+      }
+      return Math.max(0, smp - removedBefore);
+    };
+
+    edit(`Transcript cuts (${merged.length} edits · 15ms XF)`, async () => {
+      S.data = S.data.map((ch) => {
+        const out = new Float32Array(outLen);
+        let o = 0;
+        for (const [s0, s1] of segs) {
+          const slice = ch.subarray(s0, s1);
+          out.set(slice, o);
+          const curXf = Math.min(xfS, o, slice.length);
+          if (curXf > 2 && o > curXf) {
+            for (let k = 0; k < curXf; k++) {
+              const g = 0.5 * (1 - Math.cos(Math.PI * (k / curXf)));
+              out[o - curXf + k] = out[o - curXf + k] * (1 - g) + slice[k] * g;
+            }
+          }
+          o += slice.length;
+        }
+        return out;
+      });
+      Markers.list = Markers.list.map((m) => ({
+        ...m,
+        t: mapSampleAfterCut(Math.round(m.t * S.rate)) / S.rate,
+      }));
+      TxEd.chips = TxEd.chips.filter((c) => !c.cut).map((c) => {
+        const nt0 = mapSampleAfterCut(Math.round(c.t0 * S.rate)) / S.rate;
+        const nt1 = Math.max(nt0 + 0.04, mapSampleAfterCut(Math.round(c.t1 * S.rate)) / S.rate);
+        return { ...c, t0: nt0, t1: nt1 };
+      });
+    }, 'Applying transcript cuts').then(() => {
+      TxEd.skipCut = false;
+      if ($('#chkTxSkipCut')) $('#chkTxSkipCut').checked = false;
+      renderTxChips();
+      renderMarkers();
+      fxDirty = true;
+    });
+  }
+
+  function copyCleanTxText() {
+    const clean = TxEd.chips.filter((c) => !c.cut && c.kind === 'word').map((c) => c.text).join(' ');
+    if (!clean) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(clean).then(() => toast('Clean transcript copied', 'ok', 1800), () => toast('Copy blocked by browser', 'info'));
+    }
+  }
+
+  function exportTxSubtitles(ext) {
+    const words = TxEd.chips.filter((c) => !c.cut && c.kind === 'word');
+    if (!words.length) return toast('No words to export', 'info');
+    const isVtt = ext === 'vtt';
+    const lines = isVtt ? ['WEBVTT', ''] : [];
+    let idx = 1;
+    for (let i = 0; i < words.length; i += 8) {
+      const grp = words.slice(i, i + 8);
+      const t0 = grp[0].t0, t1 = Math.max(t0 + 0.35, grp[grp.length - 1].t1);
+      if (!isVtt) lines.push(String(idx++));
+      lines.push(`${fmtSrtTs(t0, isVtt)} --> ${fmtSrtTs(t1, isVtt)}`);
+      lines.push(grp.map((w) => w.text).join(' '));
+      lines.push('');
+    }
+    const baseName = sanitizeName($('#exName')?.value || S.name || 'transcript');
+    downloadBlob(new Blob([lines.join('\n')], { type: isVtt ? 'text/vtt' : 'text/plain' }), baseName + '.' + ext);
+    toast(`Exported ${idx - 1} subtitle cues (.${ext})`, 'ok', 2200);
+  }
+
+  function toggleTxDictation() {
+    if (TxEd.sr) {
+      try { TxEd.sr.onend = null; TxEd.sr.stop(); } catch (e) {}
+      TxEd.sr = null;
+      if ($('#btnTxDictate')) $('#btnTxDictate').textContent = 'Dictate';
+      return;
+    }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return toast('On-device Web Speech API not available in this browser', 'info', 3000);
+    if (!hasAudio) return toast('Load audio first', 'info');
+    try {
+      const sr = new SR();
+      sr.continuous = true; sr.interimResults = true; sr.lang = navigator.language || 'en-US';
+      let segT0 = curTime();
+      sr.onstart = () => { if ($('#btnTxDictate')) $('#btnTxDictate').textContent = 'Stop dictate'; };
+      sr.onresult = (ev) => {
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const res = ev.results[i];
+          if (!res.isFinal) continue;
+          const txt = (res[0] && res[0].transcript || '').trim();
+          if (!txt) continue;
+          const segT1 = clamp(Math.max(segT0 + 0.2, curTime()), 0, dur());
+          const words = txt.split(/\s+/).filter(Boolean);
+          const step = (segT1 - segT0) / Math.max(1, words.length);
+          words.forEach((w, wi) => {
+            const clean = w.replace(/^[("'“]+|[)"'”.,!?;:]+$/g, '');
+            TxEd.chips.push({ id: TxEd.nextId++, text: w, t0: segT0 + wi * step, t1: segT0 + (wi + 1) * step, kind: 'word', cut: false, filler: TxEd.fillerRe.test(clean) });
+          });
+          segT0 = segT1;
+          renderTxChips();
+        }
+      };
+      sr.onerror = () => { TxEd.sr = null; if ($('#btnTxDictate')) $('#btnTxDictate').textContent = 'Dictate'; };
+      sr.onend = () => { TxEd.sr = null; if ($('#btnTxDictate')) $('#btnTxDictate').textContent = 'Dictate'; };
+      TxEd.sr = sr;
+      sr.start();
+    } catch (e) {
+      toast('Speech dictation error: ' + e.message, 'err');
+    }
+  }
+
+  function syncTxActivePlayhead(tSec) {
+    if (!TxEd.chips.length) return;
+    const grid = $('#txChipGrid');
+    if (!grid) return;
+    let hit = -1;
+    for (let i = 0; i < TxEd.chips.length; i++) {
+      const c = TxEd.chips[i];
+      if (tSec >= c.t0 && tSec <= c.t1) { hit = i; break; }
+    }
+    if (hit !== TxEd.activeIdx) {
+      if (TxEd.activeIdx >= 0) {
+        const oldEl = grid.querySelector(`[data-txidx="${TxEd.activeIdx}"]`);
+        if (oldEl) oldEl.classList.remove('is-active');
+      }
+      TxEd.activeIdx = hit;
+      if (hit >= 0) {
+        const newEl = grid.querySelector(`[data-txidx="${hit}"]`);
+        if (newEl) newEl.classList.add('is-active');
+      }
     }
   }
 
@@ -33845,7 +35238,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const map = {
         gain: doGain, fadeIn: () => doFade('in'), fadeOut: () => doFade('out'), dc: doDC,
         normalize: doNormalize, podcastMaster: doPodcastAutoMaster, eq: doEq, eqReset: resetEq, reverb: doReverb,
-        stretch: doStretch, pitch: doPitch, formant: doFormant, autoNoise: () => autoDetectNoiseFloor(false), profile: captureProfile, denoise: doDenoise,
+        stretch: doStretch, pitch: doPitch, formant: doFormant, detectKey: doDetectVocalKey, autoTune: doAutoTune, autoNoise: () => autoDetectNoiseFloor(false), profile: captureProfile, denoise: doDenoise,
         compress: doCompress, deess: doDeEss, scanVocalClean: doScanVocalClean, deplosive: doDeplosive, breathTamer: doBreathTamer, cleanVocalBoth: doCleanVocalBoth, scanClip: doScanClip, declip: doDeclip, scanDeclick: doScanDeclick, declick: doDeclick, dereverb: doDereverb, capRoom: captureProfile, fillRoom: doFillRoomTone, patchSilence: doPatchSilentGaps,
         mono: doMono, stereo: doStereo, keepL: () => doKeepChannel(0), keepR: () => doKeepChannel(1), swapLR: doSwapLR, stereoShape: doStereoShape,
         vocRemove: () => doVocalTool('remove'), vocIsolate: () => doVocalTool('isolate'), creativeFx: doCreativeFx, mix: doMix,
@@ -33872,7 +35265,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         fxRevSize: (v) => v.toFixed(1) + ' s', fxRevWet: (v) => Math.round(v) + '%',
         fxRevDecay: (v) => v.toFixed(1), fxRevDamp: (v) => v.toFixed(2),
         fxStretchAmt: (v) => (v > 0 ? '+' : '') + Math.round(v) + (stretchMode === 'pct' ? '%' : ' bpm'),
-        fxPitch: (v) => v.toFixed(1) + ' st', fxFormant: (v) => v.toFixed(1) + ' st', fxMatchAmt: (v) => Math.round(v) + '%', fxDnAmt: (v) => v.toFixed(1),
+        fxPitch: (v) => v.toFixed(1) + ' st', fxFormant: (v) => v.toFixed(1) + ' st', fxTuneSpeed: (v) => v <= 1 ? '0 ms (Hard)' : Math.round(v) + ' ms', fxTuneAmt: (v) => Math.round(v) + '%', fxTuneHuman: (v) => Math.round(v) + '%', eqDynThr: (v) => Math.round(v) + ' dB', eqDynAmt: (v) => Math.round(v) + '%', fxMatchAmt: (v) => Math.round(v) + '%', fxDnAmt: (v) => v.toFixed(1),
         fxDnFloor: (v) => Math.round(v) + '%', fxDnSmooth: (v) => Math.round(v) + '%',
         fxSilLen: (v) => v.toFixed(1) + ' s',
         fxStWidth: (v) => Math.round(v) + '%',
@@ -33900,11 +35293,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         cfxPanRate: (v) => v.toFixed(1) + ' Hz',
         cfxPanDepth: (v) => Math.round(v) + '%',
       };
-      const labelIds = { fxGain: 'fxGainOut', fxFadeIn: 'fxFadeInOut', fxFadeOut: 'fxFadeOutOut', fxNormTarget: 'fxNormTargetOut', eqLow: 'eqLowOut', eqLowMid: 'eqLowMidOut', eqLowMidF: 'eqLowMidFVal', eqMid: 'eqMidOut', eqPres: 'eqPresOut', eqPresF: 'eqPresFVal', eqHigh: 'eqHighOut', eqHp: 'eqHpOut', eqMidF: 'eqMidFVal', eqMidQ: 'eqMidQVal', fxDeRevAmt: 'fxDeRevAmtOut', fxCompThr: 'fxCompThrOut', fxCompRatio: 'fxCompRatioOut', fxCompAtt: 'fxCompAttOut', fxCompRel: 'fxCompRelOut', fxCompMakeup: 'fxCompMakeupOut', fxLimCeil: 'fxLimCeilOut', fxDeEssFreq: 'fxDeEssFreqOut', fxDeEssAmt: 'fxDeEssAmtOut', fxMasterWidth: 'fxMasterWidthOut', fxMasterMonoHz: 'fxMasterMonoHzOut', fxBrickDrive: 'fxBrickDriveOut', fxBrickCeil: 'fxBrickCeilOut', fxRevSize: 'fxRevSizeOut', fxRevWet: 'fxRevWetOut', fxRevDecay: 'fxRevDecayOut', fxRevDamp: 'fxRevDampOut', fxStretchAmt: 'fxStretchAmtOut', fxPitch: 'fxPitchOut', fxFormant: 'fxFormantOut', fxMatchAmt: 'fxMatchAmtOut', fxDnAmt: 'fxDnAmtOut', fxDnFloor: 'fxDnFloorOut', fxDnSmooth: 'fxDnSmoothOut', fxSilLen: 'fxSilLenOut', fxStWidth: 'fxStWidthOut', fxStPan: 'fxStPanOut', fxDeclipThr: 'fxDeclipThrOut', fxDeclipHead: 'fxDeclipHeadOut', fxDeclickSens: 'fxDeclickSensOut', fxDeclickWidth: 'fxDeclickWidthOut', fxDpSens: 'fxDpSensOut', fxDpCut: 'fxDpCutOut', fxDpFreq: 'fxDpFreqOut', fxBrSens: 'fxBrSensOut', fxBrCut: 'fxBrCutOut', fxBrCeil: 'fxBrCeilOut', fxVocStrength: 'fxVocStrengthOut', cfxChoRate: 'cfxChoRateOut', cfxChoDepth: 'cfxChoDepthOut', cfxChoMix: 'cfxChoMixOut', cfxDelMs: 'cfxDelMsOut', cfxDelFb: 'cfxDelFbOut', cfxDelMix: 'cfxDelMixOut', cfxLofiBits: 'cfxLofiBitsOut', cfxLofiDown: 'cfxLofiDownOut', cfxLofiDrive: 'cfxLofiDriveOut', cfxPanRate: 'cfxPanRateOut', cfxPanDepth: 'cfxPanDepthOut' };
+      const labelIds = { fxGain: 'fxGainOut', fxFadeIn: 'fxFadeInOut', fxFadeOut: 'fxFadeOutOut', fxNormTarget: 'fxNormTargetOut', eqLow: 'eqLowOut', eqLowMid: 'eqLowMidOut', eqLowMidF: 'eqLowMidFVal', eqMid: 'eqMidOut', eqPres: 'eqPresOut', eqPresF: 'eqPresFVal', eqHigh: 'eqHighOut', eqHp: 'eqHpOut', eqMidF: 'eqMidFVal', eqMidQ: 'eqMidQVal', eqDynThr: 'eqDynThrOut', eqDynAmt: 'eqDynAmtOut', fxDeRevAmt: 'fxDeRevAmtOut', fxCompThr: 'fxCompThrOut', fxCompRatio: 'fxCompRatioOut', fxCompAtt: 'fxCompAttOut', fxCompRel: 'fxCompRelOut', fxCompMakeup: 'fxCompMakeupOut', fxLimCeil: 'fxLimCeilOut', fxDeEssFreq: 'fxDeEssFreqOut', fxDeEssAmt: 'fxDeEssAmtOut', fxMasterWidth: 'fxMasterWidthOut', fxMasterMonoHz: 'fxMasterMonoHzOut', fxBrickDrive: 'fxBrickDriveOut', fxBrickCeil: 'fxBrickCeilOut', fxRevSize: 'fxRevSizeOut', fxRevWet: 'fxRevWetOut', fxRevDecay: 'fxRevDecayOut', fxRevDamp: 'fxRevDampOut', fxStretchAmt: 'fxStretchAmtOut', fxPitch: 'fxPitchOut', fxFormant: 'fxFormantOut', fxTuneSpeed: 'fxTuneSpeedOut', fxTuneAmt: 'fxTuneAmtOut', fxTuneHuman: 'fxTuneHumanOut', fxMatchAmt: 'fxMatchAmtOut', fxDnAmt: 'fxDnAmtOut', fxDnFloor: 'fxDnFloorOut', fxDnSmooth: 'fxDnSmoothOut', fxSilLen: 'fxSilLenOut', fxStWidth: 'fxStWidthOut', fxStPan: 'fxStPanOut', fxDeclipThr: 'fxDeclipThrOut', fxDeclipHead: 'fxDeclipHeadOut', fxDeclickSens: 'fxDeclickSensOut', fxDeclickWidth: 'fxDeclickWidthOut', fxDpSens: 'fxDpSensOut', fxDpCut: 'fxDpCutOut', fxDpFreq: 'fxDpFreqOut', fxBrSens: 'fxBrSensOut', fxBrCut: 'fxBrCutOut', fxBrCeil: 'fxBrCeilOut', fxVocStrength: 'fxVocStrengthOut', cfxChoRate: 'cfxChoRateOut', cfxChoDepth: 'cfxChoDepthOut', cfxChoMix: 'cfxChoMixOut', cfxDelMs: 'cfxDelMsOut', cfxDelFb: 'cfxDelFbOut', cfxDelMix: 'cfxDelMixOut', cfxLofiBits: 'cfxLofiBitsOut', cfxLofiDown: 'cfxLofiDownOut', cfxLofiDrive: 'cfxLofiDriveOut', cfxPanRate: 'cfxPanRateOut', cfxPanDepth: 'cfxPanDepthOut' };
       if (outs[id]) {
         const v = parseFloat(e.target.value) || 0;
         const out = $('#' + labelIds[id]);
         if (out) out.textContent = outs[id](v);
+        if (id === 'eqDynThr') DynEQ.thresholdDb = v;
+        if (id === 'eqDynAmt') { DynEQ.amountPct = v; syncLiveFxNodes(); drawEqCurve(); }
         if (id === 'eqMidF') $('#eqMidFOut').textContent = fmtHz(v);
         if (id === 'eqLowMidF' && $('#eqLowMidFOut')) $('#eqLowMidFOut').textContent = fmtHz(v);
         if (id === 'eqPresF' && $('#eqPresFOut')) $('#eqPresFOut').textContent = fmtHz(v);
@@ -34707,6 +36102,23 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         haptic(5);
       });
     }
+    if ($('#btnEqDynToggle')) {
+      $('#btnEqDynToggle').addEventListener('click', () => {
+        DynEQ.enabled = !DynEQ.enabled;
+        $('#btnEqDynToggle').setAttribute('aria-pressed', DynEQ.enabled ? 'true' : 'false');
+        if ($('#eqDynBar')) $('#eqDynBar').classList.toggle('off', !DynEQ.enabled);
+        if ($('#eqDynControls')) $('#eqDynControls').hidden = !DynEQ.enabled;
+        if (!DynEQ.enabled) {
+          DynEQ.liveScale = [0, 0, 0, 0, 0];
+          DynEQ.liveGains = [0, 0, 0, 0, 0];
+          DynEQ.grMaxDb = 0;
+        }
+        if ($('#eqDynGrOut')) $('#eqDynGrOut').textContent = DynEQ.enabled ? 'Dyn: Active' : 'Static EQ';
+        syncLiveFxNodes();
+        drawEqCurve();
+        haptic(6);
+      });
+    }
   }
   let stretchMode = 'pct';
   function setStretchMode(m) {
@@ -34791,6 +36203,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     $('#eqMidF').value = 1200; $('#eqMidFVal').textContent = fmtHz(1200); $('#eqMidFOut').textContent = fmtHz(1200);
     if ($('#eqPresF')) { $('#eqPresF').value = 3600; $('#eqPresFVal').textContent = fmtHz(3600); $('#eqPresFOut').textContent = fmtHz(3600); }
     $('#eqMidQ').value = 1; $('#eqMidQVal').textContent = '1.0';
+    DynEQ.liveScale = [0, 0, 0, 0, 0];
+    DynEQ.liveGains = [0, 0, 0, 0, 0];
+    DynEQ.grMaxDb = 0;
+    if ($('#eqDynGrOut')) $('#eqDynGrOut').textContent = DynEQ.enabled ? 'Dyn: 0.0 dB' : 'Static EQ';
     if ($('#eqReadout')) $('#eqReadout').textContent = EqDraw.mode === 'draw' ? 'Pencil: Draw curve across RTA' : 'Drag nodes · Live RTA';
     drawEqCurve(); syncLiveFxNodes();
   }
@@ -34980,6 +36396,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
 
     const bands = bandsFromUI();
+    c.save();
+    if (DynEQ.enabled) c.setLineDash([4, 3]);
     c.beginPath();
     for (let x = 0; x <= w; x++) {
       const f = Math.pow(10, lMin + (x / w) * lRange);
@@ -34996,19 +36414,71 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const y = h / 2 - (clamp(db, -18, 18) / 18) * (h / 2 - 8);
       x ? c.lineTo(x, y) : c.moveTo(x, y);
     }
-    c.strokeStyle = '#64d2ff'; c.lineWidth = 2; c.stroke();
-    c.lineTo(w, h); c.lineTo(0, h); c.closePath();
-    const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, 'rgba(100,210,255,.22)'); g.addColorStop(1, 'rgba(100,210,255,0)');
-    c.fillStyle = g; c.fill();
+    c.strokeStyle = DynEQ.enabled ? 'rgba(100,210,255,.55)' : '#64d2ff';
+    c.lineWidth = DynEQ.enabled ? 1.4 : 2;
+    c.stroke();
+    c.setLineDash([]);
+    if (!DynEQ.enabled) {
+      c.lineTo(w, h); c.lineTo(0, h); c.closePath();
+      const g = c.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, 'rgba(100,210,255,.22)'); g.addColorStop(1, 'rgba(100,210,255,0)');
+      c.fillStyle = g; c.fill();
+    }
+    c.restore();
+
+    // Live Dynamic EQ flexing curve
+    if (DynEQ.enabled) {
+      const dynIdleMul = 1 - clamp(DynEQ.amountPct / 100, 0, 1);
+      const bandOffset = bands[0] && bands[0].type === 'highpass' ? 1 : 0;
+      const dynBands = bands.map((b, bi) => {
+        if (b.type === 'highpass') return b;
+        const idx = bi - bandOffset;
+        const gLive = P.playing ? (DynEQ.liveGains[idx] ?? b.gain * dynIdleMul) : (b.gain * dynIdleMul);
+        return { ...b, gain: gLive };
+      });
+      c.save();
+      c.beginPath();
+      for (let x = 0; x <= w; x++) {
+        const f = Math.pow(10, lMin + (x / w) * lRange);
+        let db = 0;
+        for (const b of dynBands) {
+          if (b.type === 'highpass') {
+            if (f < b.f) db -= 12 * Math.log2(b.f / Math.max(10, f));
+          } else {
+            const oct = Math.log2(f / b.f);
+            const bw = b.type === 'peaking' ? 1.1 / Math.max(0.2, b.q) : 1.4;
+            db += b.gain * Math.exp(-(oct * oct) / (2 * (bw / 2.4) * (bw / 2.4)));
+          }
+        }
+        const y = h / 2 - (clamp(db, -18, 18) / 18) * (h / 2 - 8);
+        x ? c.lineTo(x, y) : c.moveTo(x, y);
+      }
+      c.strokeStyle = '#30d158'; c.lineWidth = 2.1; c.stroke();
+      c.lineTo(w, h); c.lineTo(0, h); c.closePath();
+      const gd = c.createLinearGradient(0, 0, 0, h);
+      gd.addColorStop(0, 'rgba(48,209,88,.24)'); gd.addColorStop(1, 'rgba(48,209,88,0)');
+      c.fillStyle = gd; c.fill();
+      c.restore();
+    }
 
     // Interactive 5-Band Parametric Nodes
     const nodes = eqCanvasNodes();
     nodes.forEach((nd, idx) => {
       const nx = ((Math.log10(nd.f) - lMin) / lRange) * w;
-      const ny = h / 2 - (clamp(val('#' + nd.gId), -18, 18) / 18) * (h / 2 - 8);
+      const staticG = val('#' + nd.gId);
+      const ny = h / 2 - (clamp(staticG, -18, 18) / 18) * (h / 2 - 8);
       const hot = idx === eqDragBand;
       c.save();
+      if (DynEQ.enabled && Math.abs(staticG) >= 0.1) {
+        const dynIdleMul = 1 - clamp(DynEQ.amountPct / 100, 0, 1);
+        const liveG = P.playing ? (DynEQ.liveGains[idx] ?? staticG * dynIdleMul) : (staticG * dynIdleMul);
+        const dy = h / 2 - (clamp(liveG, -18, 18) / 18) * (h / 2 - 8);
+        c.strokeStyle = 'rgba(48, 209, 88, .75)';
+        c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(nx, ny); c.lineTo(nx, dy); c.stroke();
+        c.fillStyle = 'rgba(48, 209, 88, .92)';
+        c.beginPath(); c.arc(nx, dy, 3.3, 0, TAU); c.fill();
+      }
       c.fillStyle = hot ? '#ffffff' : nd.color;
       c.strokeStyle = 'rgba(0,0,0,.7)';
       c.lineWidth = 1.6;
@@ -38056,8 +39526,15 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     { t: 'Apply De-Plosive (P/B)', cat: 'Repair', sub: 'Dynamically duck sub-bass P/B puffs without thinning voice', run: doDeplosive },
     { t: 'Apply Transparent Breath Tamer', cat: 'Repair', sub: 'Gently attenuate loud inhale breaths naturally', run: doBreathTamer },
     { t: 'Single-Knob Tilt EQ & Freehand RTA Curve', cat: 'Effects', sub: 'Open 5-band EQ with 1 kHz Tilt EQ & pencil curve draw', run: () => { switchSideTab('fx'); jumpToFxAcc(2); } },
+    { t: 'Dynamic EQ Mode (5-Band Level-Reactive EQ)', cat: 'Effects', sub: 'Toggle real-time level-dependent EQ modulation on active bands', run: () => { switchSideTab('fx'); jumpToFxAcc(2); if ($('#btnEqDynToggle')) $('#btnEqDynToggle').click(); } },
+    { t: 'Scale-Locked Pitch Correction (Auto-Tune)', cat: 'Effects', sub: 'Snap monophonic vocal pitch to musical key & scale (TD-PSOLA)', run: () => { switchSideTab('fx'); jumpToFxAcc(5); } },
+    { t: 'Detect Vocal Key & Scale', cat: 'Smart', sub: 'Analyze track pitch histogram to detect musical key & vocal range', run: doDetectVocalKey },
+    { t: 'Apply Scale-Locked Auto-Tune', cat: 'Effects', sub: 'Run formant-preserving pitch correction on current selection', run: doAutoTune },
     { t: 'Punch-In & Pre-Roll Recording Mode', cat: 'Track', sub: 'Arm pre-roll cue & auto punch-in/out on IN→OUT selection', run: () => { RecAnchor.usePreRoll = true; RecAnchor.autoPunchOut = true; openRecordStudio({ dest: 'insert' }); } },
     { t: 'Toggle True-Peak Clip Guard (-1.0 dBTP)', cat: 'Playback', sub: 'Arm or bypass oversampled safety ceiling on master output', run: () => { if ($('#btnClipGuard')) $('#btnClipGuard').click(); } },
+    { t: 'Lissajous Goniometer & Stereo Phase Scope', cat: 'View', sub: 'Open live X/Y Lissajous & Polar stereo phase vectorscope', run: () => { const d = $('#meterDrawer'); if (d && !d.classList.contains('on')) $('#btnMetersPill')?.click(); } },
+    { t: 'Word-Chip Transcript Editor (Text-Based Edit)', cat: 'Smart', sub: 'Edit dialogue via clickable word chips, strikethrough & 15 ms cuts', run: () => { const acc = $('#transcriptAcc'); if (acc) { acc.classList.add('open'); acc.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } } },
+    { t: 'Auto-Segment Audio into Word Chips', cat: 'Smart', sub: 'Generate interactive phrase/word & pause chips directly from audio', run: autoSegmentAudioToChips },
     { t: 'Detect beats & BPM', cat: 'Smart', sub: 'Transient beat analysis + markers', run: detectBeatsAndBpm },
     { t: 'Ringtone 30s maker', cat: 'Smart', sub: '30 s loop window + 0.5 s fades', run: () => setupRingtone(30) },
     { t: 'Podcast Intro / Outro Builder', cat: 'Smart', sub: 'Assemble intro, episode & outro at -16 LUFS', run: openPodcastBuilder },
@@ -40041,11 +41518,22 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         $('#btnMetersPill').setAttribute('aria-expanded', on);
       }
       if ($('#meter')) $('#meter').classList.toggle('is-open', on);
-      if (on) AC();
+      if (on) {
+        AC();
+        requestAnimationFrame(() => drawGoniometer(null, null, 1, false));
+      }
       haptic(6);
     };
     $('#btnMetersPill').addEventListener('click', toggleMeterDrawer);
     if ($('#meter')) $('#meter').addEventListener('click', toggleMeterDrawer);
+    if ($('#btnGonioMode')) {
+      $('#btnGonioMode').addEventListener('click', () => {
+        GonioScope.mode = GonioScope.mode === 'lissajous' ? 'polar' : 'lissajous';
+        $('#btnGonioMode').textContent = GonioScope.mode === 'lissajous' ? 'Lissajous' : 'Polar';
+        drawGoniometer(P.playing ? timeBufL : null, P.playing ? timeBufR : null, 1, !!P.playing);
+        haptic(5);
+      });
+    }
     if ($('#mTruePeakPod')) {
       $('#mTruePeakPod').addEventListener('click', () => {
         MeterState.peakHoldDb = -Infinity;
@@ -40305,6 +41793,40 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if ($('#btnLiveSpeechMarkers')) $('#btnLiveSpeechMarkers').addEventListener('click', toggleSpeechToMarkers);
     if ($('#btnExportSrt')) $('#btnExportSrt').addEventListener('click', () => exportSubtitles('srt'));
     if ($('#btnExportVtt')) $('#btnExportVtt').addEventListener('click', () => exportSubtitles('vtt'));
+    if ($('#txModeSeg')) {
+      $('#txModeSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-txmode]');
+        if (!b) return;
+        TxEd.mode = b.dataset.txmode === 'cut' ? 'cut' : 'seek';
+        $$('#txModeSeg [data-txmode]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.txmode === TxEd.mode ? 'true' : 'false'));
+        haptic(5);
+      });
+    }
+    if ($('#btnTxAutoSeg')) $('#btnTxAutoSeg').addEventListener('click', autoSegmentAudioToChips);
+    if ($('#btnTxDictate')) $('#btnTxDictate').addEventListener('click', toggleTxDictation);
+    if ($('#btnTxFlagFillers')) $('#btnTxFlagFillers').addEventListener('click', flagTxFillers);
+    if ($('#btnTxAlign')) $('#btnTxAlign').addEventListener('click', () => alignScriptToChips($('#txRawInput')?.value || ''));
+    if ($('#btnTxImport') && $('#txFileInput')) {
+      $('#btnTxImport').addEventListener('click', () => $('#txFileInput').click());
+      $('#txFileInput').addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const txt = await f.text();
+        if ($('#txRawInput')) $('#txRawInput').value = txt;
+        alignScriptToChips(txt);
+        e.target.value = '';
+      });
+    }
+    if ($('#chkTxSkipCut')) {
+      $('#chkTxSkipCut').addEventListener('change', (e) => {
+        TxEd.skipCut = !!e.target.checked;
+        haptic(5);
+      });
+    }
+    if ($('#btnTxApplyCuts')) $('#btnTxApplyCuts').addEventListener('click', applyTxCuts);
+    if ($('#btnTxCopyClean')) $('#btnTxCopyClean').addEventListener('click', copyCleanTxText);
+    if ($('#btnTxExportSrt')) $('#btnTxExportSrt').addEventListener('click', () => exportTxSubtitles('srt'));
+    if ($('#btnTxExportVtt')) $('#btnTxExportVtt').addEventListener('click', () => exportTxSubtitles('vtt'));
     $('#mPopClose').addEventListener('click', closeMarkerPop);
     if ($('#mPopPrev')) $('#mPopPrev').addEventListener('click', () => {
       if (Markers.activeIdx > 0) openMarkerPop(Markers.activeIdx - 1);
@@ -40738,6 +42260,146 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   let _lastMeterAt = 0, _lastOvAt = 0, _lastFxPlayAt = 0;
   const VuState = { l: 0, r: 0, pkL: 0, pkR: 0, holdL: 0, holdR: 0, clipUntil: 0, db: -96 };
   function dbToVuNorm(db) { return clamp((db + 48) / 48, 0, 1); }
+  const GonioScope = { mode: 'lissajous', midPct: 100, sidePct: 0, widthPct: 0, balPct: 0 };
+  function drawGoniometer(bufL, bufR, corr, active) {
+    const cv = $('#gonioCanvas');
+    if (!cv || !cv.clientWidth) return;
+    const w = cv.clientWidth, h = cv.clientHeight || 168;
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    const pw = Math.round(w * d), ph = Math.round(h * d);
+    const resized = cv.width !== pw || cv.height !== ph;
+    if (resized) { cv.width = pw; cv.height = ph; }
+    const c = cv.getContext('2d');
+    c.setTransform(d, 0, 0, d, 0, 0);
+
+    const isPolar = GonioScope.mode === 'polar';
+    if (!active || resized || cv.dataset.lastMode !== GonioScope.mode) {
+      c.clearRect(0, 0, w, h);
+      cv.dataset.lastMode = GonioScope.mode;
+    } else {
+      c.fillStyle = 'rgba(7, 9, 14, .32)';
+      c.fillRect(0, 0, w, h);
+    }
+
+    const cx = w * 0.5;
+    const cy = isPolar ? h - 18 : h * 0.5;
+    const rad = isPolar ? Math.min(w * 0.44, h - 30) : Math.min(w, h) * 0.43;
+
+    // Graticule & Axes
+    c.save();
+    c.strokeStyle = 'rgba(255,255,255,.09)';
+    c.lineWidth = 1;
+    if (isPolar) {
+      for (const frac of [0.5, 1.0]) {
+        c.beginPath(); c.arc(cx, cy, rad * frac, Math.PI, TAU); c.stroke();
+      }
+      for (const deg of [-60, -45, 0, 45, 60]) {
+        const a = -Math.PI * 0.5 + (deg * Math.PI) / 180;
+        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad); c.stroke();
+      }
+      c.fillStyle = 'rgba(235,235,245,.45)';
+      c.font = '600 9px ui-monospace, monospace';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('L', cx - rad - 8, cy - 4);
+      c.fillText('C', cx, cy - rad - 9);
+      c.fillText('R', cx + rad + 8, cy - 4);
+    } else {
+      for (const frac of [0.55, 1.0]) {
+        c.beginPath(); c.arc(cx, cy, rad * frac, 0, TAU); c.stroke();
+      }
+      // M (vertical) & S (horizontal) axes
+      c.beginPath();
+      c.moveTo(cx, cy - rad); c.lineTo(cx, cy + rad);
+      c.moveTo(cx - rad, cy); c.lineTo(cx + rad, cy);
+      c.stroke();
+      // +45° R & -45° L diagonals
+      const diag = rad * 0.7071;
+      c.strokeStyle = 'rgba(100,210,255,.16)';
+      c.beginPath();
+      c.moveTo(cx - diag, cy + diag); c.lineTo(cx + diag, cy - diag);
+      c.moveTo(cx + diag, cy + diag); c.lineTo(cx - diag, cy - diag);
+      c.stroke();
+      c.fillStyle = 'rgba(235,235,245,.48)';
+      c.font = '600 9px ui-monospace, monospace';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('+M', cx, cy - rad - 8);
+      c.fillText('-S', cx - rad - 11, cy);
+      c.fillText('+S', cx + rad + 11, cy);
+      c.fillStyle = 'rgba(100,210,255,.72)';
+      c.fillText('L', cx - diag - 7, cy - diag - 5);
+      c.fillText('R', cx + diag + 7, cy - diag - 5);
+    }
+    c.restore();
+
+    if (!active || !bufL || !bufR) {
+      if ($('#gonioStatsOut')) $('#gonioStatsOut').textContent = 'Idle · Stereo Scope';
+      if ($('#gonioMidFill')) $('#gonioMidFill').style.width = '100%';
+      if ($('#gonioSideFill')) $('#gonioSideFill').style.width = '0%';
+      const wEl = $('#gonioPhaseWarn');
+      if (wEl) { wEl.textContent = 'Ready'; wEl.className = 'gonio-warn'; }
+      return;
+    }
+
+    const len = Math.min(bufL.length, bufR.length);
+    const step = Math.max(1, Math.floor(len / 280));
+    let sumM2 = 0, sumS2 = 0, sumL2 = 0, sumR2 = 0, cnt = 0;
+    const pts = [];
+    const gainBoost = 1.35;
+    for (let i = 0; i < len; i += step) {
+      const l = bufL[i], r = bufR[i];
+      const m = (l + r) * 0.7071;
+      const s = (l - r) * 0.7071;
+      sumM2 += m * m; sumS2 += s * s; sumL2 += l * l; sumR2 += r * r;
+      cnt++;
+      if (isPolar) {
+        const ang = Math.atan2(s, Math.abs(m) + 1e-4);
+        const amp = Math.tanh(Math.hypot(l, r) * gainBoost);
+        const theta = -Math.PI * 0.5 + ang;
+        pts.push(cx + Math.cos(theta) * amp * rad, cy + Math.sin(theta) * amp * rad);
+      } else {
+        const sx = Math.tanh(s * gainBoost);
+        const my = Math.tanh(m * gainBoost);
+        pts.push(cx + sx * rad, cy - my * rad);
+      }
+    }
+
+    const strokeCol = corr < -0.1 ? 'rgba(255, 69, 58, .85)' : (corr < 0.25 ? 'rgba(255, 214, 10, .82)' : 'rgba(100, 210, 255, .82)');
+    const glowCol = corr < -0.1 ? '#ff827a' : (corr < 0.25 ? '#ffe066' : '#7ef2a3');
+    c.save();
+    c.strokeStyle = strokeCol;
+    c.lineWidth = 1.25;
+    c.beginPath();
+    for (let i = 0; i < pts.length; i += 2) {
+      i === 0 ? c.moveTo(pts[i], pts[i + 1]) : c.lineTo(pts[i], pts[i + 1]);
+    }
+    c.stroke();
+    c.fillStyle = glowCol;
+    for (let i = 0; i < pts.length; i += 4) {
+      c.fillRect(pts[i] - 0.9, pts[i + 1] - 0.9, 1.8, 1.8);
+    }
+    c.restore();
+
+    const rmsM = Math.sqrt(sumM2 / Math.max(1, cnt));
+    const rmsS = Math.sqrt(sumS2 / Math.max(1, cnt));
+    const rmsL = Math.sqrt(sumL2 / Math.max(1, cnt));
+    const rmsR = Math.sqrt(sumR2 / Math.max(1, cnt));
+    const totMS = rmsM + rmsS + 1e-9;
+    const midPct = clamp((rmsM / totMS) * 100, 0, 100);
+    const sidePct = 100 - midPct;
+    const widthPct = Math.round(clamp((rmsS / totMS) * 200, 0, 100));
+    const bal = Math.round(((rmsR - rmsL) / (rmsR + rmsL + 1e-9)) * 100);
+    const balStr = Math.abs(bal) < 4 ? 'Center' : (bal < 0 ? `${Math.abs(bal)}% L` : `${bal}% R`);
+
+    if ($('#gonioStatsOut')) $('#gonioStatsOut').textContent = `Width ${widthPct}% · ${balStr}`;
+    if ($('#gonioMidFill')) $('#gonioMidFill').style.width = midPct.toFixed(1) + '%';
+    if ($('#gonioSideFill')) $('#gonioSideFill').style.width = sidePct.toFixed(1) + '%';
+    const wEl = $('#gonioPhaseWarn');
+    if (wEl) {
+      if (corr < -0.1) { wEl.textContent = 'Out-of-Phase!'; wEl.className = 'gonio-warn bad'; }
+      else if (corr < 0.25) { wEl.textContent = 'Wide / Diffuse'; wEl.className = 'gonio-warn wide'; }
+      else { wEl.textContent = 'In-Phase'; wEl.className = 'gonio-warn'; }
+    }
+  }
   function drawVuStrip(cv, lVal, rVal, pkL, pkR, withScale) {
     if (!cv || !cv.clientWidth) return;
     const w = cv.clientWidth, h = cv.clientHeight || (withScale ? 34 : 24);
@@ -40833,6 +42495,26 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           }
         }
       }
+      if (typeof TxEd !== 'undefined' && TxEd.chips.length) {
+        if (TxEd.skipCut && !comparing && nowMs - TxEd.lastJumpAt > 120) {
+          for (let i = 0; i < TxEd.chips.length; i++) {
+            const tc = TxEd.chips[i];
+            if (!tc.cut || tc.t1 - tc.t0 < 0.03) continue;
+            if (P.t >= tc.t0 && P.t < tc.t1 - 0.02) {
+              TxEd.lastJumpAt = nowMs;
+              let target = tc.t1;
+              while (i + 1 < TxEd.chips.length && TxEd.chips[i + 1].cut) {
+                i++;
+                target = TxEd.chips[i].t1;
+              }
+              if (target >= dur() - 0.02) { stopPlay(true); }
+              else { seek(target, true); }
+              break;
+            }
+          }
+        }
+        syncTxActivePlayhead(P.t);
+      }
       if (!isLowEndDevice || (nowMs - _lastFxPlayAt >= 32)) {
         _lastFxPlayAt = nowMs;
         fxDirty = true;
@@ -40859,6 +42541,37 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       let targetL = 0, targetR = 0, instPeakDb = -96;
       if (analyser && P.playing) {
         analyser.getByteFrequencyData(analyserBuf);
+        if (DynEQ.enabled && P.liveFx && !P.liveBypass && !comparing && !FXRack.bypass.hpEq && ctx && fxLowNode) {
+          const nyq = (ctx.sampleRate || S.rate || 48000) * 0.5;
+          const bins = analyserBuf.length;
+          const bandFreqs = [120, val('#eqLowMidF') || 320, val('#eqMidF') || 1200, val('#eqPresF') || 3600, 9000];
+          const staticGains = [val('#eqLow') || 0, val('#eqLowMid') || 0, val('#eqMid') || 0, val('#eqPres') || 0, val('#eqHigh') || 0];
+          const nodes = [fxLowNode, fxLowMidNode, fxMidNode, fxPresNode, fxHighNode];
+          const amt = clamp(DynEQ.amountPct / 100, 0, 1);
+          const thr = DynEQ.thresholdDb;
+          const tNow = ctx.currentTime;
+          let maxEx = 0;
+          for (let i = 0; i < 5; i++) {
+            const fc = bandFreqs[i];
+            const bLo = clamp(Math.floor(((fc * 0.68) / nyq) * bins), 0, bins - 1);
+            const bHi = clamp(Math.ceil(((fc * 1.45) / nyq) * bins), bLo, bins - 1);
+            let sum = 0;
+            for (let k = bLo; k <= bHi; k++) sum += analyserBuf[k];
+            const avg = sum / Math.max(1, bHi - bLo + 1);
+            const bandDb = -82 + (avg / 255) * 76;
+            const over = clamp((bandDb - thr) / 18, 0, 1);
+            const prev = DynEQ.liveScale[i] || 0;
+            const nxt = prev + (over > prev ? 0.42 : 0.14) * (over - prev);
+            DynEQ.liveScale[i] = nxt;
+            const effG = staticGains[i] * ((1 - amt) + amt * nxt);
+            DynEQ.liveGains[i] = effG;
+            if (nodes[i] && nodes[i].gain) nodes[i].gain.setTargetAtTime(effG, tNow, 0.02);
+            const ex = Math.abs(effG - staticGains[i] * (1 - amt));
+            if (ex > maxEx) maxEx = ex;
+          }
+          DynEQ.grMaxDb = maxEx;
+          if ($('#eqDynGrOut')) $('#eqDynGrOut').textContent = `Dyn Δ: ${maxEx.toFixed(1)} dB`;
+        }
         const eqCv = $('#eqCanvas');
         const eqAcc = eqCv && eqCv.closest('.acc');
         if (eqCv && eqCv.clientWidth > 0 && (!eqAcc || eqAcc.classList.contains('open'))) drawEqCurve();
@@ -40905,6 +42618,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             const shortAvg = MeterState.shortHist.reduce((a, b) => a + b, 0) / MeterState.shortHist.length;
             if (instPeakDb > MeterState.peakHoldDb) MeterState.peakHoldDb = instPeakDb;
             const corr = (sumLL > 1e-9 && sumRR > 1e-9) ? clamp(sumLR / Math.sqrt(sumLL * sumRR), -1, 1) : 1;
+            MeterState.lastCorr = corr;
             if ($('#mLufsShort')) $('#mLufsShort').textContent = shortAvg > -65 ? shortAvg.toFixed(1) + ' LUFS' : '— LUFS';
             if ($('#mTruePeak')) {
               $('#mTruePeak').textContent = MeterState.peakHoldDb > -90 ? MeterState.peakHoldDb.toFixed(1) + ' dBTP' : '-∞ dBTP';
@@ -40949,6 +42663,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           const showPk = P.playing && VuState.db > -60;
           $('#meterStereoPeak').textContent = showPk ? `${VuState.db.toFixed(1)} dBFS` : '-∞ dBFS';
         }
+        drawGoniometer(timeBufL, timeBufR, MeterState.lastCorr ?? 1, !!(P.playing && timeBufL && timeBufR));
       }
     }
     render(false);
@@ -41152,6 +42867,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   else init();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67d5a0f4813a5c2',t:'MTc5NjkxNzI2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67d5a0f4813a5c2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a683fac79db17e81',t:'MTc5Njk4Njc2Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a683fac79db17e81',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
