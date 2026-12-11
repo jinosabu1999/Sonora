@@ -2031,6 +2031,62 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 .rec-anchor-chip[aria-pressed="true"] {
   background: rgba(48, 209, 88, .18); border-color: rgba(48, 209, 88, .55); color: #dcffe6;
 }
+.rec-mic-deck {
+  display: flex; flex-direction: column; gap: 8px; padding: 11px 12px;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(48, 209, 88, .08), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02));
+  border: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.rec-mic-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.rec-mic-title {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: var(--txt-3);
+}
+.rec-mic-head-r { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.rec-mic-kind {
+  font: 620 10.5px/1.15 ui-monospace, monospace; color: #c7ffd7;
+  padding: 3px 9px; border-radius: var(--r-pill);
+  background: rgba(48, 209, 88, .14); border: 1px solid rgba(48, 209, 88, .36);
+  max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rec-source-chips {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+}
+.rec-source-chips::-webkit-scrollbar { display: none; }
+.rec-mic-chip {
+  flex: none; display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 11px; border-radius: var(--r-pill);
+  font-size: 11.5px; font-weight: 600; color: var(--txt-2);
+  background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .11);
+  max-width: 195px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background var(--fast), border-color var(--fast), color var(--fast), transform var(--fast);
+}
+.rec-mic-chip:hover { color: var(--txt); background: rgba(255, 255, 255, .09); }
+.rec-mic-chip:active { transform: scale(.96); }
+.rec-mic-chip[aria-pressed="true"] {
+  background: linear-gradient(180deg, rgba(48, 209, 88, .24), rgba(100, 210, 255, .16));
+  border-color: rgba(48, 209, 88, .56); color: #eafff0;
+  box-shadow: 0 4px 12px -6px rgba(48, 209, 88, .55);
+}
+.rec-mic-select-row { display: flex; align-items: center; gap: 7px; }
+.rec-mic-select-row select { flex: 1; min-width: 0; height: 34px; font-size: 12px; }
+.rec-cue-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .65px; color: var(--txt-3);
+}
+.rec-cue-head b {
+  font: 620 10.5px/1.15 ui-monospace, monospace; text-transform: none; letter-spacing: 0;
+  color: #c7ffd7; padding: 2px 8px; border-radius: var(--r-pill);
+  background: rgba(48, 209, 88, .12); border: 1px solid rgba(48, 209, 88, .32);
+}
+.rec-cue-head b.is-mix {
+  color: #ffe3ad; background: rgba(255, 159, 10, .14); border-color: rgba(255, 159, 10, .38);
+}
 .rec-stage {
   position: relative; height: 156px; border-radius: 22px; overflow: hidden;
   background:
@@ -3706,12 +3762,12 @@ body.midi-learn-active [data-midi-target].midi-armed {
       <div class="rec-punch-deck" id="recPunchDeck" hidden>
         <div class="rec-punch-top">
           <span>Pre-Roll &amp; Auto-Punch</span>
-          <b id="recPunchInfo">Pre-roll 2s → Punch In</b>
+          <b id="recPunchInfo">Direct start → Punch In</b>
         </div>
         <div class="rec-preroll-pills" id="recPreRollPills" role="group" aria-label="Pre-roll duration">
-          <button type="button" data-preroll="off" aria-pressed="false">Off</button>
+          <button type="button" data-preroll="off" aria-pressed="true">Off</button>
           <button type="button" data-preroll="1s" aria-pressed="false">1s</button>
-          <button type="button" data-preroll="2s" aria-pressed="true">2s</button>
+          <button type="button" data-preroll="2s" aria-pressed="false">2s</button>
           <button type="button" data-preroll="4s" aria-pressed="false">4s</button>
           <button type="button" data-preroll="1bar" aria-pressed="false">1 Bar</button>
         </div>
@@ -3719,6 +3775,20 @@ body.midi-learn-active [data-midi-target].midi-armed {
           <button type="button" class="btn sm" id="recAutoPunchBtn" aria-pressed="false" title="Automatically punch in at Selection IN and stop at Selection OUT">Auto-Punch [IN→OUT]</button>
           <button type="button" class="btn sm on" id="recPreClickBtn" aria-pressed="true" title="Play metronome click cue during Pre-Roll">Pre-Roll Click</button>
         </div>
+      </div>
+    </div>
+
+    <div class="rec-mic-deck" id="recMicDeck">
+      <div class="rec-mic-head">
+        <span class="rec-mic-title">Voice Input · Mic / Bluetooth / Wired</span>
+        <div class="rec-mic-head-r">
+          <span class="rec-mic-kind" id="recMicKindBadge">Device Mic</span>
+          <button type="button" class="btn sm" id="recRefreshMicBtn" title="Scan for Bluetooth or wired headset microphones" style="min-height:24px;padding:0 8px;font-size:10.5px">↻ Scan</button>
+        </div>
+      </div>
+      <div class="rec-source-chips" id="recSourceChips" role="group" aria-label="Quick select microphone input"></div>
+      <div class="rec-mic-select-row">
+        <select id="recDevice" aria-label="Select microphone: Device, Bluetooth, or Wired Headset"><option value="">Default microphone (Device / Active)</option></select>
       </div>
     </div>
 
@@ -3787,17 +3857,26 @@ body.midi-learn-active [data-midi-target].midi-armed {
     </div>
 
     <div class="rec-cue-deck">
+      <div class="rec-cue-head">
+        <span>Capture &amp; Monitoring</span>
+        <b id="recCaptureModeOut">🎙 Voice Only</b>
+      </div>
       <div class="rec-cue-toggles">
-        <button type="button" class="rec-cue-btn" id="recBackingBtn" aria-pressed="false" hidden>
-          <div><b>Hear Track 1</b><span>Backing overdub</span></div>
-          <span class="rec-cue-dot"></span>
-        </button>
         <button type="button" class="rec-cue-btn" id="recMonBtn" aria-pressed="false">
           <div><b>Mic Monitor</b><span>Headphones only</span></div>
           <span class="rec-cue-dot"></span>
         </button>
+        <button type="button" class="rec-cue-btn" id="recBackingBtn" aria-pressed="false" hidden>
+          <div><b>Hear Track 1</b><span>Optional cue</span></div>
+          <span class="rec-cue-dot"></span>
+        </button>
+        <button type="button" class="rec-cue-btn" id="recMixTrackBtn" aria-pressed="false" hidden title="Optional: include Track 1 audio mixed into your recording">
+          <div><b>Mix Track Audio</b><span>Optional: record track</span></div>
+          <span class="rec-cue-dot"></span>
+        </button>
       </div>
       <input type="checkbox" id="recOverdub" hidden aria-hidden="true">
+      <input type="checkbox" id="recMixTrack" hidden aria-hidden="true">
       <input type="checkbox" id="recMonitor" hidden aria-hidden="true">
     </div>
 
@@ -3829,9 +3908,6 @@ body.midi-learn-active [data-midi-target].midi-armed {
               <option value="singing">Vocal / instrument (hi-fi)</option>
               <option value="raw">Raw studio (unprocessed)</option>
             </select>
-          </div>
-          <div class="field"><label for="recDevice">Audio input / USB interface</label>
-            <select id="recDevice"><option value="">Default microphone</option></select>
           </div>
           <div class="field"><label for="recChanMode">Interface channel routing</label>
             <select id="recChanMode">
@@ -38923,7 +38999,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   let recAnalyser = null, recSourceNode = null, recGainNode = null, recMonNode = null, recScriptNode = null, recMuteSink = null;
   let recPcmChunks = [], recPcmChunksR = [], recPcmLen = 0, recPcmStereo = false, recRate = 48000;
   let recRaf = 0, recBuf = null, recHistory = [], recClipped = false;
-  let recDecoded = null, recPreviewUrl = '', recTakes = [], recActiveTake = -1, recUseCountdown = false, recCounting = false, recOverdubActive = false, recOverdubStartSec = 0;
+  let recDecoded = null, recPreviewUrl = '', recTakes = [], recActiveTake = -1, recUseCountdown = false, recCounting = false, recOverdubActive = false, recOverdubStartSec = 0, recMixCaptured = false;
   let recordingPending = false;
   let recPadEvents = [], recSpeechMarkers = [], recSpeechInst = null;
   const Soundboard = [
@@ -39041,6 +39117,20 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     recSourceNode = recGainNode = recMonNode = recScriptNode = recMuteSink = null;
     if (recStream) { recStream.getTracks().forEach((t) => t.stop()); recStream = null; }
   }
+  function classifyAudioInput(label) {
+    const s = (label || '').toLowerCase();
+    if (!s || s === 'default' || /^default\b/.test(s)) return { kind: 'Device Mic', icon: '📱', short: (label || 'Device Mic').replace(/^default\s*-\s*/i, '').slice(0, 22) || 'Device Mic' };
+    if (/bluetooth|airpods|buds|hands-free|hfp|a2dp|headset.*bt|wf-|wh-|beats|bose|jbl|sony|oneplus|realme|boat/.test(s)) {
+      return { kind: 'Bluetooth', icon: '🎧', short: label.replace(/\s*\([^)]*hands-free[^)]*\)/i, '').slice(0, 22) };
+    }
+    if (/headset|headphone|earphone|earpiece|wired|3\.5|jack|aux|external|line/.test(s)) {
+      return { kind: 'Wired Headset', icon: '🔌', short: label.slice(0, 22) };
+    }
+    if (/usb|scarlett|focusrite|rode|shure|yeti|blue |interface|podcast|condenser/.test(s)) {
+      return { kind: 'USB / Studio', icon: '🎛️', short: label.slice(0, 22) };
+    }
+    return { kind: 'Device Mic', icon: '📱', short: label.slice(0, 22) };
+  }
   async function refreshMicDevices() {
     const sel = $('#recDevice');
     if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
@@ -39049,14 +39139,45 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const devs = allDevs.filter((d) => d.kind === 'audioinput');
       if (sel) {
         const cur = sel.value;
-        sel.innerHTML = '<option value="">Default microphone</option>';
+        sel.innerHTML = '<option value="">Default microphone (Device / Active)</option>';
         devs.forEach((d, idx) => {
+          const info = classifyAudioInput(d.label);
           const opt = document.createElement('option');
           opt.value = d.deviceId;
-          opt.textContent = d.label || `Audio Input ${idx + 1}`;
+          opt.textContent = d.label ? `${info.icon} ${d.label}` : `📱 Audio Input ${idx + 1}`;
           sel.appendChild(opt);
         });
         if (cur && [...sel.options].some((o) => o.value === cur)) sel.value = cur;
+      }
+      const chipsHost = $('#recSourceChips');
+      if (chipsHost) {
+        chipsHost.innerHTML = '';
+        const curVal = sel ? sel.value : '';
+        const addChip = (devId, labelText, active) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'rec-mic-chip';
+          b.setAttribute('aria-pressed', String(!!active));
+          b.textContent = labelText;
+          b.title = labelText;
+          b.addEventListener('click', async () => {
+            if ($('#recDevice')) $('#recDevice').value = devId;
+            if (!recActive) {
+              const ok = await armMicMonitor();
+              if (ok) toast(`Mic ready: ${labelText}`, 'ok', 1800);
+            }
+            syncRecUI();
+            haptic(6);
+          });
+          chipsHost.appendChild(b);
+        };
+        addChip('', '📱 Default Mic', !curVal);
+        devs.forEach((d, idx) => {
+          if (d.deviceId === 'default') return;
+          const info = classifyAudioInput(d.label);
+          const lbl = d.label ? `${info.icon} ${info.short}` : `🎙 Input ${idx + 1}`;
+          addChip(d.deviceId, lbl, curVal === d.deviceId);
+        });
       }
       if ($('#prefInDevice')) {
         const pIn = $('#prefInDevice');
@@ -39088,13 +39209,20 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
   function updateRecIoSummary() {
     const pill = $('#recIoSummary');
-    if (!pill) return;
     const chNames = { auto: 'Auto / Mono', ch1: 'Input 1 (L)', ch2: 'Input 2 (R)', stereo: 'Stereo 1–2' };
     const mode = ($('#recChanMode') && $('#recChanMode').value) || 'auto';
+    const liveTrack = recStream && recStream.getAudioTracks && recStream.getAudioTracks()[0];
     const sel = $('#recDevice');
-    const devLabel = (sel && sel.selectedOptions && sel.selectedOptions[0]) ? sel.selectedOptions[0].textContent : 'Default';
+    const selLabel = (sel && sel.selectedOptions && sel.selectedOptions[0]) ? sel.selectedOptions[0].textContent : 'Default';
+    const rawLabel = (liveTrack && liveTrack.label) || selLabel;
+    const info = classifyAudioInput(rawLabel);
+    if ($('#recMicKindBadge')) {
+      $('#recMicKindBadge').textContent = `${info.icon} ${info.kind}`;
+      $('#recMicKindBadge').title = rawLabel;
+    }
+    if (!pill) return;
     const srTxt = ctx ? (Math.round(ctx.sampleRate / 100) / 10) + ' kHz' : '48 kHz';
-    pill.textContent = `${chNames[mode] || mode} · ${devLabel.slice(0, 22)} · ${srTxt}`;
+    pill.textContent = `${chNames[mode] || mode} · ${info.short} · ${srTxt}`;
   }
   async function applyAudioOutputDevice(deviceId) {
     Prefs.outDeviceId = deviceId || '';
@@ -39118,7 +39246,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (ctx && recGainNode) recGainNode.gain.setTargetAtTime(Math.pow(10, db / 20), ctx.currentTime, 0.015);
     if (ctx && recMonNode) recMonNode.gain.setTargetAtTime($('#recMonitor') && $('#recMonitor').checked ? 1 : 0, ctx.currentTime, 0.015);
   }
-  const RecAnchor = { mode: 'playhead', markerIdx: -1, sec: 0, endSec: null, label: 'Playhead', usePreRoll: true, preRollMode: '2s', autoPunchOut: false, preClick: true, inPreRoll: false, abortPreRoll: false, backingUserOff: false };
+  const RecAnchor = { mode: 'playhead', markerIdx: -1, sec: 0, endSec: null, label: 'Playhead', usePreRoll: false, preRollMode: 'off', autoPunchOut: false, preClick: true, inPreRoll: false, abortPreRoll: false, backingUserOff: true };
   function getRecPreRollSec() {
     if (!RecAnchor.usePreRoll || RecAnchor.preRollMode === 'off') return 0;
     if (RecAnchor.preRollMode === '1s') return 1.0;
@@ -39407,15 +39535,25 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const audioCfg = {
       echoCancellation: clean || podcast,
       noiseSuppression: clean || podcast,
-      autoGainControl: clean,
-      channelCount: isExtChan ? 2 : { ideal: 2 }
+      autoGainControl: clean
     };
+    if (isExtChan) audioCfg.channelCount = 2;
     if (devId) audioCfg.deviceId = { exact: devId };
     try {
       try {
         recStream = await navigator.mediaDevices.getUserMedia({ audio: audioCfg });
       } catch (cfgErr) {
-        recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (devId) {
+          try {
+            recStream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: devId } } });
+          } catch (devErr) {
+            recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            if ($('#recDevice')) $('#recDevice').value = '';
+            toast('Selected headset/mic unavailable — using device default mic', 'info', 2600);
+          }
+        } else {
+          recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
       }
       await refreshMicDevices();
       const c = AC();
@@ -39503,10 +39641,21 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     resolveRecAnchor();
     syncRecPresetHud();
     const isOverdubOn = !!(hasAudio && $('#recOverdub') && $('#recOverdub').checked);
+    const isMixTrackOn = !!(hasAudio && curDest !== 'new' && $('#recMixTrack') && $('#recMixTrack').checked);
     const isMonOn = !!($('#recMonitor') && $('#recMonitor').checked);
     if ($('#recBackingBtn')) {
       $('#recBackingBtn').hidden = !hasAudio || curDest === 'new';
-      $('#recBackingBtn').setAttribute('aria-pressed', String(isOverdubOn));
+      $('#recBackingBtn').setAttribute('aria-pressed', String(isOverdubOn || isMixTrackOn));
+    }
+    if ($('#recMixTrackBtn')) {
+      $('#recMixTrackBtn').hidden = !hasAudio || curDest === 'new';
+      $('#recMixTrackBtn').setAttribute('aria-pressed', String(isMixTrackOn));
+    }
+    if ($('#recCaptureModeOut')) {
+      $('#recCaptureModeOut').textContent = isMixTrackOn
+        ? '🎵 Voice + Track Mix'
+        : (isOverdubOn ? '🎧 Voice + Track Cue' : '🎙 Voice Only');
+      $('#recCaptureModeOut').classList.toggle('is-mix', isMixTrackOn);
     }
     if ($('#recMonBtn')) $('#recMonBtn').setAttribute('aria-pressed', String(isMonOn));
     if ($('#recPreRollBtn')) {
@@ -39549,14 +39698,18 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     if ($('#recHint')) {
       $('#recHint').textContent = isRec
-        ? (RecAnchor.mode === 'selection' && RecAnchor.endSec ? `Recording punch (${fmtTime(RecAnchor.sec, true)} → ${fmtTime(RecAnchor.endSec, true)})` : 'Recording live — tap the red square when finished')
+        ? (RecAnchor.mode === 'selection' && RecAnchor.endSec ? `Recording punch (${fmtTime(RecAnchor.sec, true)} → ${fmtTime(RecAnchor.endSec, true)})` : (isMixTrackOn ? 'Recording voice + track mix — tap red square to stop' : 'Recording voice only — tap red square when finished'))
         : isPaused
           ? 'Recording paused — tap Resume or Stop'
           : (recDecoded
               ? 'Preview take below — ready to place on timeline'
               : (hasAudio && curDest !== 'new'
-                  ? `Ready to record ${curDest === 'stem' ? 'Stem T3' : curDest === 'insert' ? 'Insert T1' : 'New Track Layer'} @ ${RecAnchor.label} (${fmtTime(RecAnchor.sec, true)})`
-                  : 'Tap record to start · stops straight into review'));
+                  ? (isMixTrackOn
+                      ? `Voice + Track Mix armed (${curDest === 'stem' ? 'Stem T3' : curDest === 'insert' ? 'Insert T1' : 'New Track'}) @ ${fmtTime(RecAnchor.sec, true)}`
+                      : (isOverdubOn
+                          ? `Voice mic + Track 1 cue @ ${RecAnchor.label} (${fmtTime(RecAnchor.sec, true)})`
+                          : `Solo voice mic ready → ${curDest === 'stem' ? 'Stem T3' : curDest === 'insert' ? 'Insert T1' : 'New Track'} (Track 1 stays silent)`))
+                  : 'Solo voice mic ready · pick Device, Bluetooth, or Wired Headset above'));
     }
     if ($('#recApplyBtn')) {
       if (!hasAudio || curDest === 'new') {
@@ -39606,7 +39759,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           RecAnchor.markerIdx = -1;
         }
       }
-      if ($('#recOverdub') && !RecAnchor.backingUserOff) $('#recOverdub').checked = true;
     } else {
       if ($('#recDest')) $('#recDest').value = (opts && opts.dest === 'new') ? 'new' : 'layer';
       RecAnchor.mode = 'playhead'; RecAnchor.markerIdx = -1;
@@ -39678,10 +39830,41 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       } catch (e) {}
     }
     if (!decData || !decData[0].length) {
+      recMixCaptured = false;
       toast('No audio captured. Check microphone permissions.', 'err', 3200);
       return;
     }
-    const wasOverdub = hasAudio && $('#recOverdub') && $('#recOverdub').checked;
+    const wasOverdub = hasAudio && (($('#recOverdub') && $('#recOverdub').checked) || recMixCaptured);
+    if (recMixCaptured && hasAudio && S.data && S.data[0]) {
+      try {
+        const takeDur = decData[0].length / decRate;
+        const sA = clamp(Math.round(recOverdubStartSec * S.rate), 0, S.data[0].length);
+        const sB = clamp(Math.round((recOverdubStartSec + takeDur) * S.rate), sA, S.data[0].length);
+        if (sB > sA) {
+          let trkSeg = typeof renderMixedRange === 'function'
+            ? renderMixedRange(sA, sB)
+            : S.data.map((ch) => ch.slice(sA, sB));
+          if (S.rate !== decRate) {
+            trkSeg = await runTask({ act: 'resample', data: cloneData(trkSeg), rate: S.rate, to: decRate });
+          }
+          if (trkSeg.length > 1 && decData.length === 1) {
+            decData = [Float32Array.from(decData[0]), Float32Array.from(decData[0])];
+          }
+          const nMix = Math.min(decData[0].length, trkSeg[0].length);
+          for (let c = 0; c < decData.length; c++) {
+            const dst = decData[c];
+            const src = trkSeg[Math.min(c, trkSeg.length - 1)];
+            for (let i = 0; i < nMix; i++) {
+              const v = dst[i] + src[i];
+              dst[i] = Math.abs(v) > 0.98 ? Math.tanh(v) : v;
+            }
+          }
+        }
+      } catch (mixErr) {
+        console.warn('Track mix blend skipped:', mixErr);
+      }
+    }
+    recMixCaptured = false;
     const wavBytes = D.encodeWav(decData, decRate, 16, null);
     const wavBlob = new Blob([wavBytes], { type: 'audio/wav' });
     const url = URL.createObjectURL(wavBlob);
@@ -39716,8 +39899,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const c = AC();
       if (c.state === 'suspended') await c.resume().catch(() => {});
       resolveRecAnchor();
-      const destNow = ($('#recDest') && $('#recDest').value) || 'new';
-      const wantOverdub = hasAudio && destNow !== 'new' && $('#recOverdub') && $('#recOverdub').checked;
+      const destNow = ($('#recDest') && $('#recDest').value) || 'layer';
+      const wantTrackMix = !!(hasAudio && destNow !== 'new' && $('#recMixTrack') && $('#recMixTrack').checked);
+      const wantOverdub = !!(hasAudio && destNow !== 'new' && (($('#recOverdub') && $('#recOverdub').checked) || wantTrackMix));
+      recMixCaptured = wantTrackMix;
       const [sa, sb] = hasAudio ? selRange() : [0, 0];
       const hasSelWindow = hasAudio && (sb - sa > 64) && !(sa <= 0 && sb >= S.data[0].length - 1);
       const punchActive = !!(hasAudio && destNow !== 'new' && RecAnchor.autoPunchOut && hasSelWindow);
@@ -42086,11 +42271,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         if (!b || b.disabled) return;
         const k = b.dataset.rdest;
         if ($('#recDest')) $('#recDest').value = k;
-        if (k === 'layer' || k === 'stem') {
-          if ($('#recOverdub') && !RecAnchor.backingUserOff) $('#recOverdub').checked = true;
-        }
         renderRecAnchorBar();
         syncRecUI();
+        haptic(6);
+      });
+    }
+    if ($('#recRefreshMicBtn')) {
+      $('#recRefreshMicBtn').addEventListener('click', async () => {
+        await refreshMicDevices();
+        if (!recActive) await armMicMonitor();
+        syncRecUI();
+        toast('Audio inputs refreshed — ready for Device, Bluetooth & Wired mics', 'ok', 2000);
         haptic(6);
       });
     }
@@ -42114,6 +42305,19 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         if (!$('#recOverdub')) return;
         $('#recOverdub').checked = !$('#recOverdub').checked;
         RecAnchor.backingUserOff = !$('#recOverdub').checked;
+        if (!$('#recOverdub').checked && $('#recMixTrack')) $('#recMixTrack').checked = false;
+        syncRecUI();
+        haptic(6);
+      });
+    }
+    if ($('#recMixTrackBtn')) {
+      $('#recMixTrackBtn').addEventListener('click', () => {
+        if (!$('#recMixTrack')) return;
+        $('#recMixTrack').checked = !$('#recMixTrack').checked;
+        if ($('#recMixTrack').checked && $('#recOverdub')) {
+          $('#recOverdub').checked = true;
+          RecAnchor.backingUserOff = false;
+        }
         syncRecUI();
         haptic(6);
       });
@@ -42131,10 +42335,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       $('#btnRecTrimSil').addEventListener('click', () => { trimSelectedTakeSilence(); haptic(6); });
     }
     $('#recProfile').addEventListener('change', () => { syncRecPresetHud(); if (!recActive) armMicMonitor(); });
-    $('#recDevice').addEventListener('change', () => { updateRecIoSummary(); if (!recActive) armMicMonitor(); });
+    $('#recDevice').addEventListener('change', async () => {
+      updateRecIoSummary();
+      if (!recActive) await armMicMonitor();
+      syncRecUI();
+    });
     if ($('#recChanMode')) $('#recChanMode').addEventListener('change', () => { updateRecIoSummary(); if (!recActive) armMicMonitor(); });
     if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
-      navigator.mediaDevices.addEventListener('devicechange', () => refreshMicDevices());
+      navigator.mediaDevices.addEventListener('devicechange', async () => {
+        await refreshMicDevices();
+        if (!recActive && panelNode && panelNode.id === 'recordPanel') await armMicMonitor();
+      });
     }
     $('#recGain').addEventListener('input', syncRecGainMonitor);
     $('#recMonitor').addEventListener('change', () => { syncRecGainMonitor(); syncRecUI(); });
@@ -43604,6 +43815,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   else init();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6844f7a1a6aa5c2',t:'MTc5Njk5MDIzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6844f7a1a6aa5c2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
