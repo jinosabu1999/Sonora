@@ -616,7 +616,7 @@ body.is-playing .stage-deck {
   --rq-accent-rim: rgba(191, 90, 242, .42);
 }
 .rq-head {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;
+  display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; min-width: 0;
 }
 .rq-dot {
   width: 8px; height: 8px; border-radius: 50%; flex: none;
@@ -629,21 +629,31 @@ body.is-playing .stage-deck {
   padding: 4px 10px; border-radius: 99px;
   background: var(--rq-accent-soft);
   border: 1px solid var(--rq-accent-rim);
-  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.rq-head .spacer { flex: 1; }
 .rq-bounce {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 30px; padding: 0 13px; border-radius: 99px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: -.01em;
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  height: 28px; padding: 0 12px; border-radius: 99px;
+  font-size: 11px; font-weight: 700; letter-spacing: -.01em;
   color: #05111a;
   background: linear-gradient(135deg, #7ce2ff 0%, #30d158 100%);
   border: 1px solid rgba(255, 255, 255, .45);
   box-shadow: 0 4px 14px rgba(100, 210, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .6);
-  cursor: pointer; transition: transform .12s ease, filter .15s ease;
+  cursor: pointer; white-space: nowrap; transition: transform .12s ease, filter .15s ease;
 }
 .rq-bounce:hover { filter: brightness(1.07); }
 .rq-bounce:active { transform: scale(.97); }
+.rq-close {
+  flex: none; display: grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  font-size: 15px; line-height: 1; font-weight: 600;
+  color: var(--txt-2);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .14);
+  cursor: pointer; transition: background .14s ease, color .14s ease, transform .12s ease;
+}
+.rq-close:hover { background: rgba(255, 255, 255, .16); color: #ffffff; }
+.rq-close:active { transform: scale(.92); }
 .rq-actions {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
 }
@@ -681,6 +691,90 @@ body.is-playing .stage-deck {
   color: #ffffff;
 }
 .rq-actions .rq-btn[hidden] { display: none; }
+
+.wave-stage {
+  display: flex; align-items: stretch; gap: 4px; width: 100%; min-width: 0;
+}
+.wave-stage .wave-wrap {
+  flex: 1; min-width: 0;
+}
+.wave-track-rail {
+  position: relative; flex: none; width: 32px;
+  border-radius: 14px;
+  background: rgba(11, 14, 22, .9);
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+}
+.wave-track-rail[hidden] { display: none; }
+.wt-ruler-cap {
+  position: absolute; left: 0; right: 0; top: 0; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  color: rgba(255, 255, 255, .4);
+}
+.wt-pod {
+  position: absolute; left: 2px; right: 2px;
+  --wt-col: #64d2ff; --wt-soft: rgba(100, 210, 255, .15); --wt-rim: rgba(100, 210, 255, .36);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 3px 1px; border-radius: 9px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02));
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: inset 2px 0 0 var(--wt-col);
+  transition: opacity .15s ease, border-color .15s ease, background .15s ease;
+  overflow: hidden;
+}
+.wt-pod[data-track="t2"] { --wt-col: #30d158; --wt-soft: rgba(48, 209, 88, .16); --wt-rim: rgba(48, 209, 88, .4); }
+.wt-pod[data-track="t3"] { --wt-col: #bf5af2; --wt-soft: rgba(191, 90, 242, .16); --wt-rim: rgba(191, 90, 242, .42); }
+.wt-pod.is-active { border-color: var(--wt-rim); background: linear-gradient(180deg, var(--wt-soft), rgba(255, 255, 255, .03)); }
+.wt-pod.is-muted { opacity: .54; box-shadow: inset 2px 0 0 rgba(255, 255, 255, .22); }
+.wt-tag {
+  font: 700 8px/1 ui-monospace, monospace; letter-spacing: .02em;
+  color: var(--wt-col); background: none; border: none; padding: 1px 2px; cursor: pointer;
+}
+.wt-pod.is-muted .wt-tag { color: var(--txt-3); text-decoration: line-through; }
+.wt-btn-grp {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%;
+}
+.wt-pod.is-compact .wt-btn-grp {
+  gap: 2px;
+}
+.wt-eye, .wt-del {
+  display: grid; place-items: center;
+  width: 24px; height: 20px; padding: 0; border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .06);
+  color: #e6eefb; cursor: pointer;
+  transition: background .12s ease, border-color .12s ease, transform .1s ease, color .12s ease;
+}
+.wt-pod.is-compact .wt-eye, .wt-pod.is-compact .wt-del {
+  width: 24px; height: 15px; border-radius: 5px;
+}
+.wt-eye[aria-pressed="true"] {
+  background: var(--wt-soft);
+  border-color: var(--wt-rim);
+  color: var(--wt-col);
+}
+.wt-eye[aria-pressed="false"] {
+  background: rgba(255, 214, 10, .1);
+  border-color: rgba(255, 214, 10, .35);
+  color: #ffd60a;
+}
+.wt-del {
+  background: rgba(255, 69, 58, .18);
+  border-color: rgba(255, 69, 58, .5);
+  color: #ffb4ae;
+}
+.wt-del:hover { background: rgba(255, 69, 58, .35); color: #ffffff; }
+.wt-eye:active, .wt-del:active { transform: scale(.9); }
+@media (min-width: 760px) {
+  .wave-stage { gap: 6px; }
+  .wave-track-rail { width: 40px; }
+  .wt-eye, .wt-del { width: 30px; height: 22px; }
+  .wt-pod.is-compact .wt-eye, .wt-pod.is-compact .wt-del { width: 30px; height: 16px; }
+  .wt-tag { font-size: 9px; }
+}
 
 .wave-wrap {
   position: relative; min-width: 0; border-radius: 16px; overflow: hidden;
@@ -3243,18 +3337,21 @@ body.midi-learn-active [data-midi-target].midi-armed {
           <button type="button" class="btn sm ghost" id="btnSpecDone">Done</button>
         </div>
 
-        <div class="wave-wrap" id="waveWrap">
-          <canvas id="wave" aria-label="Audio waveform"></canvas>
-          <div class="sel-pill" id="selActionPill" hidden role="toolbar" aria-label="Selection quick actions">
-            <span class="sel-pill-dur" id="selPillDur">0.00s</span>
-            <button type="button" id="spLoop" title="Loop selection">Loop</button>
-            <button type="button" id="spDel" class="is-cut" title="Delete selection with Auto-Crossfade">Cut</button>
-            <button type="button" id="spTrim" title="Keep only selection">Keep</button>
-            <button type="button" id="spDenoise" title="Denoise selection (auto noise floor)">Denoise</button>
-            <button type="button" id="spExport" class="is-save" title="Save selected clip">Save</button>
-            <button type="button" class="sel-pill-x" id="spClose" title="Hide quick bar" aria-label="Dismiss">×</button>
+        <div class="wave-stage" id="waveStage">
+          <div class="wave-wrap" id="waveWrap">
+            <canvas id="wave" aria-label="Audio waveform"></canvas>
+            <div class="sel-pill" id="selActionPill" hidden role="toolbar" aria-label="Selection quick actions">
+              <span class="sel-pill-dur" id="selPillDur">0.00s</span>
+              <button type="button" id="spLoop" title="Loop selection">Loop</button>
+              <button type="button" id="spDel" class="is-cut" title="Delete selection with Auto-Crossfade">Cut</button>
+              <button type="button" id="spTrim" title="Keep only selection">Keep</button>
+              <button type="button" id="spDenoise" title="Denoise selection (auto noise floor)">Denoise</button>
+              <button type="button" id="spExport" class="is-save" title="Save selected clip">Save</button>
+              <button type="button" class="sel-pill-x" id="spClose" title="Hide quick bar" aria-label="Dismiss">×</button>
+            </div>
+            <div class="busy" id="busy"><div class="box"><div class="sl-bars"><i></i><i></i><i></i><i></i><i></i></div><p id="busyTxt">Processing…</p><button type="button" class="sl-cancel-btn" id="btnBusyCancel" hidden>Cancel</button></div></div>
           </div>
-          <div class="busy" id="busy"><div class="box"><div class="sl-bars"><i></i><i></i><i></i><i></i><i></i></div><p id="busyTxt">Processing…</p><button type="button" class="sl-cancel-btn" id="btnBusyCancel" hidden>Cancel</button></div></div>
+          <aside class="wave-track-rail" id="waveTrackRail" hidden aria-label="Track visibility and delete controls"></aside>
         </div>
 
         <div class="wave-meta-bar">
@@ -3275,8 +3372,8 @@ body.midi-learn-active [data-midi-target].midi-armed {
           <div class="rq-head">
             <span class="rq-dot" aria-hidden="true"></span>
             <span class="rq-tag" id="rqLabel">T1 Clips</span>
-            <div class="spacer"></div>
             <button type="button" class="rq-bounce" id="btnRqBounce" title="Bounce multitrack clips into a single mixdown">Bounce Mix</button>
+            <button type="button" class="rq-close" id="btnRqClose" title="Close clip inspector" aria-label="Close">×</button>
           </div>
           <div class="rq-actions">
             <button type="button" class="rq-btn" id="btnT1ClipEdit" aria-pressed="false" title="Drag clip bodies directly on the timeline">Arrange Clips</button>
@@ -27308,6 +27405,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     if (Stems.clips.length) ClipSel.track = 't3';
     else if (Layer.active) ClipSel.track = 't2';
+    rqDismissed = false;
     syncMixNodes();
     renderLayersUI();
     renderStemList();
@@ -28491,7 +28589,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const rulerH = 22, top = rulerH + 2, h = Math.max(40, canvasH - top - 6);
     const hasT2 = !!(Layer.active && (Layer.data || (Layer.clips && Layer.clips.length)));
     const hasT3 = !!(Stems.clips.length);
-    const t3H = hasT3 ? clamp(Math.round(h * 0.20), 34, 48) : 0;
+    const t3H = hasT3 ? clamp(Math.round(h * 0.22), 42, 54) : 0;
     const t3Gap = hasT3 ? 4 : 0;
     const t2H = hasT2 ? clamp(Math.round(h * (hasT3 ? 0.27 : 0.34)), 48, 86) : 0;
     const t2Gap = hasT2 ? 4 : 0;
@@ -28537,6 +28635,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const xb = clamp(tToX(b / S.rate), -2, canvasW + 2);
 
     // Track 1 (Main) lane in Wave, L·R, Spec, or Mix mode
+    c.save();
+    if (MainMix.mute) c.globalAlpha = 0.28;
     if (P.waveMode === 'spec' || P.waveMode === 'mix') {
       if (!S.specCanvas) {
         c.fillStyle = 'rgba(255,255,255,.55)';
@@ -28648,9 +28748,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       c.beginPath(); c.moveTo(0, top + lh + gap / 2); c.lineTo(canvasW, top + lh + gap / 2); c.stroke();
       drawWaveLane(c, computePeaks(1), top + lh + gap, lh, xa, xb, 'R', false);
     } else {
-      const t1Lbl = (hasT2 || hasT3) ? (S.data.length > 1 ? 'T1 · Main' : 'T1') : (S.data.length > 1 ? 'L+R' : '');
-      drawWaveLane(c, computePeaks(0), top, mainH, xa, xb, t1Lbl, false);
+      const muteSuffix = MainMix.mute ? ' · EYE OFF' : '';
+      const t1Lbl = ((hasT2 || hasT3) ? (S.data.length > 1 ? 'T1 · Main' : 'T1') : (S.data.length > 1 ? 'L+R' : (MainMix.mute ? 'T1' : ''))) + muteSuffix;
+      drawWaveLane(c, computePeaks(0), top, mainH, xa, xb, t1Lbl.trim(), false);
     }
+    c.restore();
 
     // Track 2 Bed / Multi-Clip Lane (cleanly separated below T1 across ALL display modes)
     if (hasT2) {
@@ -29825,63 +29927,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       c.textAlign = 'left';
     }
 
-    // Per-track Delete controls directly on the Spectrogram / Waveform timeline lanes
+    // Per-clip quick remove only for extra clips when multiple clips exist in a lane; lane-level Eye + Delete controls live in #waveTrackRail
     laneDelHits = [];
-    const drawLaneDelPill = (x, y, label, meta) => {
-      c.save();
-      c.font = '700 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
-      const txtW = c.measureText(label).width;
-      const pw = Math.round(txtW + 16), ph = 18;
-      const px0 = clamp(x, 6, Math.max(6, canvasW - pw - 6));
-      const py0 = clamp(y, 4, Math.max(4, canvasH - ph - 4));
-      c.fillStyle = 'rgba(28, 12, 16, .88)';
-      c.strokeStyle = 'rgba(255, 69, 58, .78)';
-      c.lineWidth = 1.1;
-      roundRect(c, px0, py0, pw, ph, 9); c.fill(); c.stroke();
-      c.fillStyle = '#ffb4ae';
-      c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(label, px0 + pw * 0.5, py0 + ph * 0.5 + 0.3);
-      c.restore();
-      laneDelHits.push({ x: px0 - 3, y: py0 - 3, w: pw + 6, h: ph + 6, ...meta });
-    };
-    if (hasAudio && (!drag || !drag.moved)) {
-      const hasMulti = lanesFx.hasT2 || lanesFx.hasT3 || Regions.list.length > 0;
-      if (hasMulti) {
-        drawLaneDelPill(canvasW - 86, lanesFx.top + 4, '✕ Delete T1', { track: 't1', clipIdx: -1 });
-      }
-      if (lanesFx.hasT2) {
-        drawLaneDelPill(canvasW - 86, lanesFx.t2Top + 4, '✕ Delete T2', { track: 't2', clipIdx: -1 });
-        if (Layer.clips && Layer.clips.length > 1) {
-          for (let i = 0; i < Layer.clips.length; i++) {
-            const cl = Layer.clips[i];
-            const { playDur: cDur } = layerClipTrimmedSpan(cl);
-            const cx0 = tToX(cl.offsetSec), cx1 = tToX(cl.offsetSec + cDur);
-            if (cx1 < 24 || cx0 > canvasW - 92) continue;
-            const cw = cx1 - cx0;
-            if (cw >= 52) {
-              const bx = Math.min(cx1 - 22, cx0 + Math.min(cw - 24, 154));
-              if (bx > 8 && bx < canvasW - 92) drawLaneDelPill(bx, lanesFx.t2Top + 3, '✕', { track: 't2', clipIdx: i });
-            }
-          }
-        }
-      }
-      if (lanesFx.hasT3) {
-        drawLaneDelPill(canvasW - 86, lanesFx.t3Top + 4, '✕ Delete T3', { track: 't3', stemIdx: -1 });
-        if (Stems.clips.length > 1) {
-          for (let i = 0; i < Stems.clips.length; i++) {
-            const st = Stems.clips[i];
-            const { playDur: sDur } = stemTrimmedSpan(st);
-            const sx0 = tToX(st.offsetSec), sx1 = tToX(st.offsetSec + sDur);
-            if (sx1 < 24 || sx0 > canvasW - 92) continue;
-            const sw = sx1 - sx0;
-            if (sw >= 56) {
-              const bx = Math.min(sx1 - 22, sx0 + Math.min(sw - 24, 132));
-              if (bx > 8 && bx < canvasW - 92) drawLaneDelPill(bx, lanesFx.t3Top + 3, '✕', { track: 't3', stemIdx: i });
-            }
-          }
-        }
-      }
-    }
   }
 
   function drawOverview() {
@@ -29995,6 +30042,58 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     c.arcTo(x, y, x + w, y, r);
     c.closePath();
   }
+  let lastRailSig = '';
+  const EYE_OPEN_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+  const DEL_TRK_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+
+  function syncWaveTrackRail() {
+    const rail = $('#waveTrackRail');
+    if (!rail) return;
+    if (!hasAudio || !S.data || !S.data[0]) {
+      if (!rail.hidden) {
+        rail.hidden = true;
+        rail.innerHTML = '';
+        lastRailSig = '';
+        requestAnimationFrame(() => resizeCanvases());
+      }
+      return;
+    }
+    const wasHidden = rail.hidden;
+    if (wasHidden) rail.hidden = false;
+    const lanes = getTimelineLanes();
+    const activeTrk = typeof activeClipTrack === 'function' ? activeClipTrack() : 't1';
+    const pods = [
+      { trk: 't1', label: 'T1', top: lanes.top, h: lanes.mainH, visible: !MainMix.mute },
+    ];
+    if (lanes.hasT2) {
+      pods.push({ trk: 't2', label: 'T2', top: lanes.t2Top, h: lanes.t2H, visible: !Layer.mute });
+    }
+    if (lanes.hasT3) {
+      pods.push({ trk: 't3', label: 'T3', top: lanes.t3Top, h: lanes.t3H, visible: !Stems.mute });
+    }
+    const sig = canvasH + '|' + pods.map((p) => `${p.trk}:${Math.round(p.top)}:${Math.round(p.h)}:${p.visible ? 1 : 0}:${activeTrk === p.trk ? 1 : 0}`).join(';');
+    if (sig !== lastRailSig) {
+      lastRailSig = sig;
+      rail.style.height = canvasH + 'px';
+      let html = `<div class="wt-ruler-cap" title="Premiere-style Layer Eye &amp; Delete Rail">${EYE_OPEN_SVG}</div>`;
+      for (const p of pods) {
+        const compact = p.h < 58 ? ' is-compact' : '';
+        const activeCls = activeTrk === p.trk ? ' is-active' : '';
+        const mutedCls = !p.visible ? ' is-muted' : '';
+        const eyeTitle = p.visible ? `Hide/Mute ${p.label} (double-tap to preview only ${p.label})` : `Show/Unmute ${p.label}`;
+        html += `<div class="wt-pod${compact}${activeCls}${mutedCls}" data-track="${p.trk}" style="top:${Math.round(p.top)}px;height:${Math.max(32, Math.round(p.h))}px;">`
+          + `<button type="button" class="wt-tag" data-wt-act="select" data-track="${p.trk}" title="Focus ${p.label} in Clip Inspector">${p.label}</button>`
+          + `<div class="wt-btn-grp">`
+          + `<button type="button" class="wt-eye" data-wt-act="eye" data-track="${p.trk}" aria-pressed="${p.visible ? 'true' : 'false'}" title="${eyeTitle}">${p.visible ? EYE_OPEN_SVG : EYE_OFF_SVG}</button>`
+          + `<button type="button" class="wt-del" data-wt-act="del" data-track="${p.trk}" title="Delete ${p.label}">${DEL_TRK_SVG}</button>`
+          + `</div></div>`;
+      }
+      rail.innerHTML = html;
+    }
+    if (wasHidden) requestAnimationFrame(() => { resizeCanvases(); render(true); });
+  }
+
   function render(force) {
     if (!hasAudio) return;
     let needOv = false;
@@ -30008,6 +30107,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       fxDirty = false;
       if (needOv || drag) drawOverview();
     }
+    if (typeof syncWaveTrackRail === 'function') syncWaveTrackRail();
     if (typeof syncSelActionPill === 'function') syncSelActionPill();
   }
 
@@ -30260,7 +30360,21 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         renderRegionList(); renderLayersUI(); syncRegionQuickBar();
         baseDirty = fxDirty = true;
         toast('Track 1 clip wrapper cleared', 'ok', 1800);
+        return;
       }
+      stopPlay();
+      S.data = null; S.buffer = null; S.orig = null; S.spec = null; S.specCanvas = null; S.peakPyr = null;
+      hasAudio = false;
+      Markers.list = []; Regions.list = []; Regions.selectedId = null; Regions.clipEdit = false;
+      document.body.classList.remove('has-audio');
+      $('#dropzone').style.display = '';
+      $('#editor').classList.remove('on');
+      $('#dock').classList.remove('on');
+      $('#sidebar').classList.remove('on');
+      if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
+      if (typeof syncWaveTrackRail === 'function') syncWaveTrackRail();
+      if (typeof syncSelActionPill === 'function') syncSelActionPill();
+      toast('Track 1 deleted', 'ok', 2000);
     }
   }
   function hitTest(x, y) {
@@ -30484,6 +30598,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (rg) {
         Regions.selectedId = rg.id;
         ClipSel.track = 't1';
+        rqDismissed = false;
         drag = {
           mode, regIdx, id: e.pointerId, sx: p.x, sy: p.y, t0: xToT(p.x),
           off0: rg.offsetSec, trimIn0: rg.trimInSec || 0, trimOut0: rg.trimOutSec || 0,
@@ -30501,6 +30616,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (cl) {
         Layer.selectedId = cl.id;
         ClipSel.track = 't2';
+        rqDismissed = false;
         drag = {
           mode, clipIdx, id: e.pointerId, sx: p.x, sy: p.y, t0: xToT(p.x),
           off0: cl.offsetSec, trimIn0: cl.trimInSec || 0, trimOut0: cl.trimOutSec || 0,
@@ -30513,6 +30629,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     if (mode === 't2' || mode === 't2TrimL' || mode === 't2TrimR' || mode === 't2FadeIn' || mode === 't2FadeOut' || mode === 't2Gain') {
       ClipSel.track = 't2';
+      rqDismissed = false;
       drag = {
         mode, id: e.pointerId, sx: p.x, sy: p.y, t0: xToT(p.x),
         off0: Layer.offset, trimIn0: Layer.trimInSec || 0, trimOut0: Layer.trimOutSec || 0,
@@ -30528,6 +30645,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const st = Stems.clips[stemIdx];
       if (st) Stems.selectedId = st.id;
       ClipSel.track = 't3';
+      rqDismissed = false;
       drag = {
         mode, stemIdx, id: e.pointerId, sx: p.x, sy: p.y, t0: xToT(p.x),
         off0: st ? st.offsetSec : 0, trimIn0: st ? (st.trimInSec || 0) : 0, trimOut0: st ? (st.trimOutSec || 0) : 0,
@@ -34933,13 +35051,14 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (Stems.clips.length > 0) return 't3';
     return 't1';
   }
+  let rqDismissed = false;
   function syncRegionQuickBar() {
     const bar = $('#regionQuickBar');
     if (!bar) return;
     const hasT1 = Regions.list.length > 0;
     const hasT2 = Layer.active && ((Layer.clips && Layer.clips.length > 0) || !!Layer.data);
     const hasT3 = Stems.clips.length > 0;
-    const show = hasAudio && (hasT1 || hasT2 || hasT3);
+    const show = !rqDismissed && hasAudio && (hasT1 || hasT2 || hasT3);
     bar.hidden = !show;
     if (!show) return;
     const trk = activeClipTrack();
@@ -36019,6 +36138,71 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       else if (trk === 't3') bounceT3ToSingle();
       else bounceRegionsToMain();
     });
+    if ($('#btnRqClose')) $('#btnRqClose').addEventListener('click', () => {
+      rqDismissed = true;
+      if ($('#regionQuickBar')) $('#regionQuickBar').hidden = true;
+      haptic(5);
+    });
+    if ($('#waveTrackRail')) {
+      let lastEyeTap = { trk: '', at: 0 };
+      const toggleSoloEye = (trk) => {
+        const hasT2 = !!(Layer.active && (Layer.data || (Layer.clips && Layer.clips.length)));
+        const hasT3 = Stems.clips.length > 0;
+        const onlyThisOpen =
+          (trk === 't1' ? !MainMix.mute : MainMix.mute)
+          && (!hasT2 || (trk === 't2' ? !Layer.mute : Layer.mute))
+          && (!hasT3 || (trk === 't3' ? !Stems.mute : Stems.mute));
+        if (onlyThisOpen) {
+          MainMix.mute = false;
+          if (hasT2) Layer.mute = false;
+          if (hasT3) Stems.mute = false;
+          toast('All track eyes open', 'info', 1400);
+        } else {
+          MainMix.mute = trk !== 't1';
+          if (hasT2) Layer.mute = trk !== 't2';
+          if (hasT3) Stems.mute = trk !== 't3';
+          toast(`Previewing ${trk.toUpperCase()} only`, 'ok', 1500);
+        }
+      };
+      $('#waveTrackRail').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-wt-act]');
+        if (!btn) return;
+        const act = btn.dataset.wtAct;
+        const trk = btn.dataset.track;
+        haptic(6);
+        if (act === 'select') {
+          ClipSel.track = trk;
+          rqDismissed = false;
+          syncRegionQuickBar();
+          syncWaveTrackRail();
+          return;
+        }
+        if (act === 'del') {
+          deleteTrackFromSpectrogram({ track: trk, clipIdx: -1, stemIdx: -1 });
+          syncWaveTrackRail();
+          return;
+        }
+        if (act === 'eye') {
+          const now = performance.now();
+          const isDouble = e.shiftKey || (lastEyeTap.trk === trk && (now - lastEyeTap.at) < 320);
+          lastEyeTap = { trk, at: now };
+          if (isDouble) {
+            toggleSoloEye(trk);
+          } else {
+            if (trk === 't1') MainMix.mute = !MainMix.mute;
+            else if (trk === 't2') Layer.mute = !Layer.mute;
+            else if (trk === 't3') Stems.mute = !Stems.mute;
+          }
+          syncMixNodes();
+          renderLayersUI();
+          renderStemList();
+          if (typeof syncMixerConsoleUI === 'function') syncMixerConsoleUI();
+          baseDirty = fxDirty = true;
+          render(true);
+          if (P.playing) { P.t = curTime(); play(); }
+        }
+      });
+    }
     if ($('#btnSpecBrush')) $('#btnSpecBrush').addEventListener('click', () => setSpecBrushActive(!SpecBrush.active));
     if ($('#specRepairBar')) {
       $('#specRepairBar').addEventListener('click', (e) => {
@@ -44319,6 +44503,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   else init();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6856a5778024f03',t:'MTc5NzAwMTgxOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6856a5778024f03',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
