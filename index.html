@@ -149,12 +149,7 @@ body.low-perf .dz-stage {
 body.low-perf .launch-card:not(.primary) {
   background: rgba(24, 26, 35, .94);
 }
-body.low-perf .dz-ic-ring::before,
-body.low-perf .dz-ic-ring::after,
-body.low-perf .dz-live-badge i,
-body.low-perf .launch-card.primary::after,
-body.low-perf .local-badge::before,
-body.low-perf .dz-bars i {
+body.low-perf .local-badge::before {
   animation: none !important;
 }
 body:not(.has-audio) .topbar {
@@ -318,214 +313,171 @@ kbd {
 .hint { font-size: 12px; color: var(--txt-3); line-height: 1.45; margin: 0; }
 .divider { height: 1px; background: rgba(255, 255, 255, .08); margin: 2px 0; }
 
-/* ------------------------------------------- Spatial Sonic Console Homescreen */
+/* ------------------------------------------- Modular Hardware Console Homescreen (Zero Animations) */
 .dropzone {
   flex: 1; display: flex; flex-direction: column;
-  padding: 6px 14px calc(12px + var(--sab));
+  padding: 10px 14px calc(14px + var(--sab));
   overflow-y: auto; overscroll-behavior: contain;
   background:
-    radial-gradient(70% 42% at 50% 6%, rgba(100, 210, 255, .13), transparent 70%),
-    radial-gradient(50% 34% at 86% 36%, rgba(191, 90, 242, .09), transparent 72%),
-    radial-gradient(46% 30% at 15% 74%, rgba(48, 209, 88, .06), transparent 74%);
+    radial-gradient(62% 38% at 50% 0%, rgba(100, 210, 255, .09), transparent 72%),
+    radial-gradient(45% 30% at 88% 85%, rgba(191, 90, 242, .06), transparent 72%);
 }
 .dz {
   margin: auto;
-  width: min(580px, 100%);
+  width: min(640px, 100%);
   display: flex; flex-direction: column; gap: 10px;
-  padding: 0;
-  transition: transform 280ms cubic-bezier(.22, 1.28, .36, 1);
+  padding: 12px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(22, 24, 33, .96) 0%, rgba(13, 14, 20, .98) 100%);
+  border: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 28px 60px -28px rgba(0, 0, 0, .92);
 }
-.dz.hot { transform: scale(1.015); }
-.dz.hot .launch-card.primary { box-shadow: 0 0 0 3px rgba(100, 210, 255, .58), 0 18px 42px -12px rgba(100, 210, 255, .45); }
-
-@keyframes dzCardIn {
-  from { opacity: 0; transform: translateY(14px) scale(.975); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-}
-@keyframes dzAura {
-  0%, 100% { transform: scale(.96); opacity: .55; }
-  50% { transform: scale(1.1); opacity: .95; }
-}
-@keyframes dzSheen {
-  0%, 62% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
-  74% { opacity: .65; }
-  100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
-}
+.dz.hot { border-color: rgba(100, 210, 255, .75); }
+.dz.hot .launch-card.primary { border-color: #64d2ff; background: #ffffff; }
 
 .dz-stage {
   position: relative; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  gap: clamp(6px, 1.35dvh, 11px); margin-bottom: 0;
-  padding: clamp(15px, 3dvh, 26px) 16px clamp(13px, 2.5dvh, 21px);
-  border-radius: 26px; border: 1px solid rgba(255, 255, 255, .17);
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, .11);
   background:
-    radial-gradient(95% 110% at 50% -10%, rgba(100, 210, 255, .17), rgba(16, 18, 26, .70) 64%),
-    rgba(14, 15, 22, .76);
-  backdrop-filter: blur(36px) saturate(200%); -webkit-backdrop-filter: blur(36px) saturate(200%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 26px 52px -24px rgba(0, 0, 0, .92);
-  animation: dzCardIn 520ms cubic-bezier(.22, 1.15, .36, 1) both;
-}
-.dz-stage::after {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
-  background: conic-gradient(from 180deg at 50% 0%, transparent 0deg, rgba(100, 210, 255, .18) 65deg, rgba(191, 90, 242, .14) 130deg, transparent 220deg);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude; -webkit-mask-composite: xor; padding: 1px; opacity: .75;
+    linear-gradient(135deg, rgba(100, 210, 255, .07) 0%, rgba(18, 20, 28, .92) 48%, rgba(191, 90, 242, .05) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
 }
 .dz-stage-head {
-  width: 100%; display: flex; align-items: center; justify-content: space-between;
-  font-size: 9.5px; font-weight: 680; letter-spacing: .85px; text-transform: uppercase;
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  font-size: 9.5px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase;
   color: var(--txt-3); font-family: ui-monospace, monospace;
 }
 .dz-live-badge {
-  display: inline-flex; align-items: center; gap: 5px; padding: 2.5px 8px; border-radius: 999px;
-  background: rgba(48, 209, 88, .12); border: 1px solid rgba(48, 209, 88, .3);
-  color: #84f5a8; font-size: 9px; letter-spacing: .5px;
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(48, 209, 88, .11); border: 1px solid rgba(48, 209, 88, .28);
+  color: #84f5a8; font-size: 9px; letter-spacing: .55px;
 }
 .dz-live-badge i {
   width: 6px; height: 6px; border-radius: 50%; background: #30d158;
-  box-shadow: 0 0 8px #30d158; animation: dzAura 2.2s ease-in-out infinite;
 }
-.dz-ic-ring {
-  position: relative; width: clamp(48px, 7.2dvh, 62px); height: clamp(48px, 7.2dvh, 62px);
-  display: grid; place-items: center; margin-top: 2px;
+.dz-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: center;
 }
-.dz-ic-ring::before {
-  content: ""; position: absolute; inset: -5px; border-radius: 19px;
-  border: 1px dashed rgba(100, 210, 255, .34);
-  animation: dzSpin 20s linear infinite;
+.dz-brand-col {
+  display: flex; flex-direction: column; gap: 6px; text-align: left;
 }
-.dz-ic-ring::after {
-  content: ""; position: absolute; inset: -10px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(100, 210, 255, .28), rgba(191, 90, 242, .12) 45%, transparent 72%);
-  animation: dzAura 3.4s ease-in-out infinite; z-index: 0;
+.dz-brand-lockup {
+  display: flex; align-items: center; gap: 11px;
 }
-@keyframes dzSpin { to { transform: rotate(360deg); } }
 .dz-ic {
-  position: relative; z-index: 1;
-  width: clamp(46px, 6.8dvh, 58px); height: clamp(46px, 6.8dvh, 58px);
-  border-radius: 16px; display: grid; place-items: center;
-  background: linear-gradient(160deg, rgba(255, 255, 255, .24) 0%, rgba(100, 210, 255, .16) 55%, rgba(191, 90, 242, .10) 100%);
-  border: 1px solid rgba(255, 255, 255, .3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 14px 30px -12px rgba(100, 210, 255, .42);
+  flex: none;
+  width: 46px; height: 46px;
+  border-radius: 14px; display: grid; place-items: center;
+  background: linear-gradient(155deg, rgba(100, 210, 255, .22) 0%, rgba(191, 90, 242, .12) 100%);
+  border: 1px solid rgba(255, 255, 255, .24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32);
   color: var(--acc);
 }
-.dz-ic svg { width: 24px; height: 24px; }
-.dz-stage h1 { margin: 2px 0 0; font-size: clamp(25px, 6vw, 35px); font-weight: 760; letter-spacing: -.9px; line-height: 1.02; }
-.dz-stage .dz-tagline { margin: -2px 0 0; font-size: 12.5px; font-weight: 620; letter-spacing: -.12px; color: var(--acc); }
-.dz-stage .dz-desc { margin: 0; color: var(--txt-2); font-size: 12px; max-width: 38ch; line-height: 1.38; }
-.dz-pills {
-  display: flex; flex-wrap: nowrap; justify-content: center; gap: 5px;
-  max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-top: 2px;
+.dz-ic svg { width: 22px; height: 22px; }
+.dz-stage h1 { margin: 0; font-size: clamp(24px, 5.5vw, 32px); font-weight: 780; letter-spacing: -.9px; line-height: 1; }
+.dz-stage .dz-tagline { margin: 2px 0 0; font-size: 12px; font-weight: 620; letter-spacing: -.1px; color: var(--acc); }
+.dz-stage .dz-desc { margin: 2px 0 0; color: var(--txt-2); font-size: 12px; max-width: 38ch; line-height: 1.4; }
+
+.dz-spec-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
 }
-.dz-pills::-webkit-scrollbar { display: none; }
-.dz-pills span {
-  flex: none; font-size: 10px; font-weight: 600; color: var(--txt-2); padding: 3.5px 8.5px; border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, .065); border: 1px solid var(--rim);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+.dz-spec-cell {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 8px 10px; border-radius: 12px;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .08);
 }
-.dz-bars {
-  width: 100%; height: clamp(26px, 4.4dvh, 40px); display: flex; align-items: flex-end; justify-content: center;
-  gap: 2.5px; margin-top: 4px; padding: 0 2px; touch-action: pan-y;
+.dz-spec-cell b {
+  font-family: ui-monospace, monospace; font-size: 10px; font-weight: 720;
+  letter-spacing: .55px; color: var(--txt);
 }
-.dz-bars i {
-  flex: 1; max-width: 6.5px; height: 34%; border-radius: 99px;
-  background: linear-gradient(180deg, #64d2ff 0%, #bf5af2 58%, #30d158 100%);
-  opacity: .58; transform-origin: bottom center;
-  animation: dzBarPulse 1.35s ease-in-out infinite alternate;
-  transition: transform 140ms ease, opacity 140ms ease;
-}
-@keyframes dzBarPulse {
-  0% { transform: scaleY(.26); opacity: .35; }
-  55% { transform: scaleY(.95); opacity: .82; }
-  100% { transform: scaleY(.44); opacity: .5; }
+.dz-spec-cell span {
+  font-size: 10.5px; color: var(--txt-3); font-weight: 520;
 }
 
 .launcher-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .launch-card {
   position: relative; overflow: hidden; display: flex; flex-direction: row; align-items: center; gap: 9px;
-  width: 100%; padding: 10px 11px;
-  border-radius: 18px; border: 1px solid var(--rim);
-  background: var(--glass-grad), var(--glass);
-  backdrop-filter: blur(34px) saturate(190%); -webkit-backdrop-filter: blur(34px) saturate(190%);
-  box-shadow: var(--spec), 0 14px 30px -18px rgba(0, 0, 0, .85);
+  width: 100%; padding: 11px 12px;
+  border-radius: 16px; border: 1px solid rgba(255, 255, 255, .10);
+  background: rgba(255, 255, 255, .04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
   text-align: left; color: var(--txt);
-  transition: transform 240ms cubic-bezier(.22, 1.35, .36, 1), border-color var(--fast), background var(--fast), box-shadow var(--fast);
-  animation: dzCardIn 520ms cubic-bezier(.22, 1.15, .36, 1) both;
 }
-.launch-card:nth-child(1) { animation-delay: 45ms; }
-.launch-card:nth-child(2) { animation-delay: 90ms; }
-.launch-card:nth-child(3) { animation-delay: 135ms; }
-.launch-card:nth-child(4) { animation-delay: 180ms; }
-.launch-card:hover { background: var(--glass-grad), var(--glass-hi); border-color: var(--rim-2); transform: translateY(-1.5px); }
-.launch-card:active { transform: scale(.96); }
+.launch-card:hover { background: rgba(255, 255, 255, .075); border-color: rgba(255, 255, 255, .20); }
+.launch-card:active { background: rgba(255, 255, 255, .10); }
 .launch-card.primary {
-  grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; padding: 12px 15px;
-  border-radius: 20px;
+  grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; padding: 13px 15px;
+  border-radius: 18px;
   background: linear-gradient(180deg, #ffffff 0%, #eef2f8 100%);
-  border-color: rgba(255, 255, 255, .92); color: #000000;
-  box-shadow: inset 0 1px 0 #ffffff, 0 14px 34px -14px rgba(255, 255, 255, .34);
-}
-.launch-card.primary::after {
-  content: ""; position: absolute; inset: 0 auto 0 0; width: 42%; pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .72), transparent);
-  animation: dzSheen 5.5s ease-in-out infinite;
+  border: 1px solid rgba(255, 255, 255, .95); color: #05070c;
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 24px -14px rgba(255, 255, 255, .28);
 }
 .launch-card.primary:hover { background: #ffffff; }
+.launch-card.primary:active { background: #e8edf5; }
 .launch-ic {
-  width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none;
-  background: rgba(100, 210, 255, .14); border: 1px solid rgba(100, 210, 255, .28); color: var(--acc);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none;
+  background: rgba(100, 210, 255, .13); border: 1px solid rgba(100, 210, 255, .26); color: var(--acc);
 }
-.launch-card[id="btnDzRecord"] .launch-ic { color: var(--red); background: rgba(255, 69, 58, .15); border-color: rgba(255, 69, 58, .3); }
+.launch-card[id="btnDzRecord"] .launch-ic { color: var(--red); background: rgba(255, 69, 58, .14); border-color: rgba(255, 69, 58, .28); }
 .launch-card[id="btnDzPodcast"] { grid-column: 1 / -1; }
-.launch-card[id="btnDzPodcast"] .launch-ic { color: #ff9f0a; background: rgba(255, 159, 10, .14); border-color: rgba(255, 159, 10, .3); }
-@media (min-width: 760px) {
-  .launcher-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .launch-card[id="btnDzPodcast"] { grid-column: auto; }
+.launch-card[id="btnDzPodcast"] .launch-ic { color: #ff9f0a; background: rgba(255, 159, 10, .14); border-color: rgba(255, 159, 10, .28); }
+.launch-num {
+  position: absolute; top: 8px; right: 10px;
+  font-family: ui-monospace, monospace; font-size: 9px; font-weight: 700;
+  color: var(--txt-3); letter-spacing: .5px;
 }
-.launch-card.primary .launch-ic { width: 36px; height: 36px; border-radius: 11px; background: rgba(0, 0, 0, .07); border-color: transparent; color: #000000; box-shadow: none; }
+.launch-card.primary .launch-num { display: none; }
+.launch-card.primary .launch-ic { width: 38px; height: 38px; border-radius: 11px; background: rgba(0, 0, 0, .07); border-color: transparent; color: #05070c; }
 .launch-ic svg { width: 16px; height: 16px; }
 .launch-card.primary .launch-ic svg { width: 18px; height: 18px; }
-.launch-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
-.launch-txt b { font-size: 12.8px; font-weight: 680; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.launch-card.primary .launch-txt b { font-size: 14px; }
-.launch-txt span { font-size: 10.3px; color: var(--txt-2); line-height: 1.24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.launch-card.primary .launch-txt span { color: rgba(0, 0, 0, .66); font-weight: 540; font-size: 11px; }
-.launch-arr { opacity: .45; flex: none; }
+.launch-txt { display: flex; flex-direction: column; gap: 1.5px; min-width: 0; flex: 1; }
+.launch-txt b { font-size: 13px; font-weight: 700; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.launch-card.primary .launch-txt b { font-size: 14.5px; }
+.launch-txt span { font-size: 10.5px; color: var(--txt-2); line-height: 1.24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.launch-card.primary .launch-txt span { color: rgba(0, 0, 0, .65); font-weight: 540; font-size: 11px; }
+.launch-fmt-row {
+  display: flex; align-items: center; gap: 4px; flex: none;
+}
+.launch-fmt-row span {
+  padding: 2.5px 6px; border-radius: 6px;
+  background: rgba(0, 0, 0, .07); color: rgba(0, 0, 0, .72);
+  font-family: ui-monospace, monospace; font-size: 9px; font-weight: 700; letter-spacing: .3px;
+}
+.launch-arr { opacity: .55; flex: none; }
 .launch-card:not(.primary) .launch-arr { display: none; }
 .dz .restore-row { margin-top: 2px; justify-content: center; }
 
+@media (max-width: 520px) {
+  .launch-fmt-row { display: none; }
+}
 @media (max-height: 670px) and (max-width: 759px) {
-  .dz-stage { padding: 10px 12px 9px; gap: 4px; }
+  .dz { padding: 10px; gap: 8px; }
+  .dz-stage { padding: 11px; gap: 9px; }
   .dz-stage .dz-desc { display: none; }
-  .dz-ic-ring { width: 42px; height: 42px; }
-  .dz-ic { width: 40px; height: 40px; border-radius: 13px; }
-  .dz-bars { height: 18px; }
-  .launch-card { padding: 8px 10px; }
-  .launch-card.primary { padding: 10px 13px; }
+  .dz-spec-cell { padding: 6px 8px; }
+  .launch-card { padding: 9px 10px; }
+  .launch-card.primary { padding: 11px 13px; }
 }
 
 @media (min-width: 760px) {
-  .dz {
-    padding: 22px 22px 18px; gap: 13px;
-    border-radius: 32px;
-    background: var(--glass-grad), rgba(20, 20, 26, .46);
-    backdrop-filter: blur(40px) saturate(190%); -webkit-backdrop-filter: blur(40px) saturate(190%);
-    border: 1px solid var(--rim-2);
-    box-shadow: var(--spec), 0 36px 80px -30px rgba(0, 0, 0, .9);
-  }
-  .dz-stage { padding: 18px 18px 14px; gap: 7px; }
-  .dz-ic-ring { width: 60px; height: 60px; }
-  .dz-ic { width: 56px; height: 56px; border-radius: 17px; }
-  .dz-ic svg { width: 26px; height: 26px; }
-  .dz-bars { height: 32px; }
-  .launcher-grid { gap: 10px; }
-  .launch-card { flex-direction: column; align-items: flex-start; gap: 9px; padding: 14px; border-radius: 22px; }
-  .launch-card.primary { flex-direction: row; align-items: center; padding: 15px 17px; }
-  .launch-ic { width: 38px; height: 38px; border-radius: 12px; }
-  .launch-ic svg { width: 19px; height: 19px; }
-  .launch-txt b { font-size: 14px; }
+  .dz { padding: 16px; gap: 12px; border-radius: 30px; }
+  .dz-stage { padding: 18px; gap: 14px; border-radius: 22px; }
+  .dz-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+  .dz-ic { width: 52px; height: 52px; border-radius: 15px; }
+  .dz-ic svg { width: 25px; height: 25px; }
+  .launcher-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .launch-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 18px; }
+  .launch-card[id="btnDzPodcast"] { grid-column: auto; }
+  .launch-card.primary { flex-direction: row; align-items: center; padding: 15px 18px; border-radius: 20px; }
+  .launch-ic { width: 38px; height: 38px; border-radius: 11px; }
+  .launch-ic svg { width: 18px; height: 18px; }
+  .launch-txt b { font-size: 13.8px; }
   .launch-txt span { font-size: 11px; white-space: normal; }
 }
 
@@ -971,102 +923,71 @@ body.has-multitrack #wave { height: clamp(258px, 38dvh, 415px); }
   100% { transform: scaleY(1); opacity: 1; }
 }
 
-/* ------------------------------------------- Out-of-the-box Acoustic Loader */
+/* ----------------------------------------- Lightweight Studio Progress */
 .studio-loader {
   position: fixed; inset: 0; z-index: 98; display: grid; place-items: center; padding: 20px;
-  background:
-    radial-gradient(65% 48% at 50% 34%, rgba(100, 210, 255, .14), transparent 68%),
-    radial-gradient(50% 42% at 50% 62%, rgba(191, 90, 242, .11), transparent 70%),
-    rgba(5, 7, 13, .82);
-  backdrop-filter: blur(28px) saturate(200%); -webkit-backdrop-filter: blur(28px) saturate(200%);
-  animation: slFadeIn 220ms var(--ease);
+  background: rgba(7, 9, 15, .84);
+  animation: slFadeIn 180ms var(--ease);
 }
 .studio-loader[hidden] { display: none; }
-@keyframes slFadeIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes slFadeIn { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
 .sl-card {
-  position: relative; width: min(370px, 100%); padding: 26px 22px 20px; border-radius: 30px; overflow: hidden;
-  background:
-    radial-gradient(120% 75% at 50% 0%, rgba(100, 210, 255, .15), transparent 58%),
-    radial-gradient(100% 65% at 85% 100%, rgba(191, 90, 242, .10), transparent 62%),
-    var(--glass-grad), rgba(14, 16, 24, .92);
-  border: 1px solid rgba(255, 255, 255, .22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .32),
-    0 34px 80px -22px rgba(0, 0, 0, .96),
-    0 0 60px -28px rgba(100, 210, 255, .45);
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 13px;
+  position: relative; width: min(344px, 100%); padding: 24px 20px 18px; border-radius: 26px; overflow: hidden;
+  background: rgba(18, 20, 28, .96);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), 0 28px 64px -22px rgba(0, 0, 0, .92);
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 11px;
 }
 .sl-reactor {
-  position: relative; width: 156px; height: 156px; display: grid; place-items: center;
-}
-#slScope {
-  position: absolute; inset: 0; width: 156px; height: 156px; display: block;
+  position: relative; width: 82px; height: 82px; display: grid; place-items: center;
 }
 .sl-ring-svg {
-  position: absolute; inset: 8px; width: 140px; height: 140px; pointer-events: none;
-  animation: spin 14s linear infinite; opacity: .78;
+  position: absolute; inset: 0; width: 82px; height: 82px; transform: rotate(-90deg);
 }
-.sl-ring-svg-rev {
-  position: absolute; inset: 19px; width: 118px; height: 118px; pointer-events: none;
-  animation: spinRev 9s linear infinite; opacity: .65;
+.sl-ring-svg.is-indet {
+  animation: spin 1.05s linear infinite;
 }
-@keyframes spinRev { to { transform: rotate(-360deg); } }
+#slRingArc {
+  transition: stroke-dashoffset 180ms ease-out;
+}
 .sl-core-badge {
   position: relative; z-index: 2; width: 58px; height: 58px; border-radius: 50%;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .18), rgba(10, 14, 24, .82) 72%);
-  border: 1px solid rgba(255, 255, 255, .28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 0 28px rgba(100, 210, 255, .32);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .14);
 }
 .sl-core-badge b {
-  font: 750 13px/1 ui-monospace, monospace; letter-spacing: -.3px; color: #effaff;
+  font: 740 13px/1 ui-monospace, monospace; letter-spacing: -.3px; color: #effaff;
 }
 .sl-core-badge span {
-  font: 700 8.5px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
-  color: rgba(100, 210, 255, .88);
+  font: 680 8px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(100, 210, 255, .86);
 }
-.sl-title { margin: 0; font-size: 17px; font-weight: 730; letter-spacing: -.35px; color: var(--txt); }
+.sl-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.3px; color: var(--txt); }
 .sl-file {
-  max-width: 100%; padding: 4px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
-  font: 550 11px ui-monospace, monospace; color: var(--acc);
+  max-width: 100%; padding: 4px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12);
+  font: 540 11px ui-monospace, monospace; color: var(--acc);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .sl-file[hidden] { display: none; }
-.sl-wave-deck {
-  width: 100%; display: flex; flex-direction: column; gap: 6px;
-}
-.sl-wave-strip {
-  position: relative; width: 100%; height: 40px; border-radius: 15px; overflow: hidden;
-  background:
-    radial-gradient(80% 100% at 50% 50%, rgba(100, 210, 255, .08), rgba(8, 10, 18, .72));
-  border: 1px solid rgba(255, 255, 255, .11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -8px 18px rgba(0, 0, 0, .4);
-}
-#slWaveStrip { display: block; width: 100%; height: 100%; }
 .sl-mood {
-  font-size: 11.5px; font-weight: 560; color: var(--txt-2); letter-spacing: -.1px;
+  font-size: 11.5px; font-weight: 540; color: var(--txt-2); letter-spacing: -.1px;
   min-height: 15px;
 }
 .sl-rail {
-  position: relative; width: 100%; height: 6px; border-radius: 99px; overflow: hidden;
+  position: relative; width: 100%; height: 5px; border-radius: 99px; overflow: hidden;
   background: rgba(255, 255, 255, .10);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .55);
 }
 .sl-rail i {
   display: block; height: 100%; width: 0%; min-width: 6px; border-radius: 99px;
-  background: linear-gradient(90deg, #64d2ff, #bf5af2, #30d158, #64d2ff);
-  background-size: 200% 100%;
-  box-shadow: 0 0 14px rgba(100, 210, 255, .65);
-  animation: slFlow 1.4s linear infinite;
-  will-change: width, transform;
+  background: linear-gradient(90deg, #64d2ff, #8e8dff);
+  transition: width 180ms ease-out;
 }
 .sl-rail.is-indet i {
-  width: 46%; animation: slSlide 1.15s ease-in-out infinite, slFlow 1.4s linear infinite;
+  width: 40%; animation: slSlide 1.15s ease-in-out infinite;
 }
-@keyframes slFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
-@keyframes slSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(240%); } }
+@keyframes slSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(265%); } }
 .sl-actions { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; }
 .sl-cancel-btn {
   min-height: 32px; padding: 0 14px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600;
@@ -3280,44 +3201,53 @@ body.midi-learn-active [data-midi-target].midi-armed {
     <div class="dz" id="dz">
       <div class="dz-stage" id="dzStage">
         <div class="dz-stage-head">
-          <span>AUDIO WORKSTATION · LOCAL DSP</span>
-          <span class="dz-live-badge"><i></i>OFFLINE ENGINE</span>
+          <span>SONORA // STUDIO CONSOLE</span>
+          <span class="dz-live-badge"><i></i>LOCAL ENGINE</span>
         </div>
-        <div class="dz-ic-ring" aria-hidden="true">
-          <div class="dz-ic">
-            <svg viewBox="0 0 24 24" fill="none"><g fill="currentColor"><rect x="4" y="10" width="2.4" height="4" rx="1.2"/><rect x="8.2" y="6.5" width="2.4" height="11" rx="1.2"/><rect x="12.4" y="3.5" width="2.4" height="17" rx="1.2"/><rect x="16.6" y="8" width="2.4" height="8" rx="1.2"/></g></svg>
+        <div class="dz-hero">
+          <div class="dz-brand-col">
+            <div class="dz-brand-lockup">
+              <div class="dz-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><g fill="currentColor"><rect x="4" y="10" width="2.4" height="4" rx="1.2"/><rect x="8.2" y="6.5" width="2.4" height="11" rx="1.2"/><rect x="12.4" y="3.5" width="2.4" height="17" rx="1.2"/><rect x="16.6" y="8" width="2.4" height="8" rx="1.2"/></g></svg>
+              </div>
+              <div>
+                <h1>Sonora</h1>
+                <p class="dz-tagline">Where every layer resonates.</p>
+              </div>
+            </div>
+            <p class="dz-desc">Multitrack editing, 4-stem isolation, live AudioWorklet FX, and LUFS mastering directly on your device.</p>
+          </div>
+          <div class="dz-spec-grid" aria-label="Studio capabilities">
+            <div class="dz-spec-cell"><b>32-BIT FLOAT</b><span>Non-destructive DSP</span></div>
+            <div class="dz-spec-cell"><b>4-STEM HPSS</b><span>Vocals · Drums · Bass</span></div>
+            <div class="dz-spec-cell"><b>LUFS MASTER</b><span>True-peak limiting</span></div>
+            <div class="dz-spec-cell"><b>100% LOCAL</b><span>Zero cloud uploads</span></div>
           </div>
         </div>
-        <h1>Sonora</h1>
-        <p class="dz-tagline">Where every layer resonates.</p>
-        <p class="dz-desc">Multitrack editing, 4-stem isolation, live AudioWorklet FX, and LUFS mastering on your device.</p>
-        <div class="dz-pills">
-          <span>32-bit Float DSP</span>
-          <span>LUFS Mastering</span>
-          <span>4-Stem HPSS</span>
-          <span>Varispeed FX</span>
-        </div>
-        <div class="dz-bars" id="dzBars" aria-hidden="true"></div>
       </div>
 
       <div class="launcher-grid">
         <button type="button" class="launch-card primary" id="btnPick">
           <span class="launch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-          <span class="launch-txt"><b>Open Audio or Project</b><span>Drop or pick WAV, FLAC, MP3, M4A, OPUS, .sonora</span></span>
+          <span class="launch-txt"><b>Open Audio or Project</b><span>Drop anywhere or tap to browse audio &amp; .sonora</span></span>
+          <span class="launch-fmt-row" aria-hidden="true"><span>WAV</span><span>FLAC</span><span>MP3</span><span>.SONORA</span></span>
           <svg class="launch-arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
         </button>
 
         <button type="button" class="launch-card" id="btnDzRecord">
+          <span class="launch-num">01</span>
           <span class="launch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
           <span class="launch-txt"><b>Record Mic</b><span>Live LUFS meter &amp; takes</span></span>
         </button>
 
         <button type="button" class="launch-card" id="btnMergeLaunch">
+          <span class="launch-num">02</span>
           <span class="launch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
           <span class="launch-txt"><b>Merge Clips</b><span>Crossfade &amp; sequence</span></span>
         </button>
 
         <button type="button" class="launch-card" id="btnDzPodcast">
+          <span class="launch-num">03</span>
           <span class="launch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="2.2"/><path d="M7.5 15.5a6.5 6.5 0 1 1 9 0"/><path d="M4.5 18.5a10.8 10.8 0 1 1 15 0"/><path d="M12 13.5v7"/></svg></span>
           <span class="launch-txt"><b>Podcast Builder</b><span>Intro, voice &amp; -16 LUFS</span></span>
         </button>
@@ -4141,14 +4071,9 @@ body.midi-learn-active [data-midi-target].midi-armed {
 <div class="studio-loader" id="studioLoader" role="status" aria-live="polite" hidden>
   <div class="sl-card">
     <div class="sl-reactor" aria-hidden="true">
-      <canvas id="slScope" width="312" height="312"></canvas>
-      <svg class="sl-ring-svg" viewBox="0 0 140 140" fill="none">
-        <circle cx="70" cy="70" r="65" stroke="rgba(100,210,255,.35)" stroke-width="1.2" stroke-dasharray="6 9"/>
-        <path d="M70 5 A65 65 0 0 1 135 70" stroke="#64d2ff" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-      <svg class="sl-ring-svg-rev" viewBox="0 0 118 118" fill="none">
-        <circle cx="59" cy="59" r="54" stroke="rgba(191,90,242,.35)" stroke-width="1.1" stroke-dasharray="3 7"/>
-        <path d="M59 113 A54 54 0 0 1 5 59" stroke="#bf5af2" stroke-width="2" stroke-linecap="round"/>
+      <svg class="sl-ring-svg is-indet" id="slRingSvg" viewBox="0 0 82 82" fill="none">
+        <circle cx="41" cy="41" r="35" stroke="rgba(255,255,255,.10)" stroke-width="4.5"/>
+        <circle id="slRingArc" cx="41" cy="41" r="35" stroke="#64d2ff" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="219.91" stroke-dashoffset="155"/>
       </svg>
       <div class="sl-core-badge">
         <b id="slPct">LIVE</b>
@@ -4157,12 +4082,7 @@ body.midi-learn-active [data-midi-target].midi-armed {
     </div>
     <p class="sl-title" id="slTitle">Preparing Audio…</p>
     <div class="sl-file" id="slFile" hidden></div>
-    <div class="sl-wave-deck" id="slWaveDeck">
-      <div class="sl-wave-strip">
-        <canvas id="slWaveStrip" width="640" height="80" aria-hidden="true"></canvas>
-      </div>
-      <div class="sl-mood" id="slMood">Warming studio engine…</div>
-    </div>
+    <div class="sl-mood" id="slMood">Warming studio engine…</div>
     <div class="sl-rail is-indet" id="slRail"><i id="slRailBar"></i></div>
     <div class="sl-actions">
       <button type="button" class="sl-cancel-btn" id="btnSlCancel" hidden>Cancel task</button>
@@ -26287,132 +26207,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     });
   }
   function stopStudioLoaderAnim() {
-    if (_slRaf) { cancelAnimationFrame(_slRaf); _slRaf = 0; }
-    _slLastTs = 0;
-  }
-  function drawStudioLoaderFrame(ts) {
-    const sl = $('#studioLoader');
-    const cv = $('#slScope');
-    if (!sl || sl.hidden || !cv) { _slRaf = 0; _slLastTs = 0; return; }
-    _slRaf = requestAnimationFrame(drawStudioLoaderFrame);
-    if (isLowEndDevice && _slLastTs && (ts - _slLastTs) < 30) return;
-    const dt = _slLastTs ? Math.min(0.1, Math.max(0.001, (ts - _slLastTs) / 1000)) : 0.016;
-    _slLastTs = ts;
-    if (_slTargetProg != null) {
-      if (_slAutoCap != null && _slAutoCap > _slTargetProg) {
-        _slTargetProg += (_slAutoCap - _slTargetProg) * Math.min(1, dt * 1.15);
-      }
-      _slDisplayProg += (_slTargetProg - _slDisplayProg) * Math.min(1, dt * 14);
-      if (Math.abs(_slTargetProg - _slDisplayProg) < 0.002) _slDisplayProg = _slTargetProg;
-      _slProg = _slDisplayProg;
-      const pctInt = Math.round(clamp(_slDisplayProg, 0, 1) * 100);
-      if ($('#slRailBar')) $('#slRailBar').style.width = (clamp(_slDisplayProg, 0.04, 1) * 100).toFixed(1) + '%';
-      if ($('#slPct')) $('#slPct').textContent = pctInt + '%';
-      if ($('#slTitle')) $('#slTitle').textContent = _slMsg + ' · ' + pctInt + '%';
-    }
-    const w = 156, h = 156, d = 2;
-    if (cv.width !== w * d || cv.height !== h * d) { cv.width = w * d; cv.height = h * d; }
-    const c = cv.getContext('2d');
-    c.setTransform(d, 0, 0, d, 0, 0);
-    c.clearRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2;
-    const t = ts * 0.001;
-    const energy = _slProg != null ? (0.55 + _slProg * 0.45) : 0.72;
-
-    // 1. Expanding sonar ripple waves
-    for (let r = 0; r < 3; r++) {
-      const ph = ((t * 0.65 + r / 3) % 1);
-      const rad = 28 + ph * 46;
-      c.strokeStyle = `rgba(100, 210, 255, ${(1 - ph) * 0.28})`;
-      c.lineWidth = 1.2;
-      c.beginPath(); c.arc(cx, cy, rad, 0, TAU); c.stroke();
-    }
-
-    // 2. Radial 36-ray acoustic spectrum halo
-    const rays = 36;
-    const baseR = 45;
-    for (let i = 0; i < rays; i++) {
-      const ang = (i / rays) * TAU + t * 0.35;
-      const amp = (0.35 + 0.65 * Math.abs(Math.sin(t * 3.4 + i * 0.55) * Math.cos(t * 1.9 - i * 0.3))) * energy;
-      const len = 4 + amp * 17;
-      const x0 = cx + Math.cos(ang) * baseR;
-      const y0 = cy + Math.sin(ang) * baseR;
-      const x1 = cx + Math.cos(ang) * (baseR + len);
-      const y1 = cy + Math.sin(ang) * (baseR + len);
-      c.strokeStyle = i % 3 === 0 ? 'rgba(100,210,255,.78)' : (i % 3 === 1 ? 'rgba(191,90,242,.72)' : 'rgba(48,209,88,.72)');
-      c.lineWidth = 2;
-      c.lineCap = 'round';
-      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
-    }
-
-    // 3. 3 interfering Lissajous harmonic ribbons inside the ring
-    const ribbons = [
-      { col: 'rgba(100, 210, 255, .72)', fx: 2, fy: 3, ph: t * 2.1, r: 39 },
-      { col: 'rgba(191, 90, 242, .62)', fx: 3, fy: 4, ph: -t * 1.7, r: 35 },
-      { col: 'rgba(48, 209, 88, .55)', fx: 4, fy: 5, ph: t * 2.6, r: 32 },
-    ];
-    for (const rb of ribbons) {
-      c.strokeStyle = rb.col;
-      c.lineWidth = 1.35;
-      c.beginPath();
-      for (let s = 0; s <= 72; s++) {
-        const u = (s / 72) * TAU;
-        const px = cx + Math.sin(u * rb.fx + rb.ph) * rb.r * Math.cos(u * 0.5 + t * 0.4);
-        const py = cy + Math.sin(u * rb.fy - rb.ph * 0.7) * rb.r * 0.65;
-        if (s === 0) c.moveTo(px, py); else c.lineTo(px, py);
-      }
-      c.stroke();
-    }
-
-    // 4. Orbiting phase nodes
-    for (let p = 0; p < 3; p++) {
-      const a = t * (1.8 + p * 0.55) + p * (TAU / 3);
-      const rad = 52 + p * 7;
-      const ox = cx + Math.cos(a) * rad, oy = cy + Math.sin(a) * rad;
-      c.fillStyle = p === 0 ? '#64d2ff' : (p === 1 ? '#bf5af2' : '#30d158');
-      c.beginPath(); c.arc(ox, oy, 2.7, 0, TAU); c.fill();
-    }
-
-    // 5. Morphing Harmonic Horizon Strip (#slWaveStrip)
-    const ws = $('#slWaveStrip');
-    if (ws) {
-      const ww = Math.max(240, ws.clientWidth || 300), wh = 40;
-      if (ws.width !== ww * d || ws.height !== wh * d) { ws.width = ww * d; ws.height = wh * d; }
-      const wc = ws.getContext('2d');
-      wc.setTransform(d, 0, 0, d, 0, 0);
-      wc.clearRect(0, 0, ww, wh);
-
-      // Subtle horizon center hairline
-      wc.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-      wc.lineWidth = 1;
-      wc.beginPath(); wc.moveTo(0, wh * 0.5); wc.lineTo(ww, wh * 0.5); wc.stroke();
-
-      const prog = _slProg != null ? _slProg : ((Math.sin(t * 0.9) + 1) * 0.5);
-      const bands = [
-        { col: 'rgba(100, 210, 255, 0.85)', freq: 0.036, speed: 3.1, amp: 12.5 * energy, phase: 0 },
-        { col: 'rgba(191, 90, 242, 0.72)', freq: 0.052, speed: -2.4, amp: 9.5 * energy, phase: 1.7 },
-        { col: 'rgba(48, 209, 88, 0.65)', freq: 0.071, speed: 4.0, amp: 6.5 * energy, phase: 3.1 }
-      ];
-      for (const b of bands) {
-        wc.strokeStyle = b.col;
-        wc.lineWidth = 1.65;
-        wc.beginPath();
-        for (let x = 0; x <= ww; x += 3) {
-          const u = x / ww;
-          const env = Math.sin(u * Math.PI);
-          const y = wh * 0.5 + Math.sin(x * b.freq + t * b.speed + b.phase) * Math.cos(x * 0.015 - t * 1.3) * b.amp * env;
-          if (x === 0) wc.moveTo(x, y); else wc.lineTo(x, y);
-        }
-        wc.stroke();
-      }
-      // Traveling harmonic shimmer dot
-      const sx = (0.08 + 0.84 * prog) * ww;
-      const grd = wc.createRadialGradient(sx, wh * 0.5, 0, sx, wh * 0.5, 24);
-      grd.addColorStop(0, 'rgba(100, 210, 255, 0.42)');
-      grd.addColorStop(1, 'rgba(100, 210, 255, 0)');
-      wc.fillStyle = grd;
-      wc.fillRect(sx - 24, 0, 48, wh);
-    }
+    _slAutoCap = null;
   }
   function busy(on, txt, prog, meta) {
     if (meta) _loaderMeta = Object.assign({}, _loaderMeta || {}, meta);
@@ -26429,9 +26224,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (meta && typeof meta.onCancel === 'function') activeCancelHook = meta.onCancel;
       if (prog != null) {
         const nextP = clamp(prog, 0, 1);
-        if (_slTargetProg == null || nextP <= 0.1 || nextP < _slDisplayProg - 0.15) _slDisplayProg = nextP;
+        _slDisplayProg = nextP;
         _slTargetProg = nextP;
-        _slProg = _slDisplayProg;
+        _slProg = nextP;
       } else {
         _slTargetProg = null;
         _slDisplayProg = 0;
@@ -26448,11 +26243,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (sl) {
       sl.hidden = !useModalLoader;
       if (useModalLoader) {
-        if (!_slRaf) _slRaf = requestAnimationFrame(drawStudioLoaderFrame);
         const msg = _slMsg;
-        const pctVal = _slTargetProg != null ? Math.round(_slDisplayProg * 100) : null;
+        const hasProg = _slTargetProg != null;
+        const pctVal = hasProg ? Math.round(_slDisplayProg * 100) : null;
         if ($('#slTitle')) $('#slTitle').textContent = msg + (pctVal != null ? ' · ' + pctVal + '%' : '…');
-        if ($('#slPct')) $('#slPct').textContent = pctVal != null ? pctVal + '%' : 'LIVE';
+        if ($('#slPct')) $('#slPct').textContent = pctVal != null ? pctVal + '%' : '…';
         if ($('#slFile')) {
           const fn = _loaderMeta && _loaderMeta.name ? (_loaderMeta.name + (_loaderMeta.size ? ' · ' + fmtBytes(_loaderMeta.size) : '')) : '';
           $('#slFile').hidden = !fn;
@@ -26461,6 +26256,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const activeStep = _loaderMeta && _loaderMeta.step != null ? _loaderMeta.step : (/read|load/i.test(msg) ? 0 : (/decod|analys|stems|render|export|encod/i.test(msg) ? 1 : 2));
         if ($('#slPhaseTag')) $('#slPhaseTag').textContent = ['AUDIO', 'HARMONIC', 'STUDIO'][activeStep] || 'SONORA';
         if ($('#slMood')) {
+          $('#slMood').hidden = !!(_loaderMeta && _loaderMeta.hideSteps);
           const moods = [
             'Warming local studio engine…',
             'Sculpting stereo field & harmonics…',
@@ -26468,14 +26264,22 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           ];
           $('#slMood').textContent = (_loaderMeta && _loaderMeta.mood) || moods[activeStep] || moods[1];
         }
-        if ($('#slWaveDeck')) $('#slWaveDeck').hidden = !!(_loaderMeta && _loaderMeta.hideSteps);
+        if ($('#slRingSvg') && $('#slRingArc')) {
+          $('#slRingSvg').classList.toggle('is-indet', !hasProg);
+          $('#slRingArc').style.strokeDashoffset = hasProg
+            ? (219.91 * (1 - clamp(_slDisplayProg, 0.03, 1))).toFixed(2)
+            : '155';
+        }
         if ($('#slRail') && $('#slRailBar')) {
-          const hasProg = _slTargetProg != null;
           $('#slRail').classList.toggle('is-indet', !hasProg);
           $('#slRailBar').style.width = hasProg ? (clamp(_slDisplayProg, 0.04, 1) * 100).toFixed(1) + '%' : '';
         }
       } else {
         stopStudioLoaderAnim();
+        if ($('#slRingSvg') && $('#slRingArc')) {
+          $('#slRingSvg').classList.add('is-indet');
+          $('#slRingArc').style.strokeDashoffset = '155';
+        }
         if ($('#slRail') && $('#slRailBar')) {
           $('#slRail').classList.add('is-indet');
           $('#slRailBar').style.width = '';
@@ -42862,26 +42666,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     $('#btnDzRecord').addEventListener('click', openRecordStudio);
     $('#btnMergeLaunch').addEventListener('click', openMergeStudio);
     if ($('#btnDzPodcast')) $('#btnDzPodcast').addEventListener('click', openPodcastBuilder);
-    if ($('#dzStage') && $('#dzBars')) {
-      const stage = $('#dzStage');
-      const reactBars = (clientX) => {
-        const rect = $('#dzBars').getBoundingClientRect();
-        if (!rect.width) return;
-        const u = clamp((clientX - rect.left) / rect.width, 0, 1);
-        const kids = $('#dzBars').children;
-        for (let i = 0; i < kids.length; i++) {
-          const d = Math.abs((i + 0.5) / kids.length - u);
-          const boost = Math.max(0, 1 - d * 4.5);
-          kids[i].style.height = Math.round(28 + boost * 68) + '%';
-          kids[i].style.opacity = (0.48 + boost * 0.5).toFixed(2);
-        }
-      };
-      stage.addEventListener('pointermove', (e) => reactBars(e.clientX));
-      stage.addEventListener('pointerleave', () => {
-        const kids = $('#dzBars').children;
-        for (let i = 0; i < kids.length; i++) { kids[i].style.height = '32%'; kids[i].style.opacity = '.56'; }
-      });
-    }
     $('#btnLayers').addEventListener('click', openLayersPanel);
     if ($('#btnHistoryQuick')) {
       $('#btnHistoryQuick').addEventListener('click', () => {
@@ -44586,41 +44370,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     setScope('all');
     syncTransport();
     syncHistory();
-    // interactive harmonic equaliser bars in the dropzone
-    const bars = $('#dzBars');
-    if (bars) {
-      const nBars = isLowEndDevice ? 22 : 44;
-      for (let i = 0; i < nBars; i++) {
-        const b = document.createElement('i');
-        if (isLowEndDevice) {
-          const u = i / Math.max(1, nBars - 1);
-          b.style.height = Math.round(28 + 56 * Math.abs(Math.sin(u * Math.PI * 2.5))) + '%';
-          b.style.opacity = '0.62';
-        } else {
-          b.style.animationDelay = (i * 0.055).toFixed(2) + 's';
-          b.style.animationDuration = (1.1 + (i % 5) * 0.18).toFixed(2) + 's';
-        }
-        bars.appendChild(b);
-      }
-      const rippleBars = (clientX) => {
-        const rect = bars.getBoundingClientRect();
-        const u = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
-        const kids = bars.children;
-        for (let i = 0; i < kids.length; i++) {
-          const dist = Math.abs((i + 0.5) / kids.length - u);
-          const boost = Math.max(0, 1 - dist * 4.2);
-          kids[i].style.height = Math.round(34 + boost * 64) + '%';
-          kids[i].style.opacity = (0.52 + boost * 0.45).toFixed(2);
-        }
-      };
-      const resetBars = () => {
-        for (const k of bars.children) { k.style.height = ''; k.style.opacity = ''; }
-      };
-      bars.addEventListener('pointermove', (e) => rippleBars(e.clientX));
-      bars.addEventListener('pointerdown', (e) => rippleBars(e.clientX));
-      bars.addEventListener('pointerleave', resetBars);
-      bars.addEventListener('pointerup', () => setTimeout(resetBars, 360));
-    }
     renderMarkers();
     requestAnimationFrame(() => { resizeCanvases(); render(true); });
     loop();
@@ -44634,6 +44383,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   else init();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68a6429db931a60',t:'MTc5NzA1Mzk5NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68a6429db931a60',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68a787d28537e83',t:'MTc5NzA1NDgyNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68a787d28537e83',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
