@@ -100,23 +100,62 @@ body.low-perf .panel,
 body.low-perf .transport,
 body.low-perf .dock,
 body.low-perf .stage,
+body.low-perf .stage-deck,
 body.low-perf .btn,
+body.low-perf .undo-redo-pill,
 body.low-perf .sheet,
 body.low-perf .modal,
 body.low-perf .cmd,
+body.low-perf .cmdk,
 body.low-perf .ctx-menu,
 body.low-perf .meter-drawer,
+body.low-perf .speed-drawer,
+body.low-perf .mini-transport,
+body.low-perf .sel-pill,
+body.low-perf .history-panel,
+body.low-perf .studio-loader,
+body.low-perf .sl-core-badge,
+body.low-perf .toast,
+body.low-perf .global-status,
+body.low-perf .record-status,
+body.low-perf .dz,
+body.low-perf .dz-stage,
+body.low-perf .launch-card,
+body.low-perf .rec-badge,
+body.low-perf .rec-preset-pill,
+body.low-perf .rec-anchor-hud,
+body.low-perf .rec-err,
+body.low-perf .rec-countdown,
 body.low-perf .dropcard {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 body.low-perf .panel,
+body.low-perf .stage-deck,
 body.low-perf .transport,
 body.low-perf .dock,
 body.low-perf .sheet,
 body.low-perf .modal,
-body.low-perf .cmd {
-  background: rgba(18, 19, 26, .95);
+body.low-perf .cmd,
+body.low-perf .cmdk,
+body.low-perf .speed-drawer,
+body.low-perf .mini-transport,
+body.low-perf .sel-pill,
+body.low-perf .history-panel,
+body.low-perf .toast,
+body.low-perf .dz-stage {
+  background: rgba(16, 18, 25, .94);
+}
+body.low-perf .launch-card:not(.primary) {
+  background: rgba(24, 26, 35, .94);
+}
+body.low-perf .dz-ic-ring::before,
+body.low-perf .dz-ic-ring::after,
+body.low-perf .dz-live-badge i,
+body.low-perf .launch-card.primary::after,
+body.low-perf .local-badge::before,
+body.low-perf .dz-bars i {
+  animation: none !important;
 }
 body:not(.has-audio) .topbar {
   background: transparent;
@@ -1067,11 +1106,9 @@ body.has-multitrack #wave { height: clamp(258px, 38dvh, 415px); }
   background: linear-gradient(180deg, #ffffff 0%, #eceef2 100%); color: #000000; border-color: rgba(255, 255, 255, .9);
   box-shadow: inset 0 1px 0 #fff, 0 8px 22px -6px rgba(255, 255, 255, .36);
 }
-@keyframes playHalo {
-  0%, 100% { box-shadow: inset 0 1px 0 #fff, 0 0 0 0 rgba(100, 210, 255, .48), 0 8px 22px -6px rgba(100, 210, 255, .5); }
-  50% { box-shadow: inset 0 1px 0 #fff, 0 0 0 6px rgba(100, 210, 255, 0), 0 8px 26px -4px rgba(191, 90, 242, .45); }
+body.is-playing .tbtn.main {
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 3px rgba(100, 210, 255, .36), 0 8px 22px -6px rgba(100, 210, 255, .45);
 }
-body.is-playing .tbtn.main { animation: playHalo 2s ease-in-out infinite; }
 .tbtn.main:hover { background: #ffffff; }
 .tbtn.main svg { width: 19px; height: 19px; }
 .tbtn.on { color: #d0f4ff; border-color: rgba(100, 210, 255, .56); background: rgba(100, 210, 255, .2); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
@@ -20371,7 +20408,7 @@ lamejs();
     const N = fftSize || 2048;
     const hop = N >> 2;
     const win = hann(N);
-    const { real, imag } = getFFT(N);
+    const fft = getFFT(N);
     const out = new Float32Array(Math.max(1, length));
     const norm = new Float32Array(out.length);
     const re = new Float32Array(N), im = new Float32Array(N);
@@ -20385,12 +20422,10 @@ lamejs();
         re[k] = c; im[k] = s;
         re[N - k] = c; im[N - k] = -s;
       }
-      // Inverse FFT via conjugate forward FFT
-      for (let k = 0; k < N; k++) im[k] = -im[k];
-      real(re, im);
+      fft.inverse(re, im);
       for (let i = 0; i < N && pos + i < out.length; i++) {
         const w = win[i];
-        out[pos + i] += (re[i] / N) * w;
+        out[pos + i] += re[i] * w;
         norm[pos + i] += w * w;
       }
     }
@@ -20805,9 +20840,10 @@ lamejs();
 
   /* -------------------------------------------------------------------- EQ */
   function biquadCoeffs(type, f0, gainDb, Q, fs) {
+    const safeF = clamp(f0, 10, (fs || 44100) * 0.48);
     const A = Math.pow(10, gainDb / 40);
-    const w0 = TAU * f0 / fs, cw = Math.cos(w0), sw = Math.sin(w0);
-    const alpha = sw / (2 * Q);
+    const w0 = TAU * safeF / fs, cw = Math.cos(w0), sw = Math.sin(w0);
+    const alpha = sw / (2 * Math.max(0.1, Q));
     let b0, b1, b2, a0, a1, a2;
     switch (type) {
       case 'lowshelf': {
@@ -20834,6 +20870,10 @@ lamejs();
       }
       case 'bandpass': {
         b0 = alpha; b1 = 0; b2 = -alpha;
+        a0 = 1 + alpha; a1 = -2 * cw; a2 = 1 - alpha; break;
+      }
+      case 'notch': {
+        b0 = 1; b1 = -2 * cw; b2 = 1;
         a0 = 1 + alpha; a1 = -2 * cw; a2 = 1 - alpha; break;
       }
       default: { // peaking
@@ -21308,7 +21348,7 @@ lamejs();
         out.set(res.subarray(0, Math.min(res.length, ch.length)), 0);
       }
     }
-    const fShift = (o.keepFormants ? -semitones : 0) + (o.formantSt || 0);
+    const fShift = ((o.keepFormants || o.preserveFormants) ? -semitones : 0) + (o.formantSt || 0);
     if (Math.abs(fShift) >= 0.05) out = formantShiftChannel(out, fs, fShift);
     return out;
   }
@@ -23689,8 +23729,11 @@ lamejs();
     if (mode === 'harmony') { stL = 4.0; stR = 7.0; }       // +Maj 3rd & +5th
     else if (mode === 'octave') { stL = -12.0; stR = 0.14; } // Sub-octave L + shimmer R
 
-    const wetL = pitchShiftChannel(mono, fs, stL, { preserveFormants: true }, (p) => onProgress && onProgress(p * 0.45));
-    const wetR = pitchShiftChannel(mono, fs, stR, { preserveFormants: true }, (p) => onProgress && onProgress(0.45 + p * 0.45));
+    if (onProgress) onProgress(0.08);
+    const wetL = pitchShiftChannel(mono, fs, stL, { keepFormants: true });
+    if (onProgress) onProgress(0.5);
+    const wetR = pitchShiftChannel(mono, fs, stR, { keepFormants: true });
+    if (onProgress) onProgress(0.9);
 
     const dSampL = Math.round((delayMs * 0.55 / 1000) * fs);
     const dSampR = Math.round((delayMs / 1000) * fs);
@@ -23980,8 +24023,9 @@ lamejs();
     Coincide.edge = edge;
     Coincide.until = performance.now() + 340;
     clearTimeout(Coincide.timer);
-    Coincide.timer = setTimeout(() => { fxDirty = true; }, 355);
+    Coincide.timer = setTimeout(() => { fxDirty = true; wakeLoop(); }, 355);
     fxDirty = true;
+    wakeLoop();
   }
   function checkCrossingCoincide(prevT, nextT) {
     if (!hasAudio) return;
@@ -24604,6 +24648,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     return maxPk;
   }
+  let _lastCgKey = '';
   function renderClipGuardBadge() {
     const btn = $('#btnClipGuard'), out = $('#cgPeakOut');
     if (!btn || !out) return;
@@ -24612,6 +24657,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const fmt = valid ? (displayDb >= 0 ? ('+' + displayDb.toFixed(1)) : displayDb.toFixed(1)) + ' dBTP' : '-∞ dBTP';
     const isClip = ClipGuard.latchedClip || (valid && displayDb > 0.0);
     const isHot = !isClip && valid && displayDb > -1.0;
+    const key = `${ClipGuard.enabled ? 1 : 0}|${isHot ? 1 : 0}|${isClip ? 1 : 0}|${fmt}`;
+    if (key === _lastCgKey) return;
+    _lastCgKey = key;
     btn.classList.toggle('is-armed', ClipGuard.enabled);
     btn.classList.toggle('is-off', !ClipGuard.enabled);
     btn.classList.toggle('is-hot', isHot);
@@ -24647,8 +24695,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   function initPhaseAnalysers() {
     if (!ctx || !master || phaseSplitter) return;
     phaseSplitter = ctx.createChannelSplitter(2);
-    analyserL = ctx.createAnalyser(); analyserL.fftSize = 1024;
-    analyserR = ctx.createAnalyser(); analyserR.fftSize = 1024;
+    analyserL = ctx.createAnalyser(); analyserL.fftSize = 512;
+    analyserR = ctx.createAnalyser(); analyserR.fftSize = 512;
     timeBufL = new Float32Array(analyserL.fftSize);
     timeBufR = new Float32Array(analyserR.fftSize);
     master.connect(phaseSplitter);
@@ -24755,8 +24803,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       cathedral: { sec: 4.10, decay: 1.85, damp: 0.58 }
     }[preset] || { sec: 2.25, decay: 2.2, damp: 0.50 };
     const sr = rateOverride || audioCtx.sampleRate;
-    const irL = D.makeIR(sr, cfg.sec, cfg.decay, cfg.damp);
-    const irR = D.makeIR(sr, cfg.sec * 1.03, cfg.decay, clamp(cfg.damp + 0.04, 0.1, 0.9));
+    const irL = D.makeIR(sr, { seconds: cfg.sec, decay: cfg.decay, damp: cfg.damp });
+    const irR = D.makeIR(sr, { seconds: cfg.sec * 1.03, decay: cfg.decay, damp: clamp(cfg.damp + 0.04, 0.1, 0.9) });
     const len = Math.min(irL.length, irR.length);
     const buf = audioCtx.createBuffer(2, len, sr);
     buf.copyToChannel(irL.subarray(0, len), 0);
@@ -25838,12 +25886,18 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     src._speedTrace = !src.loop ? scheduleLiveSpeedEnvelope(src, when, from, hi, P.rate) : null;
     const currentSource = src;
     const finishAtEnd = () => {
+      if (P.loop && !comparing) {
+        P.t = lo;
+        play();
+        return;
+      }
       P.t = hi; previewOnly = false;
       killSource(); P.playing = false; syncTransport(); fxDirty = true;
     };
-    const extendPastMain = !src.loop && hi > trackDur + 0.02;
+    const usingRegions = Regions.list.length > 0 && !comparing;
+    const extendPastMain = (!src.loop || usingRegions) && hi > trackDur + 0.02;
     src.onended = extendPastMain ? null : () => { if (src === currentSource) finishAtEnd(); };
-    if (Regions.list.length && !comparing && !src.loop) {
+    if (usingRegions) {
       try { src.disconnect(); } catch (e) {}
       const dummy = c.createBufferSource();
       dummy.buffer = S.buffer;
@@ -25851,6 +25905,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const muteG = c.createGain(); muteG.gain.value = 0;
       dummy.connect(muteG); muteG.connect(master);
       src = dummy;
+      src.loop = false;
       src._t0 = when; src._from = from; src._end = hi;
       src._speedTrace = scheduleLiveSpeedEnvelope(src, when, from, hi, P.rate);
       const curDummy = src;
@@ -25872,6 +25927,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (RefTrack.active && RefTrack.buffer && !comparing) startRefPlayback(when, from, hi);
     P.playing = true;
     syncTransport();
+    wakeLoop();
   }
 
   function pausePlay() {
@@ -26185,6 +26241,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       }
     }
     if (typeof updateBufferTruePeakBadge === 'function') updateBufferTruePeakBadge();
+    wakeLoop();
   }
 
   function afterEdit(keepPos) {
@@ -26238,6 +26295,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const cv = $('#slScope');
     if (!sl || sl.hidden || !cv) { _slRaf = 0; _slLastTs = 0; return; }
     _slRaf = requestAnimationFrame(drawStudioLoaderFrame);
+    if (isLowEndDevice && _slLastTs && (ts - _slLastTs) < 30) return;
     const dt = _slLastTs ? Math.min(0.1, Math.max(0.001, (ts - _slLastTs) / 1000)) : 0.016;
     _slLastTs = ts;
     if (_slTargetProg != null) {
@@ -27095,10 +27153,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const c = AC();
       const buf = c.createBuffer(d.length, d[0].length, S.rate);
       for (let i = 0; i < d.length; i++) buf.copyToChannel(d[i], i);
-      const refLufs = D.lufs(d, S.rate);
-      const mixStats = D.stats(S.data, S.rate);
-      const mixLufs = isFinite(mixStats.lufs) ? mixStats.lufs : -16;
-      const spec = D.bandSpectrumDb(d, S.rate, 32);
+      const refLufs = D.measureLufs(d, [0, d[0].length], S.rate);
+      const rawMixLufs = D.measureLufs(S.data, [0, S.data[0].length], S.rate);
+      const mixLufs = isFinite(rawMixLufs) ? rawMixLufs : -16;
+      const spec = D.analyzeSpectrumBands(d, S.rate);
       RefTrack.active = true;
       RefTrack.name = file.name.replace(/\.[^.]+$/, '');
       RefTrack.data = d;
@@ -28374,13 +28432,23 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     baseLayer.width = baseCv.width; baseLayer.height = baseCv.height;
     baseDirty = fxDirty = ovBaseDirty = true;
   }
+  const _pkLo = [], _pkHi = [], _pkRm = [];
   function computePeaks(chIdx) {
     const ci = chIdx || 0;
     const ch = S.data[ci];
     const startS = Math.floor(V.x0 * S.rate);
     const endS = Math.min(ch.length, Math.ceil((V.x0 + canvasW / V.pps) * S.rate));
     const n = Math.max(1, Math.ceil(canvasW));
-    const lo = new Float32Array(n), hi = new Float32Array(n), rms = new Float32Array(n);
+    if (!_pkLo[ci] || _pkLo[ci].length < n) {
+      _pkLo[ci] = new Float32Array(n);
+      _pkHi[ci] = new Float32Array(n);
+      _pkRm[ci] = new Float32Array(n);
+    } else {
+      _pkLo[ci].fill(0, 0, n);
+      _pkHi[ci].fill(0, 0, n);
+      _pkRm[ci].fill(0, 0, n);
+    }
+    const lo = _pkLo[ci], hi = _pkHi[ci], rms = _pkRm[ci];
     const span = Math.max(1, endS - startS);
     const step = span / n;
     const pyr = S.peakPyr && S.peakPyr[ci];
@@ -30096,6 +30164,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 
   function render(force) {
     if (!hasAudio) return;
+    if (force) wakeLoop();
     let needOv = false;
     if (baseDirty || force) { drawBase(); baseDirty = false; fxDirty = true; needOv = true; }
     if (fxDirty || force) {
@@ -31299,21 +31368,32 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     if (typeof syncSelActionPill === 'function') syncSelActionPill();
   }
+  let _lastTcNow = '', _lastTcDur = '', _lastMNow = '', _lastMiniTime = '', _lastSeekVal = -1;
   function updateTimecode() {
-    $('#tcNow').textContent = fmtTime(P.t);
-    $('#tcDur').textContent = '/ ' + fmtTime(dur());
-    $('#mNow').textContent = fmtTime(P.t, true);
-    if ($('#miniTime')) $('#miniTime').textContent = fmtTime(P.t) + ' / ' + fmtTime(dur());
-    if ($('#seekBar') && document.activeElement !== $('#seekBar')) $('#seekBar').value = dur() ? P.t / dur() * 10000 : 0;
-    if ($('#seekBar')) $('#seekBar').setAttribute('aria-valuetext', fmtTime(P.t) + ' of ' + fmtTime(dur()));
+    const d = dur();
+    const tNow = fmtTime(P.t), tDur = '/ ' + fmtTime(d), mNow = fmtTime(P.t, true);
+    const miniT = tNow + ' / ' + fmtTime(d);
+    if (tNow !== _lastTcNow) { _lastTcNow = tNow; $('#tcNow').textContent = tNow; }
+    if (tDur !== _lastTcDur) { _lastTcDur = tDur; $('#tcDur').textContent = tDur; }
+    if (mNow !== _lastMNow) { _lastMNow = mNow; $('#mNow').textContent = mNow; }
+    if ($('#miniTime') && miniT !== _lastMiniTime) { _lastMiniTime = miniT; $('#miniTime').textContent = miniT; }
+    const sb = $('#seekBar');
+    if (sb && document.activeElement !== sb) {
+      const sv = d ? Math.round((P.t / d) * 10000) : 0;
+      if (sv !== _lastSeekVal) {
+        _lastSeekVal = sv;
+        sb.value = sv;
+      }
+    }
   }
   function eCanonicalizeTime(id) { $('#' + id).value = fmtTime((id === 'inStart' ? Sel.a : Sel.b) / S.rate); }
   let selPillDismissedKey = '';
+  let _lastSelPillState = '';
   function syncSelActionPill() {
     const pill = $('#selActionPill');
     if (!pill) return;
     if (!hasAudio || !S.data || !S.data[0] || processing || importing || drag || P.playing || SpecBrush.active) {
-      pill.hidden = true;
+      if (!pill.hidden) { pill.hidden = true; _lastSelPillState = ''; }
       return;
     }
     const [a, b] = selRange();
@@ -31321,16 +31401,19 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const totalLen = S.data[0].length;
     const key = a + ':' + b;
     if ((b - a) < minSamples || (b - a) >= totalLen - 64 || selPillDismissedKey === key) {
-      pill.hidden = true;
+      if (!pill.hidden) { pill.hidden = true; _lastSelPillState = ''; }
       return;
     }
     const xa = tToX(a / S.rate), xb = tToX(b / S.rate);
     if (xb < 6 || xa > canvasW - 6) {
-      pill.hidden = true;
+      if (!pill.hidden) { pill.hidden = true; _lastSelPillState = ''; }
       return;
     }
     const hasMulti = Layer.active || Stems.clips.length > 0 || Regions.list.length > 0;
     const trk = hasMulti && typeof activeClipTrack === 'function' ? activeClipTrack() : 't1';
+    const stateKey = `${key}|${trk}|${P.loop ? 1 : 0}|${Math.round(xa)}|${Math.round(xb)}|${canvasW}|${canvasH}`;
+    if (stateKey === _lastSelPillState && !pill.hidden) return;
+    _lastSelPillState = stateKey;
     const trkTag = hasMulti ? (trk.toUpperCase() + ' · ') : '';
     if ($('#selPillDur')) $('#selPillDur').textContent = trkTag + fmtTime((b - a) / S.rate, true);
     if ($('#spDel')) $('#spDel').title = hasMulti ? `Cut selection from ${trk.toUpperCase()}` : 'Delete selection with Auto-Crossfade';
@@ -31339,8 +31422,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const pw = pill.offsetWidth || 260;
     const midX = (clamp(xa, 0, canvasW) + clamp(xb, 0, canvasW)) * 0.5;
     const leftPx = clamp(midX - pw * 0.5, 8, Math.max(8, canvasW - pw - 8));
-    const lanes = typeof getTimelineLanes === 'function' ? getTimelineLanes() : { mainTop: 28 };
-    const topPx = clamp((lanes.mainTop || 28) + 8, 28, Math.max(28, canvasH - 42));
+    const lanes = typeof getTimelineLanes === 'function' ? getTimelineLanes() : { top: 28 };
+    const topPx = clamp((lanes.top || 28) + 8, 28, Math.max(28, canvasH - 42));
     pill.style.left = Math.round(leftPx) + 'px';
     pill.style.top = Math.round(topPx) + 'px';
   }
@@ -32426,10 +32509,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     for (let i = 0; i < frames; i += block) {
       const n = Math.min(block, frames - i);
       for (let j = 0; j < n; j++) {
-        const vl = L[i + j] < -1 ? -1 : L[i + j] > 1 ? 1 : L[i + j];
+        const sL = L[i + j];
+        const vl = !Number.isFinite(sL) ? 0 : (sL < -1 ? -1 : sL > 1 ? 1 : sL);
         l[j] = vl < 0 ? Math.max(-32768, Math.round(vl * 32768)) : Math.min(32767, Math.round(vl * 32767));
         if (nch > 1) {
-          const vr = R[i + j] < -1 ? -1 : R[i + j] > 1 ? 1 : R[i + j];
+          const sR = R[i + j];
+          const vr = !Number.isFinite(sR) ? 0 : (sR < -1 ? -1 : sR > 1 ? 1 : sR);
           r[j] = vr < 0 ? Math.max(-32768, Math.round(vr * 32768)) : Math.min(32767, Math.round(vr * 32767));
         }
       }
@@ -32974,17 +33059,21 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         let o = 0;
         for (const [s0, s1] of segs) {
           const slice = ch.subarray(s0, s1);
-          out.set(slice, o);
-          const curXf = Math.min(xfS, o, slice.length);
-          if (curXf > 2 && o > curXf) {
+          const curXf = (o > 0 && slice.length > 2) ? Math.min(xfS, o, slice.length) : 0;
+          if (curXf > 2) {
+            const xBase = o - curXf;
             for (let k = 0; k < curXf; k++) {
               const g = 0.5 * (1 - Math.cos(Math.PI * (k / curXf)));
-              out[o - curXf + k] = out[o - curXf + k] * (1 - g) + slice[k] * g;
+              out[xBase + k] = out[xBase + k] * (1 - g) + slice[k] * g;
             }
+            out.set(slice.subarray(curXf), o);
+            o += slice.length - curXf;
+          } else {
+            out.set(slice, o);
+            o += slice.length;
           }
-          o += slice.length;
         }
-        return out;
+        return o < out.length ? out.subarray(0, o) : out;
       });
       Markers.list = Markers.list.map((m) => ({
         ...m,
@@ -33164,17 +33253,21 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         let o = 0;
         for (const [s0, s1] of segs) {
           const slice = ch.subarray(s0, s1);
-          out.set(slice, o);
-          const curXf = Math.min(xfS, o, slice.length);
-          if (curXf > 2 && o > curXf) {
+          const curXf = (o > 0 && slice.length > 2) ? Math.min(xfS, o, slice.length) : 0;
+          if (curXf > 2) {
+            const xBase = o - curXf;
             for (let k = 0; k < curXf; k++) {
               const g = 0.5 * (1 - Math.cos(Math.PI * (k / curXf)));
-              out[o + k] = out[o - curXf + k] * (1 - g) + out[o + k] * g;
+              out[xBase + k] = out[xBase + k] * (1 - g) + slice[k] * g;
             }
+            out.set(slice.subarray(curXf), o);
+            o += slice.length - curXf;
+          } else {
+            out.set(slice, o);
+            o += slice.length;
           }
-          o += slice.length;
         }
-        return out;
+        return o < out.length ? out.subarray(0, o) : out;
       });
       Sil.list = []; JumpCut.preview = false; ClipScan.regions = [];
       renderCutList();
@@ -34364,11 +34457,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       }
     }
     if (revBuf) {
-      const wetRev = revBuf.map((ch) => {
-        const w = D.reverb(ch, S.rate, { seconds: SendBus.revSize || 1.9, decay: 2.4, damp: SendBus.revDamp ?? 0.48, wet: 1 });
-        for (let i = 0; i < n; i++) w[i] -= ch[i];
-        return w;
-      });
+      const wetRev = revBuf.map((ch) => D.reverb(ch, S.rate, { seconds: SendBus.revSize || 1.9, decay: 2.4, damp: SendBus.revDamp ?? 0.48, wet: 1 }));
       for (let i = 0; i < n; i++) {
         out[0][i] += wetRev[0][i];
         if (outCh > 1) out[1][i] += wetRev[1][i];
@@ -35941,7 +36030,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             opts: { freqHz: Layer.carveFreq || 2200, q: Layer.carveQ || 1.1, depthDb: Layer.duckDepthDb || -12, threshDb: Layer.duckSensDb || -32, releaseMs: Layer.duckReleaseMs || 340 }
           });
           Layer.data = carved;
-          Layer.buffer = makeAudioBuffer(carved, Layer.rate || S.rate);
+          const lRate = Layer.rate || S.rate;
+          const lBuf = AC().createBuffer(carved.length, carved[0].length, lRate);
+          for (let ci = 0; ci < carved.length; ci++) lBuf.copyToChannel(carved[ci], ci);
+          Layer.buffer = lBuf;
           Layer.duck = false; Layer.duckMode = 'gain'; computeDuckCurve();
           renderLayersUI(); syncMixNodes(); baseDirty = fxDirty = true;
           haptic(10);
@@ -37773,7 +37865,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     c.save();
     if (DynEQ.enabled) c.setLineDash([4, 3]);
     c.beginPath();
-    for (let x = 0; x <= w; x++) {
+    for (let x = 0; x <= w; x += 2) {
       const f = Math.pow(10, lMin + (x / w) * lRange);
       let db = 0;
       for (const b of bands) {
@@ -38927,6 +39019,14 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (Layer.active && Layer.data) {
         entries.push({ name: 'layer.wav', data: await runTask({ act: 'wav', data: cloneData(Layer.data), rate: Layer.rate, bits: 32 }) });
       }
+      if (Layer.active && Array.isArray(Layer.clips) && Layer.clips.length) {
+        for (let i = 0; i < Layer.clips.length; i++) {
+          const cl = Layer.clips[i];
+          if (cl && cl.data && cl.data[0]) {
+            entries.push({ name: `layer_clips/clip_${i}.wav`, data: await runTask({ act: 'wav', data: cloneData(cl.data), rate: cl.rate || Layer.rate || S.rate, bits: 32 }) });
+          }
+        }
+      }
       for (let i = 0; i < Stems.clips.length; i++) {
         const st = Stems.clips[i];
         entries.push({ name: `stems/stem_${i}.wav`, data: await runTask({ act: 'wav', data: cloneData(st.data), rate: st.rate, bits: 32 }) });
@@ -38962,6 +39062,18 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const layerBytes = entries.get('layer.wav');
     if (layerBytes) {
       layer = await decodeToData(layerBytes.buffer.slice(layerBytes.byteOffset, layerBytes.byteOffset + layerBytes.byteLength), 'layer.wav');
+    }
+    if (proj.layer && Array.isArray(proj.layer.clips)) {
+      for (let i = 0; i < proj.layer.clips.length; i++) {
+        const cb = entries.get(`layer_clips/clip_${i}.wav`);
+        if (cb) {
+          const decoded = await decodeToData(cb.buffer.slice(cb.byteOffset, cb.byteOffset + cb.byteLength), `clip_${i}.wav`);
+          if (decoded && decoded.data) {
+            proj.layer.clips[i].data = decoded.data;
+            proj.layer.clips[i].rate = decoded.rate || proj.layer.clips[i].rate || proj.rate;
+          }
+        }
+      }
     }
     const stems = [];
     if (Array.isArray(proj.stems)) {
@@ -39086,16 +39198,21 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         for (let idx = 0; idx < keep.length; idx++) {
           const r = keep[idx];
           const sl = c.subarray(r[0], r[1]);
-          buf.set(sl, o);
-          if (xfS > 3 && idx > 0 && o >= xfS && sl.length >= xfS) {
-            for (let k = 0; k < xfS; k++) {
-              const g = 0.5 * (1 - Math.cos(Math.PI * (k / xfS)));
-              buf[o + k] = buf[o - xfS + k] * (1 - g) + sl[k] * g;
+          const curXf = (xfS > 3 && idx > 0 && o >= xfS && sl.length > 2) ? Math.min(xfS, o, sl.length) : 0;
+          if (curXf > 2) {
+            const xBase = o - curXf;
+            for (let k = 0; k < curXf; k++) {
+              const g = 0.5 * (1 - Math.cos(Math.PI * (k / curXf)));
+              buf[xBase + k] = buf[xBase + k] * (1 - g) + sl[k] * g;
             }
+            buf.set(sl.subarray(curXf), o);
+            o += sl.length - curXf;
+          } else {
+            buf.set(sl, o);
+            o += sl.length;
           }
-          o += sl.length;
         }
-        return buf;
+        return o < buf.length ? buf.subarray(0, o) : buf;
       });
       Sel.a = 0; Sel.b = S.data[0].length;
       P.t = 0;
@@ -40062,10 +40179,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       box.appendChild(b);
     });
   }
-  function drawRecMeter() {
+  let _recLastTs = 0;
+  function drawRecMeter(ts) {
     const cv = $('#recCanvas');
-    if (!cv || !panelNode || panelNode.id !== 'recordPanel') { recRaf = 0; return; }
+    if (!cv || !panelNode || panelNode.id !== 'recordPanel') { recRaf = 0; _recLastTs = 0; return; }
     recRaf = requestAnimationFrame(drawRecMeter);
+    if (isLowEndDevice && ts && _recLastTs && (ts - _recLastTs) < 30) return;
+    if (ts) _recLastTs = ts;
     const w = Math.max(1, Math.floor(cv.clientWidth)), h = Math.max(1, Math.floor(cv.clientHeight || 138));
     const d = Math.min(window.devicePixelRatio || 1, 2);
     if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
@@ -42278,7 +42398,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   const MACRO_STEPS = {
     hp85:      { label: 'High-pass 85 Hz',    apply: (d, r, sr) => D.eq(d, r, sr, [{ f: 85, gain: 0, q: 0.707, type: 'highpass' }]) },
     deess:     { label: 'De-ess (-5 dB)',     apply: (d, r, sr) => D.deess(d, r, sr, { freq: 6500, reductionDb: 5 }) },
-    dereverb:  { label: 'De-Reverb 45%',      apply: (d, r, sr) => D.dereverb(d, r, sr, 0.45) },
+    dereverb:  { label: 'De-Reverb 45%',      apply: (d, r, sr) => D.dereverb(d, r, sr, { amount: 0.45 }) },
     declip:    { label: 'De-clipper repair',  apply: (d, r, sr) => D.declip(d, r, sr, { threshold: 0.97, headroomDb: -1.5 }) },
     compress:  { label: 'Compress (3:1)',     apply: (d, r, sr) => D.compress(d, r, sr, { thresholdDb: -18, ratio: 3, attackMs: 10, releaseMs: 140, makeupDb: 2.5, ceilingDb: -1 }) },
     norm16:    { label: 'Normalize -16 LUFS', apply: (d, r, sr) => D.normalize(d, r, { mode: 'lufs', targetDb: -16, ceilingDb: -1 }, sr) },
@@ -44083,31 +44203,23 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const x = padX + i * (segW + gap);
         const lit = u <= ch.val;
         const isPk = ch.pk > 0.04 && i === pkSeg;
-        let col = u < 0.62 ? '#30d158' : (u < 0.84 ? '#64d2ff' : (u < 0.93 ? '#ffd60a' : '#ff453a'));
         if (lit || isPk) {
-          c.fillStyle = col;
+          c.fillStyle = u < 0.62 ? '#30d158' : (u < 0.84 ? '#64d2ff' : (u < 0.93 ? '#ffd60a' : '#ff453a'));
           c.globalAlpha = isPk && !lit ? 0.95 : 0.92;
         } else {
           c.fillStyle = 'rgba(255, 255, 255, 0.09)';
           c.globalAlpha = 1;
         }
-        c.beginPath();
-        c.roundRect ? c.roundRect(x, ch.y, segW, barH, 1.8) : c.rect(x, ch.y, segW, barH);
-        c.fill();
+        c.fillRect(x, ch.y, segW, barH);
       }
       c.globalAlpha = 1;
-      if (ch.val > 0.04) {
-        const gx = padX + ch.val * trackW;
-        const g = c.createRadialGradient(gx, ch.y + barH * 0.5, 0, gx, ch.y + barH * 0.5, 14);
-        g.addColorStop(0, ch.val > 0.92 ? 'rgba(255,69,58,.42)' : 'rgba(100,210,255,.35)');
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        c.fillStyle = g;
-        c.fillRect(Math.max(0, gx - 14), ch.y - 2, 28, barH + 4);
-      }
     }
   }
+  function wakeLoop() {
+    if (!rafId && hasAudio) rafId = requestAnimationFrame(loop);
+  }
   function loop() {
-    rafId = requestAnimationFrame(loop);
+    rafId = 0;
     if (!hasAudio) return;
     const nowMs = performance.now();
     if (P.playing) {
@@ -44151,11 +44263,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         }
         syncTxActivePlayhead(P.t);
       }
-      if (!isLowEndDevice || (nowMs - _lastFxPlayAt >= 32)) {
+      const fxInt = isLowEndDevice ? 28 : 16;
+      if (nowMs - _lastFxPlayAt >= fxInt) {
         _lastFxPlayAt = nowMs;
         fxDirty = true;
       }
-      if (nowMs - _lastOvAt >= 95) {
+      const ovInt = isLowEndDevice ? 140 : 95;
+      if (nowMs - _lastOvAt >= ovInt) {
         _lastOvAt = nowMs;
         drawOverview();
       }
@@ -44166,7 +44280,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         baseDirty = true;
       }
     }
-    if (nowMs - _lastMeterAt >= 32) {
+
+    const vuActive = VuState.l > 0.004 || VuState.r > 0.004 || VuState.pkL > 0.004 || VuState.pkR > 0.004 || VuState.db > -95 || nowMs < VuState.clipUntil;
+    const meterInt = isLowEndDevice ? 45 : 32;
+    if ((P.playing || vuActive || $('#vuCanvas')?.dataset.init !== '1') && nowMs - _lastMeterAt >= meterInt) {
       _lastMeterAt = nowMs;
       const grBar = $('#fxGrBar'), grVal = $('#fxGrVal');
       if (fxCompNode && grBar && grVal) {
@@ -44176,7 +44293,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       }
       let targetL = 0, targetR = 0, instPeakDb = -96;
       if (analyser && P.playing) {
-        analyser.getByteFrequencyData(analyserBuf);
+        const eqCv = $('#eqCanvas');
+        const eqAcc = eqCv && eqCv.closest('.acc');
+        const eqVisible = !!(eqCv && eqAcc && eqAcc.classList.contains('open') && !eqCv.closest('[hidden]') && eqCv.clientWidth > 0);
+        if (eqVisible || DynEQ.enabled) analyser.getByteFrequencyData(analyserBuf);
         if (DynEQ.enabled && P.liveFx && !P.liveBypass && !comparing && !FXRack.bypass.hpEq && ctx && fxLowNode) {
           const nyq = (ctx.sampleRate || S.rate || 48000) * 0.5;
           const bins = analyserBuf.length;
@@ -44208,9 +44328,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           DynEQ.grMaxDb = maxEx;
           if ($('#eqDynGrOut')) $('#eqDynGrOut').textContent = `Dyn Δ: ${maxEx.toFixed(1)} dB`;
         }
-        const eqCv = $('#eqCanvas');
-        const eqAcc = eqCv && eqCv.closest('.acc');
-        if (eqCv && eqCv.clientWidth > 0 && (!eqAcc || eqAcc.classList.contains('open'))) drawEqCurve();
+        if (eqVisible) drawEqCurve();
         if (analyserL && analyserR && timeBufL && timeBufR) {
           analyserL.getFloatTimeDomainData(timeBufL);
           analyserR.getFloatTimeDomainData(timeBufR);
@@ -44270,28 +44388,28 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         }
       }
       // Ballistic smoothing: fast attack, natural VU release
-      VuState.l = targetL > VuState.l ? VuState.l + (targetL - VuState.l) * 0.62 : VuState.l * 0.84;
-      VuState.r = targetR > VuState.r ? VuState.r + (targetR - VuState.r) * 0.62 : VuState.r * 0.84;
+      VuState.l = targetL > VuState.l ? VuState.l + (targetL - VuState.l) * 0.62 : (VuState.l < 0.003 ? 0 : VuState.l * 0.80);
+      VuState.r = targetR > VuState.r ? VuState.r + (targetR - VuState.r) * 0.62 : (VuState.r < 0.003 ? 0 : VuState.r * 0.80);
       if (VuState.l >= VuState.pkL) { VuState.pkL = VuState.l; VuState.holdL = nowMs + 750; }
-      else if (nowMs > VuState.holdL) { VuState.pkL *= 0.91; }
+      else if (nowMs > VuState.holdL) { VuState.pkL = VuState.pkL < 0.003 ? 0 : VuState.pkL * 0.88; }
       if (VuState.r >= VuState.pkR) { VuState.pkR = VuState.r; VuState.holdR = nowMs + 750; }
-      else if (nowMs > VuState.holdR) { VuState.pkR *= 0.91; }
-      VuState.db = P.playing ? (instPeakDb > VuState.db ? instPeakDb : VuState.db * 0.88 + instPeakDb * 0.12) : Math.max(-96, VuState.db - 3.5);
+      else if (nowMs > VuState.holdR) { VuState.pkR = VuState.pkR < 0.003 ? 0 : VuState.pkR * 0.88; }
+      VuState.db = P.playing ? (instPeakDb > VuState.db ? instPeakDb : VuState.db * 0.88 + instPeakDb * 0.12) : Math.max(-96, VuState.db - 4.5);
 
-      if (VuState.l > 0.004 || VuState.r > 0.004 || VuState.pkL > 0.004 || P.playing || $('#vuCanvas')?.dataset.init !== '1') {
-        if ($('#vuCanvas')) {
-          $('#vuCanvas').dataset.init = '1';
-          drawVuStrip($('#vuCanvas'), VuState.l, VuState.r, VuState.pkL, VuState.pkR, false);
-        }
-        const dbEl = $('#vuDbOut');
-        if (dbEl) {
-          const showDb = P.playing && VuState.db > -60;
-          dbEl.textContent = showDb ? (VuState.db >= -0.1 ? '0.0' : VuState.db.toFixed(1)) : '-∞';
-          dbEl.classList.toggle('hot', showDb && VuState.db > -6 && VuState.db <= -0.5);
-          dbEl.classList.toggle('clip', nowMs < VuState.clipUntil);
-        }
-        if ($('#vuClipLed')) $('#vuClipLed').classList.toggle('on', nowMs < VuState.clipUntil);
+      if ($('#vuCanvas')) {
+        $('#vuCanvas').dataset.init = '1';
+        drawVuStrip($('#vuCanvas'), VuState.l, VuState.r, VuState.pkL, VuState.pkR, false);
       }
+      const dbEl = $('#vuDbOut');
+      if (dbEl) {
+        const showDb = P.playing && VuState.db > -60;
+        const nextTxt = showDb ? (VuState.db >= -0.1 ? '0.0' : VuState.db.toFixed(1)) : '-∞';
+        if (dbEl.textContent !== nextTxt) dbEl.textContent = nextTxt;
+        dbEl.classList.toggle('hot', showDb && VuState.db > -6 && VuState.db <= -0.5);
+        dbEl.classList.toggle('clip', nowMs < VuState.clipUntil);
+      }
+      if ($('#vuClipLed')) $('#vuClipLed').classList.toggle('on', nowMs < VuState.clipUntil);
+
       const mDrawer = $('#meterDrawer');
       if (mDrawer && mDrawer.classList.contains('on') && $('#meterStereoCanvas')) {
         drawVuStrip($('#meterStereoCanvas'), VuState.l, VuState.r, VuState.pkL, VuState.pkR, true);
@@ -44303,6 +44421,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       }
     }
     render(false);
+    const stillVu = VuState.l > 0.004 || VuState.r > 0.004 || VuState.pkL > 0.004 || VuState.pkR > 0.004 || VuState.db > -95 || nowMs < VuState.clipUntil;
+    if (P.playing || drag || pinch || baseDirty || fxDirty || stillVu || Coincide.until > nowMs) {
+      rafId = requestAnimationFrame(loop);
+    }
   }
 
   /* Responsive workspace and quality-of-life tools. */
@@ -44448,7 +44570,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (rec && rec.stream) rec.stream.getTracks().forEach(t=>t.stop());
     });
     window.addEventListener('beforeunload', e => {
-      if (hasAudio && (processing || importing || recActive || $('#saveStatus').textContent !== 'Saved on this device')) { e.preventDefault(); e.returnValue = ''; }
+      if (hasAudio && (processing || importing || recActive || $('#saveStatus').textContent === 'Unsaved changes')) { e.preventDefault(); e.returnValue = ''; }
+    });
+    ['pointerdown', 'pointermove', 'wheel', 'keydown', 'input', 'change'].forEach((ev) => {
+      window.addEventListener(ev, () => { if (hasAudio) wakeLoop(); }, { passive: true, capture: true });
     });
   }
 
@@ -44464,11 +44589,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     // interactive harmonic equaliser bars in the dropzone
     const bars = $('#dzBars');
     if (bars) {
-      const nBars = window.innerWidth < 760 ? 32 : 44;
+      const nBars = isLowEndDevice ? 22 : 44;
       for (let i = 0; i < nBars; i++) {
         const b = document.createElement('i');
-        b.style.animationDelay = (i * 0.055).toFixed(2) + 's';
-        b.style.animationDuration = (1.1 + (i % 5) * 0.18).toFixed(2) + 's';
+        if (isLowEndDevice) {
+          const u = i / Math.max(1, nBars - 1);
+          b.style.height = Math.round(28 + 56 * Math.abs(Math.sin(u * Math.PI * 2.5))) + '%';
+          b.style.opacity = '0.62';
+        } else {
+          b.style.animationDelay = (i * 0.055).toFixed(2) + 's';
+          b.style.animationDuration = (1.1 + (i % 5) * 0.18).toFixed(2) + 's';
+        }
         bars.appendChild(b);
       }
       const rippleBars = (clientX) => {
@@ -44503,6 +44634,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   else init();
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68a6429db931a60',t:'MTc5NzA1Mzk5NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68a6429db931a60',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
