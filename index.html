@@ -1772,7 +1772,7 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
   background: rgba(255, 255, 255, .28); pointer-events: none;
 }
 .eq-fader-fill {
-  position: absolute; left: 50%; top: 50%; width: 5px; height: 50%;
+  position: absolute; left: 50%; top: 50%; width: 5px; height: calc(50% - 10px);
   transform-origin: 50% 0;
   transform: translate3d(-50%, 0, 0) scaleY(0);
   will-change: transform;
@@ -1822,9 +1822,12 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
   position: sticky; top: 0; z-index: 4;
   display: flex; flex-direction: column; gap: 7px;
   margin: 0 -2px 10px; padding: 4px 2px 6px;
-  background: rgba(18, 20, 28, .92);
+  background: rgba(18, 20, 28, .96);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+.sheet-b .fx-filter-wrap {
+  top: -14px; margin-top: -14px; padding-top: 14px;
 }
 .fx-search-box {
   display: flex; align-items: center; gap: 7px;
@@ -31725,8 +31728,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           <b class="eq-fader-val" id="eqLowOut">0.0</b>
           <div class="eq-fader-track" role="slider" aria-label="Low 120 Hz gain" aria-valuemin="-18" aria-valuemax="18" aria-valuenow="0" tabindex="0">
             <div class="eq-fader-zero"></div>
-            <div class="eq-fader-fill" style="background:#64d2ff;top:50%;height:0%"></div>
-            <div class="eq-fader-thumb" style="top:50%"></div>
+            <div class="eq-fader-fill" style="background:#64d2ff"></div>
+            <div class="eq-fader-thumb"></div>
           </div>
           <span class="eq-fader-freq">120 Hz</span>
         </div>
@@ -31735,8 +31738,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           <b class="eq-fader-val" id="eqLowMidOut">0.0</b>
           <div class="eq-fader-track" role="slider" aria-label="Low-Mid gain" aria-valuemin="-18" aria-valuemax="18" aria-valuenow="0" tabindex="0">
             <div class="eq-fader-zero"></div>
-            <div class="eq-fader-fill" style="background:#30d158;top:50%;height:0%"></div>
-            <div class="eq-fader-thumb" style="top:50%"></div>
+            <div class="eq-fader-fill" style="background:#30d158"></div>
+            <div class="eq-fader-thumb"></div>
           </div>
           <span class="eq-fader-freq" id="eqLowMidFOut">320 Hz</span>
         </div>
@@ -31745,8 +31748,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           <b class="eq-fader-val" id="eqMidOut">0.0</b>
           <div class="eq-fader-track" role="slider" aria-label="Mid gain" aria-valuemin="-18" aria-valuemax="18" aria-valuenow="0" tabindex="0">
             <div class="eq-fader-zero"></div>
-            <div class="eq-fader-fill" style="background:#ffd60a;top:50%;height:0%"></div>
-            <div class="eq-fader-thumb" style="top:50%"></div>
+            <div class="eq-fader-fill" style="background:#ffd60a"></div>
+            <div class="eq-fader-thumb"></div>
           </div>
           <span class="eq-fader-freq" id="eqMidFOut">1.2 kHz</span>
         </div>
@@ -31755,8 +31758,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           <b class="eq-fader-val" id="eqPresOut">0.0</b>
           <div class="eq-fader-track" role="slider" aria-label="Presence gain" aria-valuemin="-18" aria-valuemax="18" aria-valuenow="0" tabindex="0">
             <div class="eq-fader-zero"></div>
-            <div class="eq-fader-fill" style="background:#bf5af2;top:50%;height:0%"></div>
-            <div class="eq-fader-thumb" style="top:50%"></div>
+            <div class="eq-fader-fill" style="background:#bf5af2"></div>
+            <div class="eq-fader-thumb"></div>
           </div>
           <span class="eq-fader-freq" id="eqPresFOut">3.6 kHz</span>
         </div>
@@ -31765,8 +31768,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           <b class="eq-fader-val" id="eqHighOut">0.0</b>
           <div class="eq-fader-track" role="slider" aria-label="High 9 kHz gain" aria-valuemin="-18" aria-valuemax="18" aria-valuenow="0" tabindex="0">
             <div class="eq-fader-zero"></div>
-            <div class="eq-fader-fill" style="background:#ff9f0a;top:50%;height:0%"></div>
-            <div class="eq-fader-thumb" style="top:50%"></div>
+            <div class="eq-fader-fill" style="background:#ff9f0a"></div>
+            <div class="eq-fader-thumb"></div>
           </div>
           <span class="eq-fader-freq">9 kHz</span>
         </div>
@@ -36849,7 +36852,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (!c || !c.col) return;
     const norm = (g + 18) / 36;
     const trackH = (c.track && c.track.clientHeight) || 132;
-    const yPx = (1 - norm) * trackH;
+    const pad = 10;
+    const yPx = pad + (1 - norm) * Math.max(1, trackH - pad * 2);
     if (c.out) c.out.textContent = (g > 0 ? '+' : '') + g.toFixed(1);
     if (c.thumb) c.thumb.style.transform = `translate3d(-50%, ${yPx.toFixed(1)}px, 0) translateY(-50%)${isDragging ? ' scale(1.08)' : ''}`;
     if (c.fill) {
