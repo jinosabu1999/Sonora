@@ -935,7 +935,7 @@ body.has-multitrack #wave { height: clamp(258px, 38dvh, 415px); }
   animation: spin 1.05s linear infinite;
 }
 #slRingArc {
-  transition: stroke-dashoffset 180ms ease-out;
+  transition: none;
 }
 .sl-core-badge {
   position: relative; z-index: 2; width: 58px; height: 58px; border-radius: 50%;
@@ -967,9 +967,9 @@ body.has-multitrack #wave { height: clamp(258px, 38dvh, 415px); }
   background: rgba(255, 255, 255, .10);
 }
 .sl-rail i {
-  display: block; height: 100%; width: 0%; min-width: 6px; border-radius: 99px;
+  display: block; height: 100%; width: 0%; min-width: 0; border-radius: 99px;
   background: linear-gradient(90deg, #64d2ff, #8e8dff);
-  transition: width 180ms ease-out;
+  transition: none;
 }
 .sl-rail.is-indet i {
   width: 40%; animation: slSlide 1.15s ease-in-out infinite;
@@ -1819,7 +1819,12 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 .eq-sr-inputs { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 /* Effects Category Filter Bar, Search Box & New Badge */
 .fx-filter-wrap {
-  display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px;
+  position: sticky; top: 0; z-index: 4;
+  display: flex; flex-direction: column; gap: 7px;
+  margin: 0 -2px 10px; padding: 4px 2px 6px;
+  background: rgba(18, 20, 28, .92);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
 }
 .fx-search-box {
   display: flex; align-items: center; gap: 7px;
@@ -2503,33 +2508,17 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 .scrim { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .58); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity var(--med); }
 .scrim.on { opacity: 1; pointer-events: auto; }
 .sheet {
-  position: fixed; z-index: 61; left: 0; right: 0; bottom: 0; height: min(58dvh, 520px); max-height: 92dvh;
+  position: fixed; z-index: 61; left: 0; right: 0; bottom: 0; height: 92dvh; max-height: 92dvh;
   background: linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.01) 18%), rgba(20, 20, 26, .88);
   backdrop-filter: blur(40px) saturate(210%); -webkit-backdrop-filter: blur(40px) saturate(210%);
   border-top: 1px solid rgba(255, 255, 255, .22);
   border-radius: 30px 30px 0 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 -22px 64px -20px #000;
-  transform: translateY(102%); transition: transform 320ms cubic-bezier(.22, 1.08, .36, 1), height 240ms var(--ease);
+  transform: translateY(102%); transition: transform 320ms cubic-bezier(.22, 1.08, .36, 1);
   display: flex; flex-direction: column; padding-bottom: var(--sab);
 }
 .sheet.dragging { transition: none !important; }
 .sheet.on { transform: translateY(0); }
-.sheet[data-snap="peek"] { height: min(34dvh, 270px); }
-.sheet[data-snap="half"] { height: min(58dvh, 520px); }
-.sheet[data-snap="full"] { height: 92dvh; }
 .sheet.is-tall { height: 92dvh; max-height: 92dvh; }
-.sheet-snap-btn {
-  display: inline-flex; align-items: center; gap: 5px;
-  height: 28px; padding: 0 10px; border-radius: 999px;
-  font: 650 11px/1 ui-monospace, monospace; letter-spacing: .02em;
-  color: var(--txt-2); background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(255, 255, 255, .14); cursor: pointer;
-}
-.sheet-snap-btn:hover { color: var(--txt); border-color: rgba(100, 210, 255, .45); }
-.sheet-snap-dots { display: inline-flex; gap: 2.5px; align-items: center; }
-.sheet-snap-dots i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.28); display: block; }
-.sheet[data-snap="peek"] .sheet-snap-dots i:nth-child(1),
-.sheet[data-snap="half"] .sheet-snap-dots i:nth-child(2),
-.sheet[data-snap="full"] .sheet-snap-dots i:nth-child(3) { background: var(--acc); box-shadow: 0 0 6px var(--acc); }
 .sheet:not(.on), .modal:not(.on), .cmdk:not(.on) { visibility: hidden; }
 .sheet.on, .modal.on, .cmdk.on { visibility: visible; }
 .sheet-grip { width: 40px; height: 4.5px; border-radius: 99px; background: rgba(255,255,255,.28); margin: 9px auto 4px; flex: none; }
@@ -2951,47 +2940,6 @@ body.overlay-open { overflow: hidden; }
   transition: left 80ms linear, background 120ms ease;
 }
 .phase-wrap output { font: 650 11.5px/1 ui-monospace, monospace; min-width: 44px; text-align: right; color: var(--green); }
-
-.gonio-box {
-  display: flex; flex-direction: column; gap: 7px;
-  padding: 9px 10px; border-radius: 13px; background: var(--well);
-  border: 1px solid rgba(255,255,255,.09);
-}
-.gonio-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-}
-.gonio-title {
-  font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: var(--txt-3); font-weight: 660;
-}
-.gonio-meta {
-  display: flex; align-items: center; gap: 6px;
-}
-.gonio-stats { font: 650 10.5px/1 ui-monospace, monospace; color: var(--acc); }
-.gonio-mode-btn {
-  padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 650;
-  color: var(--txt-2); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
-}
-.gonio-mode-btn:hover { color: #fff; background: rgba(100,210,255,.18); }
-#gonioCanvas {
-  display: block; width: 100%; height: 168px; border-radius: 10px;
-  background: radial-gradient(circle at 50% 62%, rgba(22, 30, 44, .75), rgba(7, 9, 14, .98));
-  border: 1px solid rgba(255,255,255,.08);
-}
-.gonio-foot {
-  display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--txt-3);
-}
-.gonio-ms-bar {
-  flex: 1; height: 6px; border-radius: 999px; overflow: hidden; display: flex;
-  background: rgba(255,255,255,.08);
-}
-.gonio-ms-mid { background: #64d2ff; height: 100%; transition: width 70ms linear; }
-.gonio-ms-side { background: #bf5af2; height: 100%; transition: width 70ms linear; }
-.gonio-warn {
-  font: 650 10px/1 ui-monospace, monospace; padding: 2px 7px; border-radius: 999px;
-  background: rgba(48,209,88,.14); color: #7ef2a3;
-}
-.gonio-warn.wide { background: rgba(255,214,10,.16); color: #ffe066; }
-.gonio-warn.bad { background: rgba(255,69,58,.2); color: #ff827a; }
 
 .tx-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .tx-mode-seg {
@@ -3503,25 +3451,6 @@ body.midi-learn-active [data-midi-target].midi-armed {
           <span>Phase</span>
           <div class="phase-track"><div class="phase-mid"></div><div class="phase-dot" id="mPhaseDot"></div></div>
           <output id="mPhaseVal">+1.00</output>
-        </div>
-        <div class="gonio-box" id="gonioBox">
-          <div class="gonio-head">
-            <span class="gonio-title">Lissajous Goniometer &amp; Phase Scope</span>
-            <div class="gonio-meta">
-              <span class="gonio-stats" id="gonioStatsOut">Width 0% · Center</span>
-              <button type="button" class="gonio-mode-btn" id="btnGonioMode" title="Switch between X/Y Lissajous and Polar Vectorscope">Lissajous</button>
-            </div>
-          </div>
-          <canvas id="gonioCanvas" width="640" height="336" aria-label="Lissajous Goniometer stereo phase scope"></canvas>
-          <div class="gonio-foot">
-            <span>Mid</span>
-            <div class="gonio-ms-bar" title="Mid vs Side stereo energy ratio">
-              <div class="gonio-ms-mid" id="gonioMidFill" style="width:100%"></div>
-              <div class="gonio-ms-side" id="gonioSideFill" style="width:0%"></div>
-            </div>
-            <span>Side</span>
-            <span class="gonio-warn" id="gonioPhaseWarn">In-Phase</span>
-          </div>
         </div>
       </div>
 
@@ -4108,10 +4037,9 @@ body.midi-learn-active [data-midi-target].midi-armed {
 <!-- ============================================================ overlays -->
 <div class="scrim" id="scrim"></div>
 
-<div class="sheet" id="sheet" data-snap="half" role="dialog" aria-modal="true" aria-label="Panel">
-  <div class="sheet-grip" title="Drag up/down for Peek, Half, or Full"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Panel">
+  <div class="sheet-grip" title="Swipe down to close"></div>
   <div class="sheet-h"><h3 id="sheetTitle">Panel</h3><div class="spacer"></div>
-    <button type="button" class="sheet-snap-btn" id="sheetSnapBtn" title="Cycle sheet height: Peek / Half / Full"><span class="sheet-snap-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="sheetSnapLbl">Half</span></button>
     <button class="btn icon sm ghost" id="sheetClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-b" id="sheetBody"></div>
@@ -4150,7 +4078,7 @@ body.midi-learn-active [data-midi-target].midi-armed {
     <div class="sl-reactor" aria-hidden="true">
       <svg class="sl-ring-svg is-indet" id="slRingSvg" viewBox="0 0 82 82" fill="none">
         <circle cx="41" cy="41" r="35" stroke="rgba(255,255,255,.10)" stroke-width="4.5"/>
-        <circle id="slRingArc" cx="41" cy="41" r="35" stroke="#64d2ff" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="219.91" stroke-dashoffset="155"/>
+        <circle id="slRingArc" cx="41" cy="41" r="35" stroke="#64d2ff" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="219.91" stroke-dashoffset="219.91"/>
       </svg>
       <div class="sl-core-badge">
         <b id="slPct">LIVE</b>
@@ -26385,8 +26313,58 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       fr.readAsArrayBuffer(file);
     });
   }
+  function renderStudioLoaderProg() {
+    const sl = $('#studioLoader');
+    if (!sl || sl.hidden) return;
+    const msg = _slMsg;
+    const hasProg = _slTargetProg != null;
+    const p = hasProg ? clamp(_slDisplayProg, 0, 1) : null;
+    const pctVal = p != null ? Math.round(p * 100) : null;
+    if ($('#slTitle')) $('#slTitle').textContent = msg + (pctVal != null ? ' · ' + pctVal + '%' : '…');
+    if ($('#slPct')) $('#slPct').textContent = pctVal != null ? pctVal + '%' : '…';
+    if ($('#slRingSvg') && $('#slRingArc')) {
+      $('#slRingSvg').classList.toggle('is-indet', !hasProg);
+      $('#slRingArc').style.strokeDashoffset = hasProg
+        ? (219.91 * (1 - clamp(pctVal / 100, 0, 1))).toFixed(2)
+        : '155';
+    }
+    if ($('#slRail') && $('#slRailBar')) {
+      $('#slRail').classList.toggle('is-indet', !hasProg);
+      $('#slRailBar').style.width = hasProg ? pctVal + '%' : '';
+    }
+  }
+  function tickStudioLoaderAnim(ts) {
+    _slRaf = 0;
+    const sl = $('#studioLoader');
+    if (!sl || sl.hidden || _slTargetProg == null) { _slLastTs = 0; return; }
+    const dt = _slLastTs ? clamp((ts - _slLastTs) / 1000, 0.004, 0.1) : 0.016;
+    _slLastTs = ts;
+    if (_slAutoCap != null && _slTargetProg < _slAutoCap) {
+      const gap = _slAutoCap - _slTargetProg;
+      _slTargetProg = Math.min(_slAutoCap, _slTargetProg + Math.max(0.015, gap * 0.45) * dt);
+    }
+    const diff = _slTargetProg - _slDisplayProg;
+    if (Math.abs(diff) <= 0.003) {
+      _slDisplayProg = _slTargetProg;
+    } else {
+      _slDisplayProg += diff * Math.min(1, dt * 14);
+    }
+    renderStudioLoaderProg();
+    if (_slDisplayProg < _slTargetProg || (_slAutoCap != null && _slTargetProg < _slAutoCap)) {
+      _slRaf = requestAnimationFrame(tickStudioLoaderAnim);
+    } else {
+      _slLastTs = 0;
+    }
+  }
+  function startStudioLoaderAnim() {
+    if (_slRaf) return;
+    _slLastTs = 0;
+    _slRaf = requestAnimationFrame(tickStudioLoaderAnim);
+  }
   function stopStudioLoaderAnim() {
     _slAutoCap = null;
+    if (_slRaf) { cancelAnimationFrame(_slRaf); _slRaf = 0; }
+    _slLastTs = 0;
   }
   function busy(on, txt, prog, meta) {
     if (meta) _loaderMeta = Object.assign({}, _loaderMeta || {}, meta);
@@ -26403,9 +26381,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (meta && typeof meta.onCancel === 'function') activeCancelHook = meta.onCancel;
       if (prog != null) {
         const nextP = clamp(prog, 0, 1);
-        _slDisplayProg = nextP;
+        if (_slTargetProg == null || nextP < _slDisplayProg) _slDisplayProg = nextP;
         _slTargetProg = nextP;
         _slProg = nextP;
+        if (nextP >= 1) _slDisplayProg = 1;
       } else {
         _slTargetProg = null;
         _slDisplayProg = 0;
@@ -26423,10 +26402,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       sl.hidden = !useModalLoader;
       if (useModalLoader) {
         const msg = _slMsg;
-        const hasProg = _slTargetProg != null;
-        const pctVal = hasProg ? Math.round(_slDisplayProg * 100) : null;
-        if ($('#slTitle')) $('#slTitle').textContent = msg + (pctVal != null ? ' · ' + pctVal + '%' : '…');
-        if ($('#slPct')) $('#slPct').textContent = pctVal != null ? pctVal + '%' : '…';
         if ($('#slFile')) {
           const fn = _loaderMeta && _loaderMeta.name ? (_loaderMeta.name + (_loaderMeta.size ? ' · ' + fmtBytes(_loaderMeta.size) : '')) : '';
           $('#slFile').hidden = !fn;
@@ -26443,25 +26418,21 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           ];
           $('#slMood').textContent = (_loaderMeta && _loaderMeta.mood) || moods[activeStep] || moods[1];
         }
-        if ($('#slRingSvg') && $('#slRingArc')) {
-          $('#slRingSvg').classList.toggle('is-indet', !hasProg);
-          $('#slRingArc').style.strokeDashoffset = hasProg
-            ? (219.91 * (1 - clamp(_slDisplayProg, 0.03, 1))).toFixed(2)
-            : '155';
-        }
-        if ($('#slRail') && $('#slRailBar')) {
-          $('#slRail').classList.toggle('is-indet', !hasProg);
-          $('#slRailBar').style.width = hasProg ? (clamp(_slDisplayProg, 0.04, 1) * 100).toFixed(1) + '%' : '';
+        renderStudioLoaderProg();
+        if (_slTargetProg != null && (_slDisplayProg < _slTargetProg || (_slAutoCap != null && _slTargetProg < _slAutoCap))) {
+          startStudioLoaderAnim();
+        } else {
+          stopStudioLoaderAnim();
         }
       } else {
         stopStudioLoaderAnim();
         if ($('#slRingSvg') && $('#slRingArc')) {
           $('#slRingSvg').classList.add('is-indet');
-          $('#slRingArc').style.strokeDashoffset = '155';
+          $('#slRingArc').style.strokeDashoffset = '219.91';
         }
         if ($('#slRail') && $('#slRailBar')) {
           $('#slRail').classList.add('is-indet');
-          $('#slRailBar').style.width = '';
+          $('#slRailBar').style.width = '0%';
         }
       }
     }
@@ -28278,7 +28249,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     drawEqCurve();
     if ($('#studioLoader') && !$('#studioLoader').hidden) {
       busy(true, 'Studio Ready', 1, { step: 2 });
-      await new Promise((r) => setTimeout(r, 140));
+      await new Promise((r) => setTimeout(r, 200));
     }
     busy(false);
     updateMediaSession();
@@ -30503,15 +30474,26 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
   function hitTest(x, y) {
     const [a, b] = selRange();
-    const tol = 24;   // generous for thumbs; handles are drawn full height
+    const tol = 26;   // generous for thumbs; handles are drawn full height
     const xa = tToX(a / S.rate), xb = tToX(b / S.rate);
+    const hw = 15;
+    const hxA = (xa >= -tol && xa <= canvasW + tol) ? clamp(xa, hw / 2 + 1, canvasW - hw / 2 - 1) : xa;
+    const hxB = (xb >= -tol && xb <= canvasW + tol) ? clamp(xb, hw / 2 + 1, canvasW - hw / 2 - 1) : xb;
+    const da = Math.min(Math.abs(x - xa), Math.abs(x - hxA));
+    const db = Math.min(Math.abs(x - xb), Math.abs(x - hxB));
     const px = tToX(P.t);
+    const rulerH = 22, top = rulerH + 2, h = canvasH - top - 6;
+    const onThumbY = typeof y === 'number' && Math.abs(y - (top + h / 2)) <= Math.min(44, h * 0.38);
     if (typeof y === 'number') {
       if (hitTestLaneDelete(x, y)) return 'laneDel';
       if (y <= 34) return 'scrub';
       if (SpecBrush.active && (P.waveMode === 'spec' || P.waveMode === 'mix')) {
         const lanes = getTimelineLanes();
         if (y >= lanes.top && y <= lanes.top + lanes.mainH) return 'specPaint';
+      }
+      if (onThumbY && (da <= 16 || db <= 16)) {
+        if (db <= 16 && (da > 16 || db <= da)) return 'b';
+        return 'a';
       }
       const t2Hit = hitTestT2Target(x, y);
       if (t2Hit) return t2Hit.mode;
@@ -30527,9 +30509,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         }
       }
     }
-    if (Math.abs(x - px) <= 18 && Math.abs(x - xa) > 14 && Math.abs(x - xb) > 14) return 'scrub';
-    if (Math.abs(x - xa) <= tol) return 'a';
-    if (Math.abs(x - xb) <= tol) return 'b';
+    if (Math.abs(x - px) <= 18 && da > 16 && db > 16) return 'scrub';
+    if (db <= tol && (da > tol || db <= da)) return 'b';
+    if (da <= tol) return 'a';
     if (x > xa && x < xb) return 'move';
     return 'scrub';
   }
@@ -30794,22 +30776,24 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (mode === 'scrub') { P.t = clamp(xToT(p.x), 0, totalDur()); fxDirty = true; updateTimecode(); }
     if (mode !== 'scrub') haptic(6);
     clearLongPressTimer();
-    const pidSnap = e.pointerId;
-    longPressTimer = setTimeout(() => {
-      longPressTimer = 0;
-      if (!drag || drag.id !== pidSnap || drag.moved || pointers.size !== 1) return;
-      if (gestureSnap && (drag.mode === 'a' || drag.mode === 'b' || drag.mode === 'move')) {
-        Sel.a = gestureSnap.a; Sel.b = gestureSnap.b; syncSelectionUI();
-      }
-      const curP = pointers.get(pidSnap) || p;
-      const startT = clamp(xToT(curP.x), 0, totalDur());
-      P.t = startT;
-      drag = { mode: 'longScrub', id: pidSnap, sx: curP.x, sy: curP.y, px: curP.x, py: curP.y, lastX: curP.x, rateMul: 1, moved: true, lastCoincide: null };
-      updateTimecode();
-      playScrubGrain(P.t);
-      haptic(16);
-      baseDirty = fxDirty = true;
-    }, 260);
+    if (mode !== 'a' && mode !== 'b') {
+      const pidSnap = e.pointerId;
+      longPressTimer = setTimeout(() => {
+        longPressTimer = 0;
+        if (!drag || drag.id !== pidSnap || drag.moved || pointers.size !== 1) return;
+        if (gestureSnap && drag.mode === 'move') {
+          Sel.a = gestureSnap.a; Sel.b = gestureSnap.b; syncSelectionUI();
+        }
+        const curP = pointers.get(pidSnap) || p;
+        const startT = clamp(xToT(curP.x), 0, totalDur());
+        P.t = startT;
+        drag = { mode: 'longScrub', id: pidSnap, sx: curP.x, sy: curP.y, px: curP.x, py: curP.y, lastX: curP.x, rateMul: 1, moved: true, lastCoincide: null };
+        updateTimecode();
+        playScrubGrain(P.t);
+        haptic(16);
+        baseDirty = fxDirty = true;
+      }, 260);
+    }
     fxDirty = true;
   });
   baseCv.addEventListener('pointermove', (e) => {
@@ -31548,6 +31532,26 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 
   /* ------------------------------------------------------- effects panel */
   const FX_HTML = `
+  <div class="fx-filter-wrap" id="fxFilterWrap">
+    <div class="fx-search-box" id="fxSearchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input type="search" id="fxSearchInput" placeholder="Search effects, EQ, pitch, reverb…" autocomplete="off" spellcheck="false" aria-label="Search effects">
+      <button type="button" class="fx-search-clr" id="fxSearchClear" aria-label="Clear effect search" hidden>×</button>
+      <button type="button" class="fx-cmd-k-btn" id="btnFxCmdOpen" title="Open Command &amp; FX Quick Palette (/ or Ctrl+K)">/ · ⌘K</button>
+    </div>
+    <div class="fx-filter-strip" id="fxFilterStrip" role="tablist" aria-label="Filter effects by category">
+      <button type="button" class="fx-filter-pill" data-fxfilter="all" aria-pressed="true">All <span class="fx-filter-count" id="fxCountAll">18</span></button>
+      <button type="button" class="fx-filter-pill is-fav" data-fxfilter="fav" aria-pressed="false">★ Favorites <span class="fx-filter-count" id="fxCountFav">4</span></button>
+      <button type="button" class="fx-filter-pill is-new" data-fxfilter="new" aria-pressed="false">✦ New <span class="fx-filter-count" id="fxCountNew">11</span></button>
+      <button type="button" class="fx-filter-pill" data-fxfilter="eq" aria-pressed="false">EQ &amp; Tone</button>
+      <button type="button" class="fx-filter-pill" data-fxfilter="dyn" aria-pressed="false">Dynamics</button>
+      <button type="button" class="fx-filter-pill" data-fxfilter="vocal" aria-pressed="false">Vocal &amp; AI</button>
+      <button type="button" class="fx-filter-pill" data-fxfilter="fx" aria-pressed="false">Creative &amp; Space</button>
+      <button type="button" class="fx-filter-pill" data-fxfilter="master" aria-pressed="false">Mastering</button>
+    </div>
+  </div>
+  <div class="fx-fav-empty" id="fxFavEmpty" hidden>No favorite effects pinned yet. Tap <b>☆</b> on any effect header in <b>All</b> to add it here.</div>
+  <div class="fx-fav-empty" id="fxSearchEmpty" hidden>No effects match that search. Try clearing the search or tap <b>/ · ⌘K</b> for all commands.</div>
   <div class="fx-live-bar" id="fxLiveBar">
     <div class="live-meta">
       <b><i class="live-dot" id="fxLiveDot"></i><span id="fxLiveState">Live preview ready</span></b>
@@ -31607,26 +31611,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     <button type="button" class="btn sm" id="btnMixCopyAB" title="Copy active snapshot to the other slot">Copy A→B</button>
     <button class="btn sm" id="btnCompare" aria-pressed="false" title="Hold to hear the file as it was before any edits">Hold: original</button>
   </div>
-  <div class="fx-filter-wrap" id="fxFilterWrap">
-    <div class="fx-search-box" id="fxSearchBox">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-      <input type="search" id="fxSearchInput" placeholder="Search effects, EQ, pitch, reverb…" autocomplete="off" spellcheck="false" aria-label="Search effects">
-      <button type="button" class="fx-search-clr" id="fxSearchClear" aria-label="Clear effect search" hidden>×</button>
-      <button type="button" class="fx-cmd-k-btn" id="btnFxCmdOpen" title="Open Command &amp; FX Quick Palette (/ or Ctrl+K)">/ · ⌘K</button>
-    </div>
-    <div class="fx-filter-strip" id="fxFilterStrip" role="tablist" aria-label="Filter effects by category">
-      <button type="button" class="fx-filter-pill" data-fxfilter="all" aria-pressed="true">All <span class="fx-filter-count" id="fxCountAll">18</span></button>
-      <button type="button" class="fx-filter-pill is-fav" data-fxfilter="fav" aria-pressed="false">★ Favorites <span class="fx-filter-count" id="fxCountFav">4</span></button>
-      <button type="button" class="fx-filter-pill is-new" data-fxfilter="new" aria-pressed="false">✦ New <span class="fx-filter-count" id="fxCountNew">11</span></button>
-      <button type="button" class="fx-filter-pill" data-fxfilter="eq" aria-pressed="false">EQ &amp; Tone</button>
-      <button type="button" class="fx-filter-pill" data-fxfilter="dyn" aria-pressed="false">Dynamics</button>
-      <button type="button" class="fx-filter-pill" data-fxfilter="vocal" aria-pressed="false">Vocal &amp; AI</button>
-      <button type="button" class="fx-filter-pill" data-fxfilter="fx" aria-pressed="false">Creative &amp; Space</button>
-      <button type="button" class="fx-filter-pill" data-fxfilter="master" aria-pressed="false">Mastering</button>
-    </div>
-  </div>
-  <div class="fx-fav-empty" id="fxFavEmpty" hidden>No favorite effects pinned yet. Tap <b>☆</b> on any effect header in <b>All</b> to add it here.</div>
-  <div class="fx-fav-empty" id="fxSearchEmpty" hidden>No effects match that search. Try clearing the search or tap <b>/ · ⌘K</b> for all commands.</div>
   <div class="acc open" data-acc data-fxcat="dyn">
     <button class="acc-h" type="button"><span class="dot"></span>Level &amp; fades<span class="caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
     <div class="acc-b"><div><div class="inner">
@@ -38993,32 +38977,18 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 
   /* -------------------------------------------------------------- sheets */
   let panelHome = null, panelNode = null, overlayOpener = null;
-  let sheetSnap = 'half', sheetPrefSnap = 'half';
-  function setSheetSnap(snap, persist = true) {
-    const valid = (snap === 'peek' || snap === 'half' || snap === 'full') ? snap : 'half';
-    sheetSnap = valid;
-    if (persist) sheetPrefSnap = valid;
-    const sheet = $('#sheet');
-    if (sheet) {
-      sheet.dataset.snap = valid;
-      sheet.style.height = '';
-    }
-    if ($('#sheetSnapLbl')) $('#sheetSnapLbl').textContent = valid === 'peek' ? 'Peek' : (valid === 'full' ? 'Full' : 'Half');
-    if ($('#scrim')) $('#scrim').style.opacity = valid === 'peek' ? '0.28' : (valid === 'half' ? '0.52' : '');
-    setTimeout(() => { if (typeof drawEqCurve === 'function') drawEqCurve(true); }, 250);
-  }
   function openSheet(title, node, opts) {
     if ((!opts || !opts.allowEmpty) && !hasAudio) return toast('Open an audio file first', 'info');
     const opener = document.activeElement;
     closeOverlays(); overlayOpener = opener;
     panelHome = document.createComment('panel home'); node.before(panelHome); panelNode = node;
     $('#sheetBody').append(node);
+    $('#sheetBody').scrollTop = 0;
     $('#sheetTitle').textContent = title;
     $('#sheet').style.transform = '';
-    const isTall = !!(opts && opts.tab === 'export');
-    $('#sheet').classList.toggle('is-tall', isTall);
-    setSheetSnap(isTall ? 'full' : (opts && opts.snap ? opts.snap : sheetPrefSnap), !isTall);
-    $('#sheet').classList.add('on'); $('#sheet').inert = false;
+    $('#sheet').style.height = '';
+    $('#sheet').classList.add('is-tall', 'on');
+    $('#sheet').inert = false;
     $('#scrim').classList.add('on');
     document.body.classList.add('overlay-open', 'sheet-open');
     $('.app').inert = true;
@@ -39026,6 +38996,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (typeof window._syncMiniVis === 'function') window._syncMiniVis();
     haptic(6);
     $('#sheetClose').focus({ preventScroll: true });
+    setTimeout(() => { if (typeof drawEqCurve === 'function') drawEqCurve(true); }, 250);
   }
   function closeOverlays() {
     if (panelNode && panelNode.id === 'recordPanel') stopRecMonitorIfIdle();
@@ -39044,44 +39015,23 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     overlayOpener = null;
   }
 
-  // Drag gesture for Mobile Bottom Sheet Snap Points (Peek / Half / Full / Dismiss)
+  // Swipe-down-to-dismiss gesture for Full-Height Mobile Bottom Sheet
   (function bindSheetSwipe() {
     const sheet = $('#sheet');
     const grip = $('.sheet-grip');
     const header = $('.sheet-h');
-    let sy = 0, startH = 0, dy = 0, st = 0, active = false, curH = 0;
+    let sy = 0, dy = 0, st = 0, active = false;
     const onDown = (e) => {
       if (e.target.closest('button')) return;
       active = true; sy = e.clientY; dy = 0; st = performance.now();
-      startH = sheet.getBoundingClientRect().height;
-      curH = startH;
       sheet.classList.add('dragging');
       e.currentTarget.setPointerCapture(e.pointerId);
     };
     const onMove = (e) => {
       if (!active) return;
-      dy = e.clientY - sy;
-      const vh = window.innerHeight || 720;
-      const minPeek = Math.min(vh * 0.34, 270);
-      if (dy < 0) {
-        // Dragging upward expands sheet smoothly up to 92dvh
-        curH = clamp(startH - dy, minPeek, vh * 0.92);
-        sheet.style.height = curH + 'px';
-        sheet.style.transform = '';
-      } else {
-        const targetH = startH - dy;
-        if (targetH >= minPeek) {
-          curH = targetH;
-          sheet.style.height = curH + 'px';
-          sheet.style.transform = '';
-        } else {
-          curH = minPeek;
-          sheet.style.height = minPeek + 'px';
-          const overDown = minPeek - targetH;
-          sheet.style.transform = `translateY(${overDown}px)`;
-          $('#scrim').style.opacity = String(clamp(0.28 - overDown / 420, 0.05, 0.35));
-        }
-      }
+      dy = Math.max(0, e.clientY - sy);
+      sheet.style.transform = dy > 0 ? `translateY(${dy}px)` : '';
+      $('#scrim').style.opacity = String(clamp(0.72 - dy / 480, 0.08, 0.72));
     };
     const onUp = () => {
       if (!active) return;
@@ -39089,26 +39039,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       sheet.classList.remove('dragging');
       const dt = Math.max(1, performance.now() - st);
       const vy = dy / dt;
-      const vh = window.innerHeight || 720;
-      const downTransform = parseFloat((sheet.style.transform || '').replace(/[^\d.-]/g, '')) || 0;
-      if (downTransform > 78 || (sheetSnap === 'peek' && dy > 55 && vy > 0.45) || (dy > 160 && vy > 0.72)) {
+      if (dy > 110 || (dy > 48 && vy > 0.55)) {
         closeOverlays();
         return;
       }
       sheet.style.transform = '';
-      const frac = curH / Math.max(1, vh);
-      if (vy < -0.45) {
-        setSheetSnap(sheetSnap === 'peek' ? 'half' : 'full');
-      } else if (vy > 0.45) {
-        setSheetSnap(sheetSnap === 'full' ? 'half' : 'peek');
-      } else {
-        const dPeek = Math.abs(frac - 0.34);
-        const dHalf = Math.abs(frac - 0.58);
-        const dFull = Math.abs(frac - 0.92);
-        if (dFull <= dHalf && dFull <= dPeek) setSheetSnap('full');
-        else if (dPeek <= dHalf) setSheetSnap('peek');
-        else setSheetSnap('half');
-      }
+      $('#scrim').style.opacity = '';
       haptic(5);
     };
     for (const el of [grip, header]) {
@@ -39117,14 +39053,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       el.addEventListener('pointermove', onMove);
       el.addEventListener('pointerup', onUp);
       el.addEventListener('pointercancel', onUp);
-    }
-    if ($('#sheetSnapBtn')) {
-      $('#sheetSnapBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const next = sheetSnap === 'half' ? 'full' : (sheetSnap === 'full' ? 'peek' : 'half');
-        setSheetSnap(next);
-        haptic(6);
-      });
     }
   })();
 
@@ -41801,7 +41729,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     { t: 'Apply Scale-Locked Auto-Tune', cat: 'Effects', isNew: true, sub: 'Run formant-preserving pitch correction on current selection', run: doAutoTune },
     { t: 'Punch-In & Pre-Roll Recording Mode', cat: 'Track', isNew: true, sub: 'Arm pre-roll cue & auto punch-in/out on IN→OUT selection', run: () => { RecAnchor.usePreRoll = true; RecAnchor.autoPunchOut = true; openRecordStudio({ dest: 'insert' }); } },
     { t: 'Toggle True-Peak Clip Guard (-1.0 dBTP)', cat: 'Playback', isNew: true, sub: 'Arm or bypass oversampled safety ceiling on master output', run: () => { if ($('#btnClipGuard')) $('#btnClipGuard').click(); } },
-    { t: 'Lissajous Goniometer & Stereo Phase Scope', cat: 'View', isNew: true, sub: 'Open live X/Y Lissajous & Polar stereo phase vectorscope', run: () => { const d = $('#meterDrawer'); if (d && !d.classList.contains('on')) $('#btnMetersPill')?.click(); } },
+    { t: 'Audio Meters & LUFS Drawer', cat: 'View', sub: 'Open Peak, LUFS, LRA & Stereo Phase drawer', run: () => { const d = $('#meterDrawer'); if (d && !d.classList.contains('on')) $('#btnMetersPill')?.click(); } },
     { t: 'Word-Chip Transcript Editor (Text-Based Edit)', cat: 'Smart', isNew: true, sub: 'Edit dialogue via clickable word chips, strikethrough & 15 ms cuts', run: () => { const acc = $('#transcriptAcc'); if (acc) { acc.classList.add('open'); acc.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } } },
     { t: 'Auto-Segment Audio into Word Chips', cat: 'Smart', isNew: true, sub: 'Generate interactive phrase/word & pause chips directly from audio', run: autoSegmentAudioToChips },
     { t: 'Detect beats & BPM', cat: 'Smart', sub: 'Transient beat analysis + markers', run: detectBeatsAndBpm },
@@ -43844,10 +43772,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         $('#btnMetersPill').setAttribute('aria-expanded', on);
       }
       if ($('#meter')) $('#meter').classList.toggle('is-open', on);
-      if (on) {
-        AC();
-        requestAnimationFrame(() => drawGoniometer(null, null, 1, false));
-      }
+      if (on) AC();
       haptic(6);
     };
     $('#btnMetersPill').addEventListener('click', toggleMeterDrawer);
@@ -43857,14 +43782,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       });
     }
     if ($('#meter')) $('#meter').addEventListener('click', toggleMeterDrawer);
-    if ($('#btnGonioMode')) {
-      $('#btnGonioMode').addEventListener('click', () => {
-        GonioScope.mode = GonioScope.mode === 'lissajous' ? 'polar' : 'lissajous';
-        $('#btnGonioMode').textContent = GonioScope.mode === 'lissajous' ? 'Lissajous' : 'Polar';
-        drawGoniometer(P.playing ? timeBufL : null, P.playing ? timeBufR : null, 1, !!P.playing);
-        haptic(5);
-      });
-    }
     if ($('#mTruePeakPod')) {
       $('#mTruePeakPod').addEventListener('click', () => {
         MeterState.peakHoldDb = -Infinity;
@@ -44650,146 +44567,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   let _lastMeterAt = 0, _lastOvAt = 0, _lastFxPlayAt = 0;
   const VuState = { l: 0, r: 0, pkL: 0, pkR: 0, holdL: 0, holdR: 0, clipUntil: 0, db: -96 };
   function dbToVuNorm(db) { return clamp((db + 48) / 48, 0, 1); }
-  const GonioScope = { mode: 'lissajous', midPct: 100, sidePct: 0, widthPct: 0, balPct: 0 };
-  function drawGoniometer(bufL, bufR, corr, active) {
-    const cv = $('#gonioCanvas');
-    if (!cv || !cv.clientWidth) return;
-    const w = cv.clientWidth, h = cv.clientHeight || 168;
-    const d = Math.min(2, window.devicePixelRatio || 1);
-    const pw = Math.round(w * d), ph = Math.round(h * d);
-    const resized = cv.width !== pw || cv.height !== ph;
-    if (resized) { cv.width = pw; cv.height = ph; }
-    const c = cv.getContext('2d');
-    c.setTransform(d, 0, 0, d, 0, 0);
-
-    const isPolar = GonioScope.mode === 'polar';
-    if (!active || resized || cv.dataset.lastMode !== GonioScope.mode) {
-      c.clearRect(0, 0, w, h);
-      cv.dataset.lastMode = GonioScope.mode;
-    } else {
-      c.fillStyle = 'rgba(7, 9, 14, .32)';
-      c.fillRect(0, 0, w, h);
-    }
-
-    const cx = w * 0.5;
-    const cy = isPolar ? h - 18 : h * 0.5;
-    const rad = isPolar ? Math.min(w * 0.44, h - 30) : Math.min(w, h) * 0.43;
-
-    // Graticule & Axes
-    c.save();
-    c.strokeStyle = 'rgba(255,255,255,.09)';
-    c.lineWidth = 1;
-    if (isPolar) {
-      for (const frac of [0.5, 1.0]) {
-        c.beginPath(); c.arc(cx, cy, rad * frac, Math.PI, TAU); c.stroke();
-      }
-      for (const deg of [-60, -45, 0, 45, 60]) {
-        const a = -Math.PI * 0.5 + (deg * Math.PI) / 180;
-        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad); c.stroke();
-      }
-      c.fillStyle = 'rgba(235,235,245,.45)';
-      c.font = '600 9px ui-monospace, monospace';
-      c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText('L', cx - rad - 8, cy - 4);
-      c.fillText('C', cx, cy - rad - 9);
-      c.fillText('R', cx + rad + 8, cy - 4);
-    } else {
-      for (const frac of [0.55, 1.0]) {
-        c.beginPath(); c.arc(cx, cy, rad * frac, 0, TAU); c.stroke();
-      }
-      // M (vertical) & S (horizontal) axes
-      c.beginPath();
-      c.moveTo(cx, cy - rad); c.lineTo(cx, cy + rad);
-      c.moveTo(cx - rad, cy); c.lineTo(cx + rad, cy);
-      c.stroke();
-      // +45° R & -45° L diagonals
-      const diag = rad * 0.7071;
-      c.strokeStyle = 'rgba(100,210,255,.16)';
-      c.beginPath();
-      c.moveTo(cx - diag, cy + diag); c.lineTo(cx + diag, cy - diag);
-      c.moveTo(cx + diag, cy + diag); c.lineTo(cx - diag, cy - diag);
-      c.stroke();
-      c.fillStyle = 'rgba(235,235,245,.48)';
-      c.font = '600 9px ui-monospace, monospace';
-      c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText('+M', cx, cy - rad - 8);
-      c.fillText('-S', cx - rad - 11, cy);
-      c.fillText('+S', cx + rad + 11, cy);
-      c.fillStyle = 'rgba(100,210,255,.72)';
-      c.fillText('L', cx - diag - 7, cy - diag - 5);
-      c.fillText('R', cx + diag + 7, cy - diag - 5);
-    }
-    c.restore();
-
-    if (!active || !bufL || !bufR) {
-      if ($('#gonioStatsOut')) $('#gonioStatsOut').textContent = 'Idle · Stereo Scope';
-      if ($('#gonioMidFill')) $('#gonioMidFill').style.width = '100%';
-      if ($('#gonioSideFill')) $('#gonioSideFill').style.width = '0%';
-      const wEl = $('#gonioPhaseWarn');
-      if (wEl) { wEl.textContent = 'Ready'; wEl.className = 'gonio-warn'; }
-      return;
-    }
-
-    const len = Math.min(bufL.length, bufR.length);
-    const step = Math.max(1, Math.floor(len / 280));
-    let sumM2 = 0, sumS2 = 0, sumL2 = 0, sumR2 = 0, cnt = 0;
-    const pts = [];
-    const gainBoost = 1.35;
-    for (let i = 0; i < len; i += step) {
-      const l = bufL[i], r = bufR[i];
-      const m = (l + r) * 0.7071;
-      const s = (l - r) * 0.7071;
-      sumM2 += m * m; sumS2 += s * s; sumL2 += l * l; sumR2 += r * r;
-      cnt++;
-      if (isPolar) {
-        const ang = Math.atan2(s, Math.abs(m) + 1e-4);
-        const amp = Math.tanh(Math.hypot(l, r) * gainBoost);
-        const theta = -Math.PI * 0.5 + ang;
-        pts.push(cx + Math.cos(theta) * amp * rad, cy + Math.sin(theta) * amp * rad);
-      } else {
-        const sx = Math.tanh(s * gainBoost);
-        const my = Math.tanh(m * gainBoost);
-        pts.push(cx + sx * rad, cy - my * rad);
-      }
-    }
-
-    const strokeCol = corr < -0.1 ? 'rgba(255, 69, 58, .85)' : (corr < 0.25 ? 'rgba(255, 214, 10, .82)' : 'rgba(100, 210, 255, .82)');
-    const glowCol = corr < -0.1 ? '#ff827a' : (corr < 0.25 ? '#ffe066' : '#7ef2a3');
-    c.save();
-    c.strokeStyle = strokeCol;
-    c.lineWidth = 1.25;
-    c.beginPath();
-    for (let i = 0; i < pts.length; i += 2) {
-      i === 0 ? c.moveTo(pts[i], pts[i + 1]) : c.lineTo(pts[i], pts[i + 1]);
-    }
-    c.stroke();
-    c.fillStyle = glowCol;
-    for (let i = 0; i < pts.length; i += 4) {
-      c.fillRect(pts[i] - 0.9, pts[i + 1] - 0.9, 1.8, 1.8);
-    }
-    c.restore();
-
-    const rmsM = Math.sqrt(sumM2 / Math.max(1, cnt));
-    const rmsS = Math.sqrt(sumS2 / Math.max(1, cnt));
-    const rmsL = Math.sqrt(sumL2 / Math.max(1, cnt));
-    const rmsR = Math.sqrt(sumR2 / Math.max(1, cnt));
-    const totMS = rmsM + rmsS + 1e-9;
-    const midPct = clamp((rmsM / totMS) * 100, 0, 100);
-    const sidePct = 100 - midPct;
-    const widthPct = Math.round(clamp((rmsS / totMS) * 200, 0, 100));
-    const bal = Math.round(((rmsR - rmsL) / (rmsR + rmsL + 1e-9)) * 100);
-    const balStr = Math.abs(bal) < 4 ? 'Center' : (bal < 0 ? `${Math.abs(bal)}% L` : `${bal}% R`);
-
-    if ($('#gonioStatsOut')) $('#gonioStatsOut').textContent = `Width ${widthPct}% · ${balStr}`;
-    if ($('#gonioMidFill')) $('#gonioMidFill').style.width = midPct.toFixed(1) + '%';
-    if ($('#gonioSideFill')) $('#gonioSideFill').style.width = sidePct.toFixed(1) + '%';
-    const wEl = $('#gonioPhaseWarn');
-    if (wEl) {
-      if (corr < -0.1) { wEl.textContent = 'Out-of-Phase!'; wEl.className = 'gonio-warn bad'; }
-      else if (corr < 0.25) { wEl.textContent = 'Wide / Diffuse'; wEl.className = 'gonio-warn wide'; }
-      else { wEl.textContent = 'In-Phase'; wEl.className = 'gonio-warn'; }
-    }
-  }
   function drawVuStrip(cv, lVal, rVal, pkL, pkR, withScale) {
     if (!cv || !cv.clientWidth) return;
     const w = cv.clientWidth, h = cv.clientHeight || (withScale ? 34 : 24);
@@ -45051,7 +44828,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           const showPk = P.playing && VuState.db > -60;
           $('#meterStereoPeak').textContent = showPk ? `${VuState.db.toFixed(1)} dBFS` : '-∞ dBFS';
         }
-        drawGoniometer(timeBufL, timeBufR, MeterState.lastCorr ?? 1, !!(P.playing && timeBufL && timeBufR));
       }
     }
     render(false);
@@ -45234,5 +45010,5 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6be88f7597b7f87',t:'MTc5NzYwMDc2MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6be88f7597b7f87',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
