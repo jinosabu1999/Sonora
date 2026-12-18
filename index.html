@@ -361,17 +361,17 @@ kbd {
   width: 6px; height: 6px; border-radius: 50%; background: #30d158;
 }
 .dz-hero {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: center;
-}
-.dz-brand-col {
   display: flex; flex-direction: column; gap: 6px; text-align: left;
 }
+.dz-brand-col {
+  display: flex; flex-direction: column; gap: 7px; text-align: left;
+}
 .dz-brand-lockup {
-  display: flex; align-items: center; gap: 11px;
+  display: flex; align-items: center; gap: 12px;
 }
 .dz-ic {
   flex: none;
-  width: 46px; height: 46px;
+  width: 48px; height: 48px;
   border-radius: 14px; display: grid; place-items: center;
   background: linear-gradient(155deg, rgba(100, 210, 255, .22) 0%, rgba(191, 90, 242, .12) 100%);
   border: 1px solid rgba(255, 255, 255, .24);
@@ -379,26 +379,9 @@ kbd {
   color: var(--acc);
 }
 .dz-ic svg { width: 22px; height: 22px; }
-.dz-stage h1 { margin: 0; font-size: clamp(24px, 5.5vw, 32px); font-weight: 780; letter-spacing: -.9px; line-height: 1; }
-.dz-stage .dz-tagline { margin: 2px 0 0; font-size: 12px; font-weight: 620; letter-spacing: -.1px; color: var(--acc); }
-.dz-stage .dz-desc { margin: 2px 0 0; color: var(--txt-2); font-size: 12px; max-width: 38ch; line-height: 1.4; }
-
-.dz-spec-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
-}
-.dz-spec-cell {
-  display: flex; flex-direction: column; gap: 1px;
-  padding: 8px 10px; border-radius: 12px;
-  background: rgba(255, 255, 255, .035);
-  border: 1px solid rgba(255, 255, 255, .08);
-}
-.dz-spec-cell b {
-  font-family: ui-monospace, monospace; font-size: 10px; font-weight: 720;
-  letter-spacing: .55px; color: var(--txt);
-}
-.dz-spec-cell span {
-  font-size: 10.5px; color: var(--txt-3); font-weight: 520;
-}
+.dz-stage h1 { margin: 0; font-size: clamp(25px, 5.8vw, 33px); font-weight: 780; letter-spacing: -.9px; line-height: 1; }
+.dz-stage .dz-tagline { margin: 3px 0 0; font-size: 12.5px; font-weight: 620; letter-spacing: -.1px; color: var(--acc); }
+.dz-stage .dz-desc { margin: 2px 0 0; color: var(--txt-2); font-size: 12.5px; max-width: 46ch; line-height: 1.45; }
 
 .launcher-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .launch-card {
@@ -441,35 +424,22 @@ kbd {
 .launch-card.primary .launch-txt b { font-size: 14.5px; }
 .launch-txt span { font-size: 10.5px; color: var(--txt-2); line-height: 1.24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .launch-card.primary .launch-txt span { color: rgba(0, 0, 0, .65); font-weight: 540; font-size: 11px; }
-.launch-fmt-row {
-  display: flex; align-items: center; gap: 4px; flex: none;
-}
-.launch-fmt-row span {
-  padding: 2.5px 6px; border-radius: 6px;
-  background: rgba(0, 0, 0, .07); color: rgba(0, 0, 0, .72);
-  font-family: ui-monospace, monospace; font-size: 9px; font-weight: 700; letter-spacing: .3px;
-}
 .launch-arr { opacity: .55; flex: none; }
 .launch-card:not(.primary) .launch-arr { display: none; }
 .dz .restore-row { margin-top: 2px; justify-content: center; }
 
-@media (max-width: 520px) {
-  .launch-fmt-row { display: none; }
-}
 @media (max-height: 670px) and (max-width: 759px) {
   .dz { padding: 10px; gap: 8px; }
   .dz-stage { padding: 11px; gap: 9px; }
   .dz-stage .dz-desc { display: none; }
-  .dz-spec-cell { padding: 6px 8px; }
   .launch-card { padding: 9px 10px; }
   .launch-card.primary { padding: 11px 13px; }
 }
 
 @media (min-width: 760px) {
   .dz { padding: 16px; gap: 12px; border-radius: 30px; }
-  .dz-stage { padding: 18px; gap: 14px; border-radius: 22px; }
-  .dz-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
-  .dz-ic { width: 52px; height: 52px; border-radius: 15px; }
+  .dz-stage { padding: 20px 22px; gap: 14px; border-radius: 22px; }
+  .dz-ic { width: 54px; height: 54px; border-radius: 15px; }
   .dz-ic svg { width: 25px; height: 25px; }
   .launcher-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .launch-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 18px; }
@@ -622,6 +592,23 @@ body.is-playing .stage-deck {
   border: 1px solid var(--rq-accent-rim);
   flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+.rq-theme-swatches {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+}
+.rq-swatch {
+  width: 14px; height: 14px; border-radius: 50%; padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, .28);
+  cursor: pointer; transition: transform 110ms ease, border-color 110ms ease, box-shadow 110ms ease;
+}
+.rq-swatch:hover { transform: scale(1.16); }
+.rq-swatch.is-on { border-color: #ffffff; box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); transform: scale(1.14); }
+.track-theme-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 7px 9px; border-radius: 10px; background: rgba(255, 255, 255, .03);
+  border: 1px solid rgba(255, 255, 255, .08); margin-bottom: 6px;
+}
+.track-theme-row { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--txt-2); }
+.track-theme-row b { font: 700 10.5px/1 ui-monospace, monospace; color: var(--txt); min-width: 22px; }
 .rq-bounce {
   display: inline-flex; align-items: center; gap: 6px; flex: none;
   height: 28px; padding: 0 12px; border-radius: 99px;
@@ -1648,9 +1635,9 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 .eqcurve {
   position: relative; height: 144px; border-radius: var(--r-md); overflow: hidden;
   background: radial-gradient(90% 80% at 50% 100%, rgba(100, 210, 255, .07), var(--well) 72%);
-  border: 1px solid var(--rim-2); touch-action: none;
+  border: 1px solid var(--rim-2); touch-action: none; contain: layout paint;
 }
-.eqcurve canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.eqcurve canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .eqcurve canvas:active { cursor: grabbing; }
 .eqcurve.is-draw canvas, .eqcurve.is-draw canvas:active { cursor: crosshair; }
 .eq-toolbar {
@@ -1746,6 +1733,7 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
   padding: 8px; border-radius: var(--r-md);
   background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(0, 0, 0, .28));
   border: 1px solid rgba(255, 255, 255, .09);
+  contain: layout paint;
 }
 .eq-fader-col {
   display: flex; flex-direction: column; align-items: center; gap: 5px;
@@ -1784,15 +1772,20 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
   background: rgba(255, 255, 255, .28); pointer-events: none;
 }
 .eq-fader-fill {
-  position: absolute; left: 50%; width: 5px; transform: translateX(-50%);
-  border-radius: 99px; pointer-events: none; opacity: .9;
+  position: absolute; left: 50%; top: 50%; width: 5px; height: 50%;
+  transform-origin: 50% 0;
+  transform: translate3d(-50%, 0, 0) scaleY(0);
+  will-change: transform;
+  border-radius: 99px; pointer-events: none; opacity: .92;
 }
 .eq-fader-thumb {
-  position: absolute; left: 50%; width: 34px; height: 18px;
-  transform: translate(-50%, -50%); border-radius: 9px;
+  position: absolute; left: 50%; top: 0; width: 34px; height: 18px;
+  transform: translate3d(-50%, 66px, 0) translateY(-50%);
+  will-change: transform;
+  border-radius: 9px;
   background: linear-gradient(180deg, #ffffff, #d9e2ec);
   border: 1.5px solid rgba(255, 255, 255, .92);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .65), inset 0 1px 0 #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .55), inset 0 1px 0 #fff;
   pointer-events: none;
 }
 .eq-fader-thumb::after {
@@ -1800,8 +1793,7 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
   transform: translateY(-50%); border-radius: 99px; background: rgba(12, 18, 28, .42);
 }
 .eq-fader-col.is-dragging .eq-fader-thumb {
-  transform: translate(-50%, -50%) scale(1.08);
-  box-shadow: 0 0 14px rgba(100, 210, 255, .7), 0 3px 10px rgba(0, 0, 0, .75);
+  box-shadow: 0 0 12px rgba(100, 210, 255, .65), 0 3px 10px rgba(0, 0, 0, .7);
 }
 .eq-fader-freq {
   font: 620 9.5px/1.15 ui-monospace, monospace; color: var(--txt-3);
@@ -1825,10 +1817,39 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 }
 .eq-band-fine-btns button:active { transform: scale(.94); background: rgba(100, 210, 255, .24); }
 .eq-sr-inputs { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
-/* Effects Category Filter Bar & New Badge */
+/* Effects Category Filter Bar, Search Box & New Badge */
 .fx-filter-wrap {
-  display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px;
+  display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px;
 }
+.fx-search-box {
+  display: flex; align-items: center; gap: 7px;
+  height: 36px; padding: 0 8px 0 11px; border-radius: 12px;
+  background: rgba(0, 0, 0, .34); border: 1px solid rgba(255, 255, 255, .13);
+  transition: border-color var(--fast), box-shadow var(--fast);
+}
+.fx-search-box:focus-within {
+  border-color: rgba(100, 210, 255, .55);
+  box-shadow: 0 0 0 2px rgba(100, 210, 255, .14);
+}
+.fx-search-box svg { width: 15px; height: 15px; color: var(--acc); flex: none; opacity: .9; }
+.fx-search-box input {
+  flex: 1 1 auto; min-width: 0; border: 0; background: none; height: 100%; padding: 0;
+  font-size: 13px; color: var(--txt); outline: none; box-shadow: none !important;
+}
+.fx-search-box input::placeholder { color: var(--txt-3); }
+.fx-search-clr {
+  width: 22px; height: 22px; border-radius: 50%; border: 0; padding: 0;
+  background: rgba(255, 255, 255, .1); color: var(--txt-2); cursor: pointer;
+  display: grid; place-items: center; font-size: 14px; line-height: 1; flex: none;
+}
+.fx-search-clr[hidden] { display: none; }
+.fx-cmd-k-btn {
+  flex: none; height: 24px; padding: 0 7px; border-radius: 7px;
+  font: 650 10.5px/1 ui-monospace, monospace; color: var(--txt-2);
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  cursor: pointer; white-space: nowrap;
+}
+.fx-cmd-k-btn:hover { color: #fff; border-color: rgba(100, 210, 255, .5); }
 .fx-filter-strip {
   display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 2px 1px 4px;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -1851,6 +1872,17 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
   background: linear-gradient(135deg, rgba(48, 209, 88, .26), rgba(100, 210, 255, .24));
   border-color: rgba(48, 209, 88, .55); color: #e2ffea;
 }
+.fx-filter-pill.is-fav[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(255, 214, 10, .24), rgba(255, 159, 10, .20));
+  border-color: rgba(255, 214, 10, .58); color: #fff4be;
+}
+.fx-fav-empty {
+  padding: 14px 12px; border-radius: 14px; text-align: center;
+  font-size: 12px; color: var(--txt-3); line-height: 1.45;
+  background: rgba(255, 255, 255, .03); border: 1px dashed rgba(255, 214, 10, .26);
+  margin-bottom: 10px;
+}
+.fx-fav-empty[hidden] { display: none; }
 .fx-filter-count {
   font: 700 9.5px/1 ui-monospace, monospace; padding: 2px 5px; border-radius: 999px;
   background: rgba(255, 255, 255, .12); color: inherit;
@@ -2471,16 +2503,33 @@ input:focus, select:focus { outline: none; border-color: var(--acc); box-shadow:
 .scrim { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .58); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity var(--med); }
 .scrim.on { opacity: 1; pointer-events: auto; }
 .sheet {
-  position: fixed; z-index: 61; left: 0; right: 0; bottom: 0; max-height: 89dvh;
-  background: linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.01) 18%), rgba(20, 20, 26, .82);
+  position: fixed; z-index: 61; left: 0; right: 0; bottom: 0; height: min(58dvh, 520px); max-height: 92dvh;
+  background: linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.01) 18%), rgba(20, 20, 26, .88);
   backdrop-filter: blur(40px) saturate(210%); -webkit-backdrop-filter: blur(40px) saturate(210%);
   border-top: 1px solid rgba(255, 255, 255, .22);
   border-radius: 30px 30px 0 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 -22px 64px -20px #000;
-  transform: translateY(102%); transition: transform 390ms cubic-bezier(.22, 1.12, .36, 1);
+  transform: translateY(102%); transition: transform 320ms cubic-bezier(.22, 1.08, .36, 1), height 240ms var(--ease);
   display: flex; flex-direction: column; padding-bottom: var(--sab);
 }
+.sheet.dragging { transition: none !important; }
 .sheet.on { transform: translateY(0); }
-.sheet.is-tall { min-height: min(86dvh, 720px); max-height: 92dvh; }
+.sheet[data-snap="peek"] { height: min(34dvh, 270px); }
+.sheet[data-snap="half"] { height: min(58dvh, 520px); }
+.sheet[data-snap="full"] { height: 92dvh; }
+.sheet.is-tall { height: 92dvh; max-height: 92dvh; }
+.sheet-snap-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 28px; padding: 0 10px; border-radius: 999px;
+  font: 650 11px/1 ui-monospace, monospace; letter-spacing: .02em;
+  color: var(--txt-2); background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .14); cursor: pointer;
+}
+.sheet-snap-btn:hover { color: var(--txt); border-color: rgba(100, 210, 255, .45); }
+.sheet-snap-dots { display: inline-flex; gap: 2.5px; align-items: center; }
+.sheet-snap-dots i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.28); display: block; }
+.sheet[data-snap="peek"] .sheet-snap-dots i:nth-child(1),
+.sheet[data-snap="half"] .sheet-snap-dots i:nth-child(2),
+.sheet[data-snap="full"] .sheet-snap-dots i:nth-child(3) { background: var(--acc); box-shadow: 0 0 6px var(--acc); }
 .sheet:not(.on), .modal:not(.on), .cmdk:not(.on) { visibility: hidden; }
 .sheet.on, .modal.on, .cmdk.on { visibility: visible; }
 .sheet-grip { width: 40px; height: 4.5px; border-radius: 99px; background: rgba(255,255,255,.28); margin: 9px auto 4px; flex: none; }
@@ -2539,6 +2588,18 @@ body.overlay-open { overflow: hidden; }
   font-size: 15px; font-weight: 500; letter-spacing: -.15px; color: var(--txt);
   box-shadow: none !important; outline: none;
 }
+.cmdk-quick-row {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 8px 14px; border-bottom: 1px solid rgba(255, 255, 255, .07);
+  background: rgba(255, 255, 255, .018);
+}
+.cmdk-quick-chip {
+  height: 26px; padding: 0 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; color: var(--txt-2);
+  background: rgba(100, 210, 255, .08); border: 1px solid rgba(100, 210, 255, .2);
+  cursor: pointer; white-space: nowrap;
+}
+.cmdk-quick-chip:hover { color: #fff; border-color: rgba(100, 210, 255, .55); background: rgba(100, 210, 255, .18); }
 .cmdk-in input::placeholder { color: var(--txt-3); font-weight: 430; }
 .cmdk-clear {
   width: 24px; height: 24px; border-radius: 999px; flex: none;
@@ -3215,13 +3276,7 @@ body.midi-learn-active [data-midi-target].midi-armed {
                 <p class="dz-tagline">Where every layer resonates.</p>
               </div>
             </div>
-            <p class="dz-desc">Multitrack editing, 4-stem isolation, live AudioWorklet FX, and LUFS mastering directly on your device.</p>
-          </div>
-          <div class="dz-spec-grid" aria-label="Studio capabilities">
-            <div class="dz-spec-cell"><b>32-BIT FLOAT</b><span>Non-destructive DSP</span></div>
-            <div class="dz-spec-cell"><b>4-STEM HPSS</b><span>Vocals · Drums · Bass</span></div>
-            <div class="dz-spec-cell"><b>LUFS MASTER</b><span>True-peak limiting</span></div>
-            <div class="dz-spec-cell"><b>100% LOCAL</b><span>Zero cloud uploads</span></div>
+            <p class="dz-desc">Multitrack editing, stem isolation, live AudioWorklet FX, and mastering directly on your device.</p>
           </div>
         </div>
       </div>
@@ -3229,8 +3284,7 @@ body.midi-learn-active [data-midi-target].midi-armed {
       <div class="launcher-grid">
         <button type="button" class="launch-card primary" id="btnPick">
           <span class="launch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-          <span class="launch-txt"><b>Open Audio or Project</b><span>Drop anywhere or tap to browse audio &amp; .sonora</span></span>
-          <span class="launch-fmt-row" aria-hidden="true"><span>WAV</span><span>FLAC</span><span>MP3</span><span>.SONORA</span></span>
+          <span class="launch-txt"><b>Open Audio or Project</b><span>Drop anywhere or tap to pick WAV, FLAC, MP3, M4A, OPUS, .sonora</span></span>
           <svg class="launch-arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
         </button>
 
@@ -3339,15 +3393,18 @@ body.midi-learn-active [data-midi-target].midi-armed {
           <div class="rq-head">
             <span class="rq-dot" aria-hidden="true"></span>
             <span class="rq-tag" id="rqLabel">T1 Clips</span>
+            <div class="rq-theme-swatches" id="rqThemeSwatches" role="group" aria-label="Clip or track color theme"></div>
             <button type="button" class="rq-bounce" id="btnRqBounce" title="Bounce multitrack clips into a single mixdown">Bounce Mix</button>
             <button type="button" class="rq-close" id="btnRqClose" title="Close clip inspector" aria-label="Close">×</button>
           </div>
           <div class="rq-actions">
             <button type="button" class="rq-btn" id="btnT1ClipEdit" aria-pressed="false" title="Drag clip bodies directly on the timeline">Arrange Clips</button>
+            <button type="button" class="rq-btn" id="btnRqGrid" aria-pressed="false" title="Snap dragged clips to BPM Beat-Grid">Grid: Off</button>
+            <button type="button" class="rq-btn" id="btnRqGridDiv" hidden title="Cycle Beat-Grid subdivision (1/1, 1/2, 1/4, Bar)">1/1</button>
             <button type="button" class="rq-btn" id="btnRqSplit" title="Split selected clip at the playhead">Split Clip</button>
             <button type="button" class="rq-btn" id="btnRqMoveL" title="Move clip earlier (swap left)">← Move Left</button>
             <button type="button" class="rq-btn" id="btnRqMoveR" title="Move clip later (swap right)">Move Right →</button>
-            <button type="button" class="rq-btn" id="btnRqFade" title="Add 80 ms equal-power crossfade between adjacent clips">Crossfade</button>
+            <button type="button" class="rq-btn" id="btnRqFade" title="Smart Crossfade: overlap &amp; equal-power fade adjacent clips">Smart Fade</button>
             <button type="button" class="rq-btn" id="btnRqRipple" title="Close empty gaps between clips">Close Gaps</button>
             <button type="button" class="rq-btn" id="btnRqDup" title="Duplicate selected clip">Duplicate</button>
             <button type="button" class="rq-btn" id="btnRqMute" aria-pressed="false" title="Mute or unmute selected clip">Mute</button>
@@ -3673,6 +3730,17 @@ body.midi-learn-active [data-midi-target].midi-armed {
               <div class="btn-row">
                 <button class="btn sm" id="btnDetectBeats">Detect beats</button>
                 <button class="btn sm" id="btnSnapBeats">Snap to beats</button>
+              </div>
+              <div class="grid-2" style="margin-top:6px;align-items:center">
+                <label class="checkrow" style="margin:0"><input type="checkbox" id="chkBeatGridSnap"><span>Beat-Grid Snap</span></label>
+                <div class="field" style="margin:0">
+                  <select id="beatGridDivSel" aria-label="Beat-Grid division">
+                    <option value="0.25">1 Bar (4 beats)</option>
+                    <option value="1" selected>1/1 Beat</option>
+                    <option value="2">1/2 Beat (8th)</option>
+                    <option value="4">1/4 Beat (16th)</option>
+                  </select>
+                </div>
               </div>
               <div class="divider"></div>
               <div class="range-row"><label>Tap Tempo &amp; Metronome Click</label><span class="metro-led" id="smartMetroLed"></span></div>
@@ -4040,9 +4108,10 @@ body.midi-learn-active [data-midi-target].midi-armed {
 <!-- ============================================================ overlays -->
 <div class="scrim" id="scrim"></div>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Panel">
-  <div class="sheet-grip"></div>
+<div class="sheet" id="sheet" data-snap="half" role="dialog" aria-modal="true" aria-label="Panel">
+  <div class="sheet-grip" title="Drag up/down for Peek, Half, or Full"></div>
   <div class="sheet-h"><h3 id="sheetTitle">Panel</h3><div class="spacer"></div>
+    <button type="button" class="sheet-snap-btn" id="sheetSnapBtn" title="Cycle sheet height: Peek / Half / Full"><span class="sheet-snap-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="sheetSnapLbl">Half</span></button>
     <button class="btn icon sm ghost" id="sheetClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-b" id="sheetBody"></div>
@@ -4056,6 +4125,14 @@ body.midi-learn-active [data-midi-target].midi-armed {
     <button type="button" class="cmdk-close" id="cmdkClose">Done</button>
   </div>
   <div class="cmdk-tabs" id="cmdkTabs" role="tablist" aria-label="Command categories"></div>
+  <div class="cmdk-quick-row" id="cmdkQuickRow" aria-label="Quick FX &amp; actions">
+    <button type="button" class="cmdk-quick-chip" data-qcmd="eq">5-Band EQ</button>
+    <button type="button" class="cmdk-quick-chip" data-qcmd="pitch">Vocal Pitch</button>
+    <button type="button" class="cmdk-quick-chip" data-qcmd="sidechain">Sidechain</button>
+    <button type="button" class="cmdk-quick-chip" data-qcmd="normalize">Normalize</button>
+    <button type="button" class="cmdk-quick-chip" data-qcmd="split">Split Clip</button>
+    <button type="button" class="cmdk-quick-chip" data-qcmd="export">Export</button>
+  </div>
   <div class="cmdk-list" id="cmdkList"></div>
   <div class="cmdk-foot"><span id="cmdkCount">0 tools</span><span class="desktop-only">↑↓ Move · ↵ Run · Esc Close</span><span class="mobile-only">Tap any tool to run</span></div>
 </div>
@@ -21411,9 +21488,11 @@ lamejs();
     chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
     major: [0, 2, 4, 5, 7, 9, 11],
     minor: [0, 2, 3, 5, 7, 8, 10],
+    harmonicMinor: [0, 2, 3, 5, 7, 8, 11],
     pentMajor: [0, 2, 4, 7, 9],
     pentMinor: [0, 3, 5, 7, 10],
     dorian: [0, 2, 3, 5, 7, 9, 10],
+    mixolydian: [0, 2, 4, 5, 7, 9, 10],
   };
 
   function detectPitchMcLeod(frame, fs) {
@@ -21492,13 +21571,16 @@ lamejs();
   }
 
   function analyzeVocalKey(data, fs) {
-    if (!data || !data[0] || !data[0].length) return { keyIdx: 0, keyName: 'C', scale: 'major', minMidi: 60, maxMidi: 60, voicedFrames: 0 };
+    if (!data || !data[0] || !data[0].length) {
+      return { keyIdx: 0, keyName: 'C', scale: 'major', minMidi: 60, maxMidi: 60, voicedFrames: 0, confidencePct: 0, avgCentsOff: 0 };
+    }
     const mono = data[0];
     const winN = Math.min(mono.length, Math.max(512, Math.round(fs * 0.042)));
     const frame = new Float32Array(winN);
     const hist = new Float64Array(12);
+    const midis = [];
     let voiced = 0, minM = 127, maxM = 0;
-    const samples = Math.min(90, Math.max(12, Math.floor(mono.length / Math.max(1, Math.round(fs * 0.05)))));
+    const samples = Math.min(110, Math.max(12, Math.floor(mono.length / Math.max(1, Math.round(fs * 0.045)))));
     const step = Math.max(1, Math.floor((mono.length - winN) / samples));
     for (let pos = 0; pos + winN <= mono.length; pos += step) {
       let sq = 0;
@@ -21512,25 +21594,41 @@ lamejs();
         const midi = 69 + 12 * Math.log2(res.hz / 440);
         const pc = ((Math.round(midi) % 12) + 12) % 12;
         hist[pc] += res.clarity * Math.sqrt(sq / winN);
+        midis.push(midi);
         voiced++;
         if (midi < minM) minM = midi;
         if (midi > maxM) maxM = midi;
       }
     }
-    if (!voiced) return { keyIdx: 0, keyName: 'C', scale: 'major', minMidi: 60, maxMidi: 60, voicedFrames: 0 };
-    let bestKey = 0, bestScale = 'major', bestScore = -1;
+    if (!voiced) return { keyIdx: 0, keyName: 'C', scale: 'major', minMidi: 60, maxMidi: 60, voicedFrames: 0, confidencePct: 0, avgCentsOff: 0 };
+    let bestKey = 0, bestScale = 'major', bestScore = -1, secondScore = -1;
     const totalW = hist.reduce((a, b) => a + b, 0) || 1;
-    for (const sc of ['major', 'minor']) {
-      const ivs = SCALE_INTERVALS[sc];
+    const candidateScales = [
+      { name: 'major', prior: 0.03 },
+      { name: 'minor', prior: 0.03 },
+      { name: 'dorian', prior: 0.0 },
+      { name: 'mixolydian', prior: 0.0 },
+      { name: 'harmonicMinor', prior: 0.0 },
+    ];
+    for (const sc of candidateScales) {
+      const ivs = SCALE_INTERVALS[sc.name];
       for (let k = 0; k < 12; k++) {
         let inSum = 0;
         for (let i = 0; i < ivs.length; i++) inSum += hist[(k + ivs[i]) % 12];
-        // Slight bonus for root & 5th anchor
         const anchor = hist[k] * 0.14 + hist[(k + 7) % 12] * 0.08;
-        const score = (inSum + anchor) / totalW;
-        if (score > bestScore) { bestScore = score; bestKey = k; bestScale = sc; }
+        const score = (inSum + anchor) / totalW + sc.prior;
+        if (score > bestScore) { secondScore = bestScore; bestScore = score; bestKey = k; bestScale = sc.name; }
+        else if (score > secondScore) { secondScore = score; }
       }
     }
+    let centsSum = 0;
+    for (let i = 0; i < midis.length; i++) {
+      const target = nearestScaleMidi(midis[i], bestKey, bestScale);
+      centsSum += Math.abs((target - midis[i]) * 100);
+    }
+    const avgCentsOff = Math.round(centsSum / Math.max(1, midis.length));
+    const margin = Math.max(0, bestScore - Math.max(0, secondScore));
+    const confidencePct = Math.round(clamp(bestScore * 62 + margin * 240, 32, 99));
     return {
       keyIdx: bestKey,
       keyName: NOTE_NAMES[bestKey],
@@ -21538,6 +21636,8 @@ lamejs();
       minMidi: Math.round(minM),
       maxMidi: Math.round(maxM),
       voicedFrames: voiced,
+      confidencePct,
+      avgCentsOff,
     };
   }
 
@@ -21609,8 +21709,12 @@ lamejs();
         const curM = midiSmooth[f];
         const targetM = nearestScaleMidi(curM, keyIdx, scale);
         let delta = targetM - curM;
-        if (humanize > 0 && Math.abs(delta) < 0.45) {
-          delta *= (1 - humanize * 0.55);
+        const vibDeadzone = humanize > 0.25 ? (0.18 * humanize) : 0;
+        if (vibDeadzone > 0 && Math.abs(delta) <= vibDeadzone) {
+          delta = 0;
+        } else if (humanize > 0 && Math.abs(delta) < 0.52) {
+          const tNorm = clamp((Math.abs(delta) - vibDeadzone) / Math.max(0.05, 0.52 - vibDeadzone), 0, 1);
+          delta *= (1 - humanize * 0.58 * (1 - tNorm * 0.5));
         }
         const desired = clamp(delta * amount, -7, 7);
         curShift = curShift * coef + desired * (1 - coef);
@@ -24248,13 +24352,30 @@ self.onmessage = function (e) {
   const Env = { enabled: false, points: [] };
   const PanEnv = { enabled: false, points: [] };
   const SpeedEnv = { enabled: false, points: [] };
-  const MainMix = { gainDb: 0, pan: 0, mute: false, solo: false, revSend: 0, delSend: 0, autoMode: 'off' };
+  const TRACK_THEMES = {
+    cyan:    { key: 'cyan',    name: 'Cyan',    hex: '#64d2ff', light: '#9ae4ff', rgb: '100,210,255' },
+    emerald: { key: 'emerald', name: 'Emerald', hex: '#30d158', light: '#7ef2a3', rgb: '48,209,88' },
+    violet:  { key: 'violet',  name: 'Violet',  hex: '#bf5af2', light: '#e6b8ff', rgb: '191,90,242' },
+    amber:   { key: 'amber',   name: 'Amber',   hex: '#ffd60a', light: '#ffe873', rgb: '255,214,10' },
+    orange:  { key: 'orange',  name: 'Sunset',  hex: '#ff9f0a', light: '#ffc166', rgb: '255,159,10' },
+    rose:    { key: 'rose',    name: 'Rose',    hex: '#ff375f', light: '#ff7b96', rgb: '255,55,95' },
+    indigo:  { key: 'indigo',  name: 'Indigo',  hex: '#5e5ce6', light: '#9a99ff', rgb: '94,92,230' },
+  };
+  function themePalette(key, fallback = 'cyan') {
+    return TRACK_THEMES[key] || TRACK_THEMES[fallback] || TRACK_THEMES.cyan;
+  }
+  function getTrackThemeKey(trk) {
+    if (trk === 't2') return Layer.color || 'emerald';
+    if (trk === 't3') return Stems.color || 'violet';
+    return MainMix.color || 'cyan';
+  }
+  const MainMix = { gainDb: 0, pan: 0, mute: false, solo: false, revSend: 0, delSend: 0, autoMode: 'off', color: 'cyan' };
   const Layer = {
     active: false, name: '', data: null, buffer: null, rate: 48000,
     offset: 0, trimInSec: 0, trimOutSec: 0, fadeInMs: 0, fadeOutMs: 0,
-    gainDb: 0, pan: 0, mute: false, solo: false,
+    gainDb: 0, pan: 0, mute: false, solo: false, color: 'emerald',
     revSend: 0, delSend: 0, autoMode: 'off', volEnv: [], panEnv: [],
-    duck: false, duckMode: 'gain', duckDepthDb: -12, duckSensDb: -32, duckReleaseMs: 340,
+    duck: false, duckMode: 'gain', duckSource: 't1', duckTarget: 't2', duckDepthDb: -12, duckSensDb: -32, duckReleaseMs: 340,
     carveFreq: 2200, carveQ: 1.1, carveCurve: null, carveNode: null,
     loopBed: false, duckCurve: null, duckStepSec: 0.02,
     clips: [], sources: [], selectedId: null, nextId: 1, clipEdit: false,
@@ -24493,7 +24614,7 @@ class SonoraLiveFxProcessor extends AudioWorkletProcessor {
 registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 `;
   const Comp = { takes: [], auditionSrc: null };
-  const Stems = { clips: [], sources: [], mute: false, nextId: 1, selectedId: null, clipEdit: false };
+  const Stems = { clips: [], sources: [], mute: false, color: 'violet', nextId: 1, selectedId: null, clipEdit: false };
   const Regions = { list: [], sources: [], nextId: 1, selectedId: null, clipEdit: false };
   const ClipSel = { track: 't1' };
   const SpecBrush = { active: false, shape: 'box', size: 'm', mode: 'heal', attDb: -24, masks: [], draft: null, audSrc: null };
@@ -24509,7 +24630,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     return regionTrimmedSpan(cl);
   }
 
-  let ctx = null, master = null, mixBusNode = null, mixSafetyLim = null, clipGuardShaper = null, mainTrackGainNode = null, mainTrackPanNode = null, src = null, analyser = null, analyserBuf = null, endTimer = 0;
+  let ctx = null, master = null, mixBusNode = null, mixSafetyLim = null, clipGuardShaper = null, mainTrackGainNode = null, mainDuckNode = null, mainTrackPanNode = null, src = null, analyser = null, analyserBuf = null, endTimer = 0;
   const ClipGuard = { enabled: true, liveDb: -96, bufDb: -96, holdDb: -96, latchedClip: false, clipUntil: 0 };
   function makeClipGuardCurve(ceilingLin) {
     const n = 2049, curve = new Float32Array(n), mid = (n - 1) >> 1;
@@ -24798,8 +24919,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       RefTrack.gainNode.connect(master);
 
       mainTrackGainNode = ctx.createGain();
+      mainDuckNode = ctx.createGain();
       mainTrackPanNode = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
-      mainTrackGainNode.connect(mainTrackPanNode);
+      mainTrackGainNode.connect(mainDuckNode);
+      mainDuckNode.connect(mainTrackPanNode);
 
       fxHpNode = ctx.createBiquadFilter(); fxHpNode.type = 'highpass'; fxHpNode.frequency.value = 20; fxHpNode.Q.value = 0.707;
       fxGainNode = ctx.createGain();
@@ -25189,11 +25312,29 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         }
       }
     }
+    if (mainDuckNode && mainDuckNode.gain) {
+      if (P.playing && Layer.duck && Layer.duckTarget === 't1' && Layer.duckCurve && Layer.duckCurve.length && !comparing) {
+        scheduleSidechainDuckGain(mainDuckNode.gain, curTime(), src ? (src._end || dur()) : dur());
+      } else {
+        mainDuckNode.gain.cancelScheduledValues(t);
+        mainDuckNode.gain.setTargetAtTime(1, t, 0.015);
+      }
+    }
     if (Stems && Stems.clips) {
+      const duckT3 = P.playing && Layer.duck && Layer.duckTarget === 't3' && Layer.duckCurve && Layer.duckCurve.length && !comparing;
+      const trigStemId = (Layer.duckSource || '').startsWith('t3:') ? Layer.duckSource.slice(3) : null;
       for (const clip of Stems.clips) {
         if (clip._liveGain && clip._liveGain.gain) {
           const sg = stemOn(clip) ? Math.pow(10, (clip.gainDb || 0) / 20) : 0;
           clip._liveGain.gain.setTargetAtTime(sg, t, 0.015);
+        }
+        if (clip._liveDuckGain && clip._liveDuckGain.gain) {
+          if (duckT3 && String(clip.id) !== trigStemId) {
+            scheduleSidechainDuckGain(clip._liveDuckGain.gain, curTime(), src ? (src._end || dur()) : dur());
+          } else {
+            clip._liveDuckGain.gain.cancelScheduledValues(t);
+            clip._liveDuckGain.gain.setTargetAtTime(1, t, 0.015);
+          }
         }
         if (clip._livePan && clip._livePan.pan) {
           clip._livePan.pan.setTargetAtTime(clamp((clip.pan || 0) / 100, -1, 1), t, 0.015);
@@ -25490,6 +25631,28 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const outS = clamp(st.trimOutSec || 0, 0, Math.max(0, rawDur - inS - 0.04));
     return { rawDur, inS, outS, playDur: Math.max(0.04, rawDur - inS - outS) };
   }
+  function scheduleSidechainDuckGain(gainParam, fromSec, hiSec) {
+    if (!ctx || !gainParam) return;
+    const t0 = ctx.currentTime;
+    gainParam.cancelScheduledValues(t0);
+    if (!Layer.duck || Layer.duckMode === 'carve' || !Layer.duckCurve || !Layer.duckCurve.length || comparing) {
+      gainParam.setValueAtTime(1, t0);
+      return;
+    }
+    const rate = P.rate || 1;
+    const step = Layer.duckStepSec || 0.02;
+    const evalDuck = (sec) => {
+      const di = clamp(Math.floor(sec / step), 0, Layer.duckCurve.length - 1);
+      return Math.max(0.0001, Layer.duckCurve[di]);
+    };
+    const span = Math.max(0.02, hiSec - fromSec);
+    const steps = clamp(Math.ceil(span / 0.04), 8, 220);
+    gainParam.setValueAtTime(evalDuck(fromSec), t0);
+    for (let i = 1; i <= steps; i++) {
+      const sec = fromSec + (span * i) / steps;
+      gainParam.linearRampToValueAtTime(evalDuck(sec), t0 + (sec - fromSec) / rate);
+    }
+  }
   function scheduleLayerEnvelopes(fromSec, hiSec) {
     if (!ctx || !Layer.gainNode) return;
     const t0 = ctx.currentTime;
@@ -25498,8 +25661,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (!layerOn) { Layer.gainNode.gain.setValueAtTime(0, t0); return; }
     const rate = P.rate || 1;
     const baseGain = Math.pow(10, (Layer.gainDb || 0) / 20);
-    const hasGainDuck = !!(Layer.duck && (Layer.duckMode !== 'carve') && Layer.duckCurve && Layer.duckCurve.length);
-    const hasCarveDuck = !!(Layer.duck && (Layer.duckMode === 'carve' || Layer.duckMode === 'both') && Layer.carveCurve && Layer.carveCurve.length);
+    const targetIsT2 = (Layer.duckTarget || 't2') === 't2';
+    const hasGainDuck = !!(targetIsT2 && Layer.duck && (Layer.duckMode !== 'carve') && Layer.duckCurve && Layer.duckCurve.length);
+    const hasCarveDuck = !!(targetIsT2 && Layer.duck && (Layer.duckMode === 'carve' || Layer.duckMode === 'both') && Layer.carveCurve && Layer.carveCurve.length);
     const hasVolEnv = !!(Layer.volEnv && Layer.volEnv.length >= 2);
     const { playDur } = layerTrimmedSpan();
     const fiS = Math.min((Layer.fadeInMs || 0) / 1000, playDur * 0.48);
@@ -25606,15 +25770,23 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const fi = Math.min((clip.fadeInMs || 0) / 1000 / rate, playDur * 0.45);
       const fo = Math.min((clip.fadeOutMs || 0) / 1000 / rate, playDur * 0.45);
       applyCosClipFade(g.gain, baseG, startWhen, playDur, fi, fo, bufOff - inS);
+      const dg = c.createGain();
       const pNode = c.createStereoPanner ? c.createStereoPanner() : null;
-      const outNode = pNode || g;
+      const outNode = pNode || dg;
       clip._liveGain = g;
+      clip._liveDuckGain = dg;
       clip._livePan = pNode;
+      s.connect(g);
+      g.connect(dg);
       if (pNode) {
         pNode.pan.value = clamp((clip.pan || 0) / 100, -1, 1);
-        s.connect(g); g.connect(pNode); pNode.connect(mixBusNode || master);
+        dg.connect(pNode); pNode.connect(mixBusNode || master);
       } else {
-        s.connect(g); g.connect(mixBusNode || master);
+        dg.connect(mixBusNode || master);
+      }
+      if (Layer.duck && Layer.duckTarget === 't3' && Layer.duckCurve && Layer.duckCurve.length && !comparing) {
+        const trigStemId = (Layer.duckSource || '').startsWith('t3:') ? Layer.duckSource.slice(3) : null;
+        if (String(clip.id) !== trigStemId) scheduleSidechainDuckGain(dg.gain, fromSec, hiSec);
       }
       if ((clip.revSend || 0) > 0.5 && sendRevIn) {
         const rs = c.createGain(); rs.gain.value = clamp((clip.revSend || 0) / 100, 0, 1);
@@ -25844,6 +26016,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     if (Layer.active && (Layer.buffer || (Layer.clips && Layer.clips.length)) && !comparing) startLayerPlayback(when, from, hi);
     if (Stems.clips.length && !comparing) startStemPlayback(when, from, hi);
+    if (mainDuckNode && mainDuckNode.gain) {
+      if (Layer.duck && Layer.duckTarget === 't1' && Layer.duckCurve && Layer.duckCurve.length && !comparing) {
+        scheduleSidechainDuckGain(mainDuckNode.gain, from, hi);
+      } else {
+        mainDuckNode.gain.setValueAtTime(1, c.currentTime);
+      }
+    }
     if (RefTrack.active && RefTrack.buffer && !comparing) startRefPlayback(when, from, hi);
     P.playing = true;
     syncTransport();
@@ -27419,10 +27598,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     if ($('#fxTuneKey')) $('#fxTuneKey').value = String(res.keyIdx);
     if ($('#fxTuneScale')) $('#fxTuneScale').value = res.scale;
-    const scLabel = res.scale === 'minor' ? 'Min' : 'Maj';
+    const scLabels = { major: 'Maj', minor: 'Min', harmonicMinor: 'Harm Min', dorian: 'Dorian', mixolydian: 'Mixolyd' };
+    const scLabel = scLabels[res.scale] || res.scale;
     const rangeTxt = `${midiToNoteStr(res.minMidi)}–${midiToNoteStr(res.maxMidi)}`;
-    if ($('#fxTuneKeyStatus')) $('#fxTuneKeyStatus').textContent = `${res.keyName} ${scLabel} · ${rangeTxt}`;
-    toast(`Detected key: ${res.keyName} ${res.scale} (${rangeTxt})`, 'ok');
+    const driftTxt = res.avgCentsOff != null ? ` · ±${res.avgCentsOff}¢` : '';
+    const confTxt = res.confidencePct ? ` · ${res.confidencePct}%` : '';
+    if ($('#fxTuneKeyStatus')) $('#fxTuneKeyStatus').textContent = `${res.keyName} ${scLabel} · ${rangeTxt}${confTxt}${driftTxt}`;
+    toast(`Detected ${res.keyName} ${scLabel} (${rangeTxt}, ${res.confidencePct || 0}% conf, ±${res.avgCentsOff || 0}¢)`, 'ok', 2800);
     haptic(6);
   }
   function doAutoTune() {
@@ -28426,18 +28608,19 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
 
     if (xb - xa > 1.2 && !overlayOnly) {
+      const th1 = themePalette(MainMix.color, 'cyan');
       c.save();
       c.beginPath(); c.rect(xa, top, xb - xa, h); c.clip();
       const sg = c.createLinearGradient(0, top, 0, top + h);
-      sg.addColorStop(0, 'rgba(100,210,255,.82)'); sg.addColorStop(0.5, 'rgba(10,132,255,.68)'); sg.addColorStop(1, 'rgba(100,210,255,.82)');
+      sg.addColorStop(0, `rgba(${th1.rgb},.84)`); sg.addColorStop(0.5, `rgba(${th1.rgb},.62)`); sg.addColorStop(1, `rgba(${th1.rgb},.84)`);
       c.fillStyle = sg;
       fillWavePath(c, pk, top, h);
       c.fill();
-      c.fillStyle = '#d8f4ff';
+      c.fillStyle = th1.light;
       fillRmsPath(c, pk, top, h);
       c.fill();
       c.restore();
-      c.fillStyle = 'rgba(100,210,255,.07)';
+      c.fillStyle = `rgba(${th1.rgb},.07)`;
       c.fillRect(xa, top, xb - xa, h);
     }
     c.strokeStyle = 'rgba(255,255,255,.14)';
@@ -28501,6 +28684,28 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     c.strokeStyle = 'rgba(255,255,255,.09)';
     c.beginPath(); c.moveTo(0, rulerH + 0.5); c.lineTo(canvasW, rulerH + 0.5); c.stroke();
+
+    if (typeof BeatGrid !== 'undefined' && BeatGrid.enabled && BeatGrid.bpm >= 40) {
+      const beatSec = 60 / BeatGrid.bpm;
+      const stepSec = beatSec / Math.max(0.25, BeatGrid.div || 1);
+      if (stepSec * V.pps >= 8) {
+        const gOff = BeatGrid.offsetSec || 0;
+        const nStart = Math.max(0, Math.floor((t0 - gOff) / stepSec));
+        const nEnd = Math.ceil((t1 - gOff) / stepSec);
+        const subPerBar = Math.max(1, Math.round(4 * (BeatGrid.div || 1)));
+        c.save();
+        for (let gi = nStart; gi <= nEnd; gi++) {
+          const gt = gOff + gi * stepSec;
+          const gx = Math.round(tToX(gt)) + 0.5;
+          if (gx < 0 || gx > canvasW) continue;
+          const isBar = (gi % subPerBar) === 0;
+          c.strokeStyle = isBar ? 'rgba(48, 209, 88, .28)' : 'rgba(48, 209, 88, .10)';
+          c.lineWidth = isBar ? 1.15 : 1;
+          c.beginPath(); c.moveTo(gx, top); c.lineTo(gx, canvasH); c.stroke();
+        }
+        c.restore();
+      }
+    }
 
     const [a, b] = selRange();
     const xa = clamp(tToX(a / S.rate), -2, canvasW + 2);
@@ -28591,7 +28796,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         }
         const pxA = Math.max(0, Math.floor(rx0)), pxB = Math.min(canvasW, Math.ceil(rx1));
         const clipG = Math.pow(10, clamp((rg.gainDb || 0) / 20, -1.2, 0.6));
-        c.fillStyle = rg.mute ? 'rgba(140, 155, 180, .20)' : 'rgba(130, 220, 255, .62)';
+        const thRg = themePalette(rg.color || MainMix.color, 'cyan');
+        c.fillStyle = rg.mute ? 'rgba(140, 155, 180, .20)' : `rgba(${thRg.rgb}, .62)`;
         const { mn: mnR, mx: mxR, nb: nbR } = rg.peaksCache;
         for (let px = pxA; px < pxB; px++) {
           const tAt = xToT(px);
@@ -28628,11 +28834,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 
     // Track 2 Bed / Multi-Clip Lane (cleanly separated below T1 across ALL display modes)
     if (hasT2) {
+      const th2 = themePalette(Layer.color, 'emerald');
       c.save();
       c.beginPath(); c.rect(0, t2Top, canvasW, t2H); c.clip();
-      c.fillStyle = 'rgba(48,209,88,.06)';
+      c.fillStyle = `rgba(${th2.rgb},.06)`;
       c.fillRect(0, t2Top, canvasW, t2H);
-      c.strokeStyle = 'rgba(48,209,88,.32)';
+      c.strokeStyle = `rgba(${th2.rgb},.32)`;
       c.beginPath(); c.moveTo(0, t2Top + 0.5); c.lineTo(canvasW, t2Top + 0.5); c.stroke();
       const mid2 = t2Top + t2H / 2 + 5, amp2 = Math.max(8, t2H * 0.34);
       const nPx = Math.max(1, Math.ceil(canvasW));
@@ -28648,14 +28855,15 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           if (!cl.peaksCache) cl.peaksCache = buildClipPeaks(cl.data);
           const cPyr = cl.peaksCache;
           const cMuted = Layer.mute || cl.mute;
+          const thCl = themePalette(cl.color || Layer.color, 'emerald');
           c.save();
           roundRect(c, clamp(cx0, -4, canvasW), t2Top + 2, Math.max(8, Math.min(canvasW + 8, cx1 - cx0)), t2H - 4, 7);
-          c.fillStyle = cMuted ? 'rgba(255,255,255,.04)' : 'rgba(48,209,88,.12)';
+          c.fillStyle = cMuted ? 'rgba(255,255,255,.04)' : `rgba(${thCl.rgb},.12)`;
           c.fill();
           c.restore();
           const pxA = Math.max(0, Math.floor(cx0)), pxB = Math.min(canvasW, Math.ceil(cx1));
           const clipG = Math.pow(10, clamp((cl.gainDb || 0) / 20, -1.2, 0.6));
-          c.fillStyle = cMuted ? 'rgba(255,255,255,.16)' : 'rgba(48,209,88,.58)';
+          c.fillStyle = cMuted ? 'rgba(255,255,255,.16)' : `rgba(${thCl.rgb},.58)`;
           for (let px = pxA; px < pxB; px++) {
             const tAt = xToT(px);
             const sIdx0 = clamp(Math.floor((inS + (tAt - cl.offsetSec)) * cl.rate), 0, chC.length - 1);
@@ -28694,14 +28902,14 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         if (clipX1 >= 0 && clipX0 <= canvasW) {
           c.save();
           roundRect(c, clamp(clipX0, -4, canvasW), t2Top + 2, Math.min(canvasW + 8, clipW), t2H - 4, 8);
-          c.fillStyle = Layer.mute ? 'rgba(255,255,255,.04)' : 'rgba(48,209,88,.11)';
+          c.fillStyle = Layer.mute ? 'rgba(255,255,255,.04)' : `rgba(${th2.rgb},.11)`;
           c.fill();
-          c.strokeStyle = Layer.mute ? 'rgba(255,255,255,.22)' : 'rgba(48,209,88,.62)';
+          c.strokeStyle = Layer.mute ? 'rgba(255,255,255,.22)' : `rgba(${th2.rgb},.62)`;
           c.lineWidth = 1.25;
           c.stroke();
           c.restore();
         }
-        c.fillStyle = Layer.mute ? 'rgba(255,255,255,.16)' : 'rgba(48,209,88,.54)';
+        c.fillStyle = Layer.mute ? 'rgba(255,255,255,.16)' : `rgba(${th2.rgb},.54)`;
         c.beginPath();
         const hiPts = new Float32Array(nPx), loPts = new Float32Array(nPx);
         const lSpan = Math.max(1, Math.floor((1 / V.pps) * Layer.rate));
@@ -28743,10 +28951,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const badgeX = clamp(Layer.loopBed ? 6 : clipX0 + 6, 6, Math.max(6, canvasW - 140));
         const badgeW = Math.min(canvasW - badgeX - 6, c.measureText(t2Label).width + 12);
         c.fillStyle = 'rgba(8, 14, 10, .86)';
-        c.strokeStyle = 'rgba(48, 209, 88, .44)';
+        c.strokeStyle = `rgba(${th2.rgb}, .44)`;
         c.lineWidth = 1;
         roundRect(c, badgeX, t2Top + 4, badgeW, 15, 6); c.fill(); c.stroke();
-        c.fillStyle = 'rgba(136, 244, 172, .96)';
+        c.fillStyle = th2.light;
         c.textBaseline = 'middle';
         c.fillText(t2Label, badgeX + 6, t2Top + 11.5, Math.max(8, badgeW - 12));
       }
@@ -28769,10 +28977,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 
     // Track 3 Stems Lane background
     if (hasT3) {
+      const th3 = themePalette(Stems.color, 'violet');
       c.save();
-      c.fillStyle = 'rgba(191, 90, 242, .055)';
+      c.fillStyle = `rgba(${th3.rgb}, .055)`;
       c.fillRect(0, t3Top, canvasW, t3H);
-      c.strokeStyle = 'rgba(191, 90, 242, .28)';
+      c.strokeStyle = `rgba(${th3.rgb}, .28)`;
       c.beginPath(); c.moveTo(0, t3Top + 0.5); c.lineTo(canvasW, t3Top + 0.5); c.stroke();
       c.restore();
     }
@@ -29103,18 +29312,19 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           const cw = Math.max(8, cx1 - cx0);
           const isSel2 = Layer.selectedId === cl.id && ClipSel.track === 't2';
           const isDrag2 = drag && drag.clipIdx === i && /^t2Clip/.test(drag.mode);
+          const th2c = themePalette(cl.color || Layer.color, 'emerald');
           c.save();
           roundRect(c, cx0 + 0.5, t2y0 + 0.5, cw - 1, t2h - 1, 7);
-          c.strokeStyle = isDrag2 ? '#ffffff' : (isSel2 ? '#7ef2a3' : (cl.mute ? 'rgba(160,170,165,.32)' : 'rgba(48, 209, 88, .66)'));
+          c.strokeStyle = isDrag2 ? '#ffffff' : (isSel2 ? th2c.light : (cl.mute ? 'rgba(160,170,165,.32)' : `rgba(${th2c.rgb}, .66)`));
           c.lineWidth = (isSel2 || isDrag2) ? 1.7 : 1.1;
           c.stroke();
           c.clip();
           const fiPx = Math.min(cw * 0.48, Math.max(0, (cl.fadeInMs || 0) / 1000) * V.pps);
           const foPx = Math.min(cw * 0.48, Math.max(0, (cl.fadeOutMs || 0) / 1000) * V.pps);
-          drawCurvedClipFades(c, cx0, cx1, t2y0, t2h, fiPx, foPx, 'rgba(4, 10, 8, .55)', '#7ef2a3');
+          drawCurvedClipFades(c, cx0, cx1, t2y0, t2h, fiPx, foPx, 'rgba(4, 10, 8, .55)', th2c.light);
           const pillW = Math.min(cw - 10, 148);
           if (pillW >= 22) {
-            c.fillStyle = cl.mute ? 'rgba(130, 145, 138, .75)' : (isSel2 ? '#7ef2a3' : 'rgba(48, 209, 88, .88)');
+            c.fillStyle = cl.mute ? 'rgba(130, 145, 138, .75)' : (isSel2 ? th2c.light : `rgba(${th2c.rgb}, .88)`);
             roundRect(c, cx0 + 4, t2y0 + 3, pillW, 15, 4.5); c.fill();
             c.fillStyle = '#040906';
             c.font = '700 9px ui-monospace, monospace';
@@ -29122,19 +29332,19 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             c.fillText(`T2 · ${cl.name}${cl.mute ? ' (M)' : ''}`, cx0 + 8, t2y0 + 10.5, pillW - 8);
           }
           c.restore();
-          drawClipGainOverlay(c, cx0, cx1, t2y0, t2h, cl.gainDb || 0, '#7ef2a3', !!(drag && drag.mode === 't2ClipGain' && drag.clipIdx === i), canvasW);
+          drawClipGainOverlay(c, cx0, cx1, t2y0, t2h, cl.gainDb || 0, th2c.light, !!(drag && drag.mode === 't2ClipGain' && drag.clipIdx === i), canvasW);
           if (cw >= 24) {
             for (const [edgeX, edgeMode] of [[cx0, 't2ClipTrimL'], [cx1, 't2ClipTrimR']]) {
               if (edgeX < -8 || edgeX > canvasW + 8) continue;
               const hot = drag && drag.mode === edgeMode && drag.clipIdx === i;
-              c.fillStyle = hot ? '#ffffff' : '#7ef2a3';
+              c.fillStyle = hot ? '#ffffff' : th2c.light;
               roundRect(c, edgeX - 2, t2y0 + 11, 4, Math.max(9, t2h - 15), 2);
               c.fill();
             }
             for (const [fx, fadeMode] of [[cx0 + Math.max(7, fiPx), 't2ClipFadeIn'], [cx1 - Math.max(7, foPx), 't2ClipFadeOut']]) {
               if (fx < -8 || fx > canvasW + 8) continue;
               const hot = drag && drag.mode === fadeMode && drag.clipIdx === i;
-              c.fillStyle = hot ? '#ffffff' : '#7ef2a3';
+              c.fillStyle = hot ? '#ffffff' : th2c.light;
               c.strokeStyle = '#08090d'; c.lineWidth = 1.4;
               c.beginPath(); c.arc(fx, t2y0 + 5, hot ? 5.4 : 4, 0, TAU); c.fill(); c.stroke();
             }
@@ -29212,11 +29422,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const rw = Math.max(8, rx1 - rx0);
         const isSel = Regions.selectedId === rg.id;
         const isDragReg = drag && drag.regIdx === i && /^reg/.test(drag.mode);
+        const thR = themePalette(rg.color || MainMix.color, 'cyan');
         c.save();
         roundRect(c, rx0 + 0.5, ry + 0.5, rw - 1, rh - 1, 7);
-        c.fillStyle = rg.mute ? 'rgba(90, 100, 120, .14)' : (isDragReg ? 'rgba(100, 210, 255, .18)' : (isSel ? 'rgba(100, 210, 255, .12)' : 'rgba(100, 210, 255, .07)'));
+        c.fillStyle = rg.mute ? 'rgba(90, 100, 120, .14)' : (isDragReg ? `rgba(${thR.rgb}, .18)` : (isSel ? `rgba(${thR.rgb}, .12)` : `rgba(${thR.rgb}, .07)`));
         c.fill();
-        c.strokeStyle = isDragReg ? '#ffffff' : (isSel ? '#7ce2ff' : (rg.mute ? 'rgba(160,170,190,.35)' : 'rgba(100, 210, 255, .62)'));
+        c.strokeStyle = isDragReg ? '#ffffff' : (isSel ? thR.light : (rg.mute ? 'rgba(160,170,190,.35)' : `rgba(${thR.rgb}, .62)`));
         c.lineWidth = (isSel || isDragReg) ? 1.7 : 1.1;
         c.stroke();
         c.clip();
@@ -29224,11 +29435,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         // Fade-in & Fade-out ramps (equal-power curved envelope)
         const fiPx = Math.min(rw * 0.48, Math.max(0, (rg.fadeInMs || 0) / 1000) * V.pps);
         const foPx = Math.min(rw * 0.48, Math.max(0, (rg.fadeOutMs || 0) / 1000) * V.pps);
-        drawCurvedClipFades(c, rx0, rx1, ry, rh, fiPx, foPx, 'rgba(6, 10, 18, .48)', 'rgba(124, 226, 255, .9)');
+        drawCurvedClipFades(c, rx0, rx1, ry, rh, fiPx, foPx, 'rgba(6, 10, 18, .48)', thR.light);
 
         const pillW = Math.min(rw - 10, 132);
         if (pillW >= 20) {
-          c.fillStyle = rg.mute ? 'rgba(140, 150, 170, .75)' : (isSel ? '#8ae5ff' : 'rgba(100, 210, 255, .88)');
+          c.fillStyle = rg.mute ? 'rgba(140, 150, 170, .75)' : (isSel ? thR.light : `rgba(${thR.rgb}, .88)`);
           roundRect(c, rx0 + 5, ry + 3, pillW, 17, 5); c.fill();
           c.fillStyle = '#04060a';
           c.font = '700 9.5px -apple-system, sans-serif';
@@ -29238,21 +29449,21 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         }
         c.restore();
 
-        drawClipGainOverlay(c, rx0, rx1, ry, rh, rg.gainDb || 0, '#7ce2ff', !!(drag && drag.mode === 'regGain' && drag.regIdx === i), canvasW);
+        drawClipGainOverlay(c, rx0, rx1, ry, rh, rg.gainDb || 0, thR.light, !!(drag && drag.mode === 'regGain' && drag.regIdx === i), canvasW);
 
         // Trim edge grips + Fade dots
         if (rw >= 24) {
           for (const [edgeX, edgeMode] of [[rx0, 'regTrimL'], [rx1, 'regTrimR']]) {
             if (edgeX < -8 || edgeX > canvasW + 8) continue;
             const hot = drag && drag.mode === edgeMode && drag.regIdx === i;
-            c.fillStyle = hot ? '#ffffff' : '#7ce2ff';
+            c.fillStyle = hot ? '#ffffff' : thR.light;
             roundRect(c, edgeX - 2, ry + Math.round(rh * 0.24), 4, Math.max(12, Math.round(rh * 0.56)), 2);
             c.fill();
           }
           for (const [fx, fadeMode] of [[rx0 + Math.max(7, fiPx), 'regFadeIn'], [rx1 - Math.max(7, foPx), 'regFadeOut']]) {
             if (fx < -8 || fx > canvasW + 8) continue;
             const hot = drag && drag.mode === fadeMode && drag.regIdx === i;
-            c.fillStyle = hot ? '#ffffff' : '#7ce2ff';
+            c.fillStyle = hot ? '#ffffff' : thR.light;
             c.strokeStyle = '#08090d'; c.lineWidth = 1.4;
             c.beginPath(); c.arc(fx, ry + 5, hot ? 5.6 : 4.2, 0, TAU); c.fill(); c.stroke();
           }
@@ -29372,11 +29583,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const isMuted3 = !!(Stems.mute || st.mute);
         const isSel3 = Stems.selectedId === st.id && ClipSel.track === 't3';
         const isDragStem = drag && (drag.mode === 'stem' || drag.mode === 'stemTrimL' || drag.mode === 'stemTrimR' || drag.mode === 'stemFadeIn' || drag.mode === 'stemFadeOut' || drag.mode === 'stemGain') && drag.stemIdx === i;
+        const thS = themePalette(st.color || Stems.color, 'violet');
         c.save();
         roundRect(c, sx0, sy, sw, sh, 7);
-        c.fillStyle = isMuted3 ? 'rgba(130, 120, 145, .10)' : (isDragStem ? 'rgba(191, 90, 242, .42)' : (isSel3 ? 'rgba(191, 90, 242, .30)' : 'rgba(191, 90, 242, .20)'));
+        c.fillStyle = isMuted3 ? 'rgba(130, 120, 145, .10)' : (isDragStem ? `rgba(${thS.rgb}, .42)` : (isSel3 ? `rgba(${thS.rgb}, .30)` : `rgba(${thS.rgb}, .20)`));
         c.fill();
-        c.strokeStyle = isDragStem ? '#ffffff' : (isSel3 ? '#f0c4ff' : (isMuted3 ? 'rgba(160, 150, 175, .36)' : 'rgba(191, 90, 242, .88)'));
+        c.strokeStyle = isDragStem ? '#ffffff' : (isSel3 ? thS.light : (isMuted3 ? 'rgba(160, 150, 175, .36)' : `rgba(${thS.rgb}, .88)`));
         c.lineWidth = (isDragStem || isSel3) ? 1.7 : 1.1;
         c.stroke();
         c.clip();
@@ -29386,7 +29598,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const mid3 = sy + sh * 0.56, amp3 = Math.max(4, sh * 0.34);
         const stemG = Math.pow(10, clamp((st.gainDb || 0) / 20, -1.2, 0.6));
         const pxStart = Math.max(0, Math.floor(sx0)), pxEnd = Math.min(canvasW, Math.ceil(sx0 + sw));
-        c.fillStyle = isMuted3 ? 'rgba(200, 190, 215, .24)' : 'rgba(235, 195, 255, .56)';
+        c.fillStyle = isMuted3 ? 'rgba(200, 190, 215, .24)' : thS.light;
         for (let px = pxStart; px < pxEnd; px += 2) {
           const frac = (px - sx0) / Math.max(1, sx1 - sx0);
           const s0 = clamp(Math.floor((inS + frac * sDur) * st.rate), 0, ch3.length - 1);
@@ -29397,7 +29609,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         // Fade-in & Fade-out curved ramps
         const fiPx = Math.min(sw * 0.48, Math.max(0, (st.fadeInMs || 0) / 1000) * V.pps);
         const foPx = Math.min(sw * 0.48, Math.max(0, (st.fadeOutMs || 0) / 1000) * V.pps);
-        drawCurvedClipFades(c, sx0, sx1, sy, sh, fiPx, foPx, 'rgba(10, 6, 16, .55)', '#e6b8ff');
+        drawCurvedClipFades(c, sx0, sx1, sy, sh, fiPx, foPx, 'rgba(10, 6, 16, .55)', thS.light);
         if (sw >= 26) {
           c.fillStyle = isMuted3 ? 'rgba(220, 210, 230, .65)' : '#f8ebff';
           c.font = '700 9.5px ui-monospace, monospace';
@@ -29405,20 +29617,20 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           c.fillText(`T3 · ${st.name.slice(0, 12)}${st.mute ? ' (M)' : ''} · +${st.offsetSec.toFixed(1)}s`, Math.max(4, sx0 + 6), sy + 3, Math.max(8, sw - 10));
         }
         c.restore();
-        drawClipGainOverlay(c, sx0, sx1, sy, sh, st.gainDb || 0, '#e6b8ff', !!(drag && drag.mode === 'stemGain' && drag.stemIdx === i), canvasW);
+        drawClipGainOverlay(c, sx0, sx1, sy, sh, st.gainDb || 0, thS.light, !!(drag && drag.mode === 'stemGain' && drag.stemIdx === i), canvasW);
         // Trim edge grips + Fade dots outside clip
         if (sw >= 24) {
           for (const [edgeX, edgeMode] of [[sx0, 'stemTrimL'], [sx1, 'stemTrimR']]) {
             if (edgeX < -8 || edgeX > canvasW + 8) continue;
             const hot = drag && drag.mode === edgeMode && drag.stemIdx === i;
-            c.fillStyle = hot ? '#ffffff' : '#e6b8ff';
+            c.fillStyle = hot ? '#ffffff' : thS.light;
             roundRect(c, edgeX - 2, sy + 11, 4, Math.max(9, sh - 15), 2);
             c.fill();
           }
           for (const [fx, fadeMode] of [[sx0 + Math.max(7, fiPx), 'stemFadeIn'], [sx1 - Math.max(7, foPx), 'stemFadeOut']]) {
             if (fx < -8 || fx > canvasW + 8) continue;
             const hot = drag && drag.mode === fadeMode && drag.stemIdx === i;
-            c.fillStyle = hot ? '#ffffff' : '#e6b8ff';
+            c.fillStyle = hot ? '#ffffff' : thS.light;
             c.strokeStyle = '#08090d'; c.lineWidth = 1.4;
             c.beginPath(); c.arc(fx, sy + 5, hot ? 5.4 : 4, 0, TAU); c.fill(); c.stroke();
           }
@@ -29437,7 +29649,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const cl2 = isT2Clip ? Layer.clips[drag.clipIdx] : null;
       const st = (!isT2 && !isReg && !isT1G) ? Stems.clips[drag.stemIdx] : null;
       let guideT = isT1G ? xToT(34) : (isReg ? (rg ? rg.offsetSec : 0) : (isT2Clip ? (cl2 ? cl2.offsetSec : 0) : (isT2 ? Layer.offset : (st ? st.offsetSec : 0))));
-      let lbl = (isReg ? `${rg ? rg.name : 'Clip'}: ` : (isT2Clip ? `T2 ${cl2 ? cl2.name : 'Clip'}: ` : (isT2 ? 'T2 Start: ' : 'Clip Start: '))) + (guideT >= 0 ? '+' : '') + guideT.toFixed(2) + ' s' + (drag.snapT != null ? ' (Snap)' : '');
+      let lbl = (isReg ? `${rg ? rg.name : 'Clip'}: ` : (isT2Clip ? `T2 ${cl2 ? cl2.name : 'Clip'}: ` : (isT2 ? 'T2 Start: ' : 'Clip Start: '))) + (guideT >= 0 ? '+' : '') + guideT.toFixed(2) + ' s' + (drag.snapKind === 'beat' ? ' (Beat)' : (drag.snapT != null ? ' (Snap)' : ''));
       if (isT1G) {
         const g = MainMix.gainDb || 0;
         lbl = `Track 1 Gain: ${g > 0 ? '+' : ''}${g.toFixed(1)} dB`;
@@ -29495,8 +29707,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         lbl = `T3 Gain: ${g > 0 ? '+' : ''}${g.toFixed(1)} dB`;
       }
       const gx = clamp(tToX(guideT), 1, canvasW - 1);
+      const snapCol = drag.snapKind === 'beat' ? '#30d158' : (drag.snapT != null ? '#ffd60a' : '#64d2ff');
       c.save();
-      c.strokeStyle = drag.snapT != null ? '#ffd60a' : '#64d2ff';
+      c.strokeStyle = snapCol;
       c.lineWidth = 1.5;
       c.setLineDash([4, 3]);
       c.beginPath(); c.moveTo(gx, top); c.lineTo(gx, top + h); c.stroke();
@@ -29506,7 +29719,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const bx = clamp(gx + 6, 6, Math.max(6, canvasW - tw - 6));
       const by = isT2 ? Math.max(top + 4, lanesFx.t2Top - 22) : Math.max(top + 4, lanesFx.t3Top - 22);
       c.fillStyle = 'rgba(10, 12, 18, .92)';
-      c.strokeStyle = drag.snapT != null ? '#ffd60a' : '#64d2ff';
+      c.strokeStyle = snapCol;
       c.lineWidth = 1;
       roundRect(c, bx, by, tw, 19, 6); c.fill(); c.stroke();
       c.fillStyle = '#ffffff';
@@ -29730,7 +29943,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       c.restore();
 
       const ch = S.data[0];
-      const halfS = Math.max(24, Math.round((isEdge ? 0.045 : 0.08) * S.rate));
+      const halfS = Math.max(12, Math.round((isEdge ? 0.045 : 0.08) * (drag.rateMul || 1) * S.rate));
       const waveTop = by + 22, waveH = lh - 27, midY = waveTop + waveH / 2;
       c.strokeStyle = 'rgba(255,255,255,.12)';
       c.lineWidth = 1;
@@ -29773,11 +29986,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       c.fillStyle = isZeroCross ? '#30d158' : '#ffffff';
       c.beginPath(); c.arc(cx, midY - centerAmp * (waveH * 0.45), 2.5, 0, TAU); c.fill();
 
-      // Header row inside magnifier bubble: Tag + exact timestamp + Zero-X pill
+      // Header row inside magnifier bubble: Tag + exact timestamp + Gear-Shift / Zero-X pill
       c.font = '700 10.5px ui-monospace, monospace';
       c.textBaseline = 'top';
       const tag = drag.mode === 'a' ? (edgeAligned.a ? '= PLAY' : 'IN') : drag.mode === 'b' ? (edgeAligned.b ? '= PLAY' : 'OUT') : (edgeAligned.a ? '= IN' : edgeAligned.b ? '= OUT' : 'PLAY');
       const timeStr = fmtTime(sample / S.rate, true);
+      const gearMul = drag.rateMul || 1;
+      const gearTxt = gearMul <= 0.06 ? '0.05× MICRO' : (gearMul <= 0.3 ? '0.25× FINE' : '');
       if (isEdge) {
         c.fillStyle = accent;
         c.textAlign = 'left';
@@ -29785,16 +30000,22 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         c.fillStyle = '#f4f4f7';
         c.textAlign = 'center';
         c.fillText(timeStr, cx + 2, by + 5);
-        if (isZeroCross || P.snap) {
-          c.fillStyle = isZeroCross ? '#30d158' : 'rgba(255,255,255,.45)';
+        if (gearTxt || isZeroCross || P.snap) {
+          c.fillStyle = gearTxt ? (gearMul <= 0.06 ? '#bf5af2' : '#ffd60a') : (isZeroCross ? '#30d158' : 'rgba(255,255,255,.45)');
           c.font = '700 8.5px -apple-system, sans-serif';
           c.textAlign = 'right';
-          c.fillText(isZeroCross ? 'ZERO-X' : 'SNAP', bx + lw - 9, by + 6);
+          c.fillText(gearTxt || (isZeroCross ? 'ZERO-X' : 'SNAP'), bx + lw - 9, by + 6);
         }
       } else {
         c.fillStyle = '#f4f4f7';
-        c.textAlign = 'center';
-        c.fillText((tag ? tag + ' ' : '') + timeStr, cx, by + 5);
+        c.textAlign = gearTxt ? 'left' : 'center';
+        c.fillText((tag ? tag + ' ' : '') + timeStr, gearTxt ? bx + 10 : cx, by + 5);
+        if (gearTxt) {
+          c.fillStyle = gearMul <= 0.06 ? '#bf5af2' : '#ffd60a';
+          c.font = '700 8.5px ui-monospace, monospace';
+          c.textAlign = 'right';
+          c.fillText(gearTxt, bx + lw - 9, by + 6);
+        }
       }
       c.textAlign = 'left';
     }
@@ -29944,7 +30165,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (lanes.hasT3) {
       pods.push({ trk: 't3', label: 'T3', top: lanes.t3Top, h: lanes.t3H, visible: !Stems.mute });
     }
-    const sig = canvasH + '|' + pods.map((p) => `${p.trk}:${Math.round(p.top)}:${Math.round(p.h)}:${p.visible ? 1 : 0}:${activeTrk === p.trk ? 1 : 0}`).join(';');
+    const sig = canvasH + '|' + pods.map((p) => `${p.trk}:${Math.round(p.top)}:${Math.round(p.h)}:${p.visible ? 1 : 0}:${activeTrk === p.trk ? 1 : 0}:${getTrackThemeKey(p.trk)}`).join(';');
     if (sig !== lastRailSig) {
       lastRailSig = sig;
       rail.style.height = canvasH + 'px';
@@ -29953,8 +30174,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const compact = p.h < 58 ? ' is-compact' : '';
         const activeCls = activeTrk === p.trk ? ' is-active' : '';
         const mutedCls = !p.visible ? ' is-muted' : '';
+        const thP = themePalette(getTrackThemeKey(p.trk));
         const eyeTitle = p.visible ? `Hide/Mute ${p.label} (double-tap to preview only ${p.label})` : `Show/Unmute ${p.label}`;
-        html += `<div class="wt-pod${compact}${activeCls}${mutedCls}" data-track="${p.trk}" style="top:${Math.round(p.top)}px;height:${Math.max(32, Math.round(p.h))}px;">`
+        html += `<div class="wt-pod${compact}${activeCls}${mutedCls}" data-track="${p.trk}" style="top:${Math.round(p.top)}px;height:${Math.max(32, Math.round(p.h))}px;--wt-col:${thP.hex};--wt-soft:rgba(${thP.rgb},.16);--wt-rim:rgba(${thP.rgb},.42);">`
           + `<button type="button" class="wt-tag" data-wt-act="select" data-track="${p.trk}" title="Focus ${p.label} in Clip Inspector">${p.label}</button>`
           + `<div class="wt-btn-grp">`
           + `<button type="button" class="wt-eye" data-wt-act="eye" data-track="${p.trk}" aria-pressed="${p.visible ? 'true' : 'false'}" title="${eyeTitle}">${p.visible ? EYE_OPEN_SVG : EYE_OFF_SVG}</button>`
@@ -30100,6 +30322,25 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
     return null;
   }
+  const BeatGrid = { enabled: false, bpm: 120, div: 1, offsetSec: 0 };
+  function beatGridDivLabel(div) {
+    if (div === 0.25) return 'Bar';
+    if (div === 2) return '1/2';
+    if (div === 4) return '1/4';
+    return '1/1';
+  }
+  function syncBeatGridUI() {
+    if ($('#chkBeatGridSnap')) $('#chkBeatGridSnap').checked = !!BeatGrid.enabled;
+    if ($('#beatGridDivSel')) $('#beatGridDivSel').value = String(BeatGrid.div || 1);
+    if ($('#btnRqGrid')) {
+      $('#btnRqGrid').setAttribute('aria-pressed', BeatGrid.enabled ? 'true' : 'false');
+      $('#btnRqGrid').textContent = BeatGrid.enabled ? `Grid: ${Math.round(BeatGrid.bpm)} BPM` : 'Grid: Off';
+    }
+    if ($('#btnRqGridDiv')) {
+      $('#btnRqGridDiv').hidden = !BeatGrid.enabled;
+      $('#btnRqGridDiv').textContent = beatGridDivLabel(BeatGrid.div || 1);
+    }
+  }
   function snapLayerTime(rawT, excludeTrack, excludeIdx) {
     const tolSec = 8 / Math.max(1, V.pps);
     const targets = [0, P.t, Sel.a / S.rate, Sel.b / S.rate, dur()];
@@ -30121,12 +30362,22 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const st = Stems.clips[i];
       targets.push(st.offsetSec, st.offsetSec + stemTrimmedSpan(st).playDur);
     }
-    let best = rawT, bestD = tolSec, snapped = null;
+    let best = rawT, bestD = tolSec, snapped = null, snapKind = null;
     for (let i = 0; i < targets.length; i++) {
       const d = Math.abs(rawT - targets[i]);
-      if (d < bestD) { bestD = d; best = targets[i]; snapped = targets[i]; }
+      if (d < bestD) { bestD = d; best = targets[i]; snapped = targets[i]; snapKind = 'edge'; }
     }
-    return { t: best, snapT: snapped };
+    if (BeatGrid.enabled && BeatGrid.bpm >= 40) {
+      const stepSec = (60 / BeatGrid.bpm) / Math.max(0.25, BeatGrid.div || 1);
+      const gOff = BeatGrid.offsetSec || 0;
+      const gT = Math.max(0, gOff + Math.round((rawT - gOff) / stepSec) * stepSec);
+      const gD = Math.abs(rawT - gT);
+      const gTol = Math.max(tolSec, Math.min(stepSec * 0.42, 16 / Math.max(1, V.pps)));
+      if (gD < gTol && (snapped == null || gD <= bestD * 1.15)) {
+        best = gT; snapped = gT; snapKind = 'beat';
+      }
+    }
+    return { t: best, snapT: snapped, snapKind };
   }
   let laneDelHits = [];
   function hitTestLaneDelete(x, y) {
@@ -30534,7 +30785,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       else if (p.y >= lanesDown.top && p.y <= lanesDown.top + lanesDown.mainH) ClipSel.track = 't1';
       if (typeof syncRegionQuickBar === 'function') syncRegionQuickBar();
     }
-    drag = { mode, id: e.pointerId, sx: p.x, sy: p.y, px: p.x, py: p.y, isTouch: e.pointerType === 'touch', a, b, t0: xToT(p.x), moved: false, lastCoincide: null };
+    drag = {
+      mode, id: e.pointerId, sx: p.x, sy: p.y, px: p.x, py: p.y, lastX: p.x,
+      isTouch: e.pointerType === 'touch', a, b, t0: xToT(p.x),
+      curT: mode === 'a' ? (Sel.a / S.rate) : (mode === 'b' ? (Sel.b / S.rate) : clamp(xToT(p.x), 0, totalDur())),
+      rateMul: 1, lastGear: 1, moved: false, lastCoincide: null
+    };
     if (mode === 'scrub') { P.t = clamp(xToT(p.x), 0, totalDur()); fxDirty = true; updateTimecode(); }
     if (mode !== 'scrub') haptic(6);
     clearLongPressTimer();
@@ -30613,7 +30869,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const rawOff = clamp(drag.off0 + dt, 0, maxOff);
         const sn = snapLayerTime(rawOff, 't1', drag.regIdx);
         rg.offsetSec = Number(clamp(sn.t, 0, maxOff).toFixed(3));
-        drag.snapT = sn.snapT;
+        drag.snapT = sn.snapT; drag.snapKind = sn.snapKind;
         baseDirty = true; fxDirty = true;
       }
       return;
@@ -30625,7 +30881,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const rawOff = clamp(drag.off0 + dt, 0, maxOff);
         const sn = snapLayerTime(rawOff, 't2', drag.clipIdx);
         cl.offsetSec = Number(clamp(sn.t, 0, maxOff).toFixed(3));
-        drag.snapT = sn.snapT;
+        drag.snapT = sn.snapT; drag.snapKind = sn.snapKind;
         baseDirty = true; fxDirty = true;
       }
       return;
@@ -30715,7 +30971,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const rawOff = clamp(drag.off0 + dt, minOff, maxOff);
       const sn = snapLayerTime(rawOff);
       Layer.offset = Number(clamp(sn.t, minOff, maxOff).toFixed(3));
-      drag.snapT = sn.snapT;
+      drag.snapT = sn.snapT; drag.snapKind = sn.snapKind;
       if ($('#t2Offset')) $('#t2Offset').value = Layer.offset;
       if ($('#t2OffsetOut')) $('#t2OffsetOut').textContent = (Layer.offset >= 0 ? '+' : '') + Layer.offset.toFixed(2) + ' s';
       baseDirty = true; fxDirty = true;
@@ -30753,7 +31009,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         const rawOff = clamp(drag.off0 + dt, 0, maxOff);
         const sn = snapLayerTime(rawOff, 't3', drag.stemIdx);
         st.offsetSec = Number(clamp(sn.t, 0, maxOff).toFixed(3));
-        drag.snapT = sn.snapT;
+        drag.snapT = sn.snapT; drag.snapKind = sn.snapKind;
         fxDirty = true;
       }
       return;
@@ -30912,7 +31168,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     } else if (drag.mode === 'longScrub') {
       const prevT = P.t;
       const dyAbs = Math.abs(p.y - drag.sy);
-      const rateMul = dyAbs < 28 ? 1.0 : (dyAbs < 65 ? 0.5 : (dyAbs < 110 ? 0.25 : 0.1));
+      const rateMul = dyAbs < 44 ? 1.0 : (dyAbs < 96 ? 0.25 : 0.05);
+      if (drag.lastGear !== rateMul) { drag.lastGear = rateMul; haptic(6); }
       drag.rateMul = rateMul;
       drag.px = p.x; drag.py = p.y;
       const dx = p.x - (drag.lastX ?? p.x);
@@ -30937,7 +31194,14 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       playScrubGrain(P.t);
     } else if (drag.mode === 'scrub') {
       const prevT = P.t;
-      const rawT = clamp(t, 0, totalDur());
+      const dyAbs = Math.abs(p.y - drag.sy);
+      const rateMul = dyAbs < 44 ? 1.0 : (dyAbs < 96 ? 0.25 : 0.05);
+      if (drag.lastGear !== rateMul) { drag.lastGear = rateMul; haptic(6); }
+      drag.rateMul = rateMul;
+      const dx = p.x - (drag.lastX ?? p.x);
+      drag.lastX = p.x;
+      drag.curT = clamp((drag.curT ?? t) + (dx / Math.max(1, V.pps)) * rateMul, 0, totalDur());
+      const rawT = drag.curT;
       const [sa, sb] = selRange();
       const ta = sa / S.rate, tb = sb / S.rate;
       const rawPx = tToX(rawT), xa = tToX(ta), xb = tToX(tb);
@@ -30966,8 +31230,15 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       Sel.b = Math.round((na + len) * S.rate);
       syncSelectionUI();
     } else {
+      const dyAbs = Math.abs(p.y - drag.sy);
+      const rateMul = dyAbs < 44 ? 1.0 : (dyAbs < 96 ? 0.25 : 0.05);
+      if (drag.lastGear !== rateMul) { drag.lastGear = rateMul; haptic(6); }
+      drag.rateMul = rateMul;
+      const dx = p.x - (drag.lastX ?? p.x);
+      drag.lastX = p.x;
+      drag.curT = clamp((drag.curT ?? t) + (dx / Math.max(1, V.pps)) * rateMul, 0, dur());
       const prevEdgeT = (drag.mode === 'a' ? Sel.a : Sel.b) / S.rate;
-      let sample = clamp(Math.round(t * S.rate), 0, S.data[0].length);
+      let sample = clamp(Math.round(drag.curT * S.rate), 0, S.data[0].length);
       sample = snapSample(sample);
       const playPx = tToX(P.t), edgePx = tToX(sample / S.rate);
       const dPlay = Math.abs(edgePx - playPx);
@@ -31337,8 +31608,15 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     <button class="btn sm" id="btnCompare" aria-pressed="false" title="Hold to hear the file as it was before any edits">Hold: original</button>
   </div>
   <div class="fx-filter-wrap" id="fxFilterWrap">
+    <div class="fx-search-box" id="fxSearchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input type="search" id="fxSearchInput" placeholder="Search effects, EQ, pitch, reverb…" autocomplete="off" spellcheck="false" aria-label="Search effects">
+      <button type="button" class="fx-search-clr" id="fxSearchClear" aria-label="Clear effect search" hidden>×</button>
+      <button type="button" class="fx-cmd-k-btn" id="btnFxCmdOpen" title="Open Command &amp; FX Quick Palette (/ or Ctrl+K)">/ · ⌘K</button>
+    </div>
     <div class="fx-filter-strip" id="fxFilterStrip" role="tablist" aria-label="Filter effects by category">
       <button type="button" class="fx-filter-pill" data-fxfilter="all" aria-pressed="true">All <span class="fx-filter-count" id="fxCountAll">18</span></button>
+      <button type="button" class="fx-filter-pill is-fav" data-fxfilter="fav" aria-pressed="false">★ Favorites <span class="fx-filter-count" id="fxCountFav">4</span></button>
       <button type="button" class="fx-filter-pill is-new" data-fxfilter="new" aria-pressed="false">✦ New <span class="fx-filter-count" id="fxCountNew">11</span></button>
       <button type="button" class="fx-filter-pill" data-fxfilter="eq" aria-pressed="false">EQ &amp; Tone</button>
       <button type="button" class="fx-filter-pill" data-fxfilter="dyn" aria-pressed="false">Dynamics</button>
@@ -31347,6 +31625,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       <button type="button" class="fx-filter-pill" data-fxfilter="master" aria-pressed="false">Mastering</button>
     </div>
   </div>
+  <div class="fx-fav-empty" id="fxFavEmpty" hidden>No favorite effects pinned yet. Tap <b>☆</b> on any effect header in <b>All</b> to add it here.</div>
+  <div class="fx-fav-empty" id="fxSearchEmpty" hidden>No effects match that search. Try clearing the search or tap <b>/ · ⌘K</b> for all commands.</div>
   <div class="acc open" data-acc data-fxcat="dyn">
     <button class="acc-h" type="button"><span class="dot"></span>Level &amp; fades<span class="caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
     <div class="acc-b"><div><div class="inner">
@@ -31685,7 +31965,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     </div></div></div>
   </div>
 
-  <div class="acc" data-acc data-fxcat="vocal fx" data-fxnew="1">
+  <div class="acc" id="voiceFxAcc" data-acc data-fxcat="vocal fx" data-fxnew="1">
     <button class="acc-h" type="button"><span class="dot"></span>Tempo &amp; pitch<span class="caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
     <div class="acc-b"><div><div class="inner">
       <div class="seg" style="align-self:stretch">
@@ -31725,17 +32005,24 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             <select id="fxTuneScale">
               <option value="major" selected>Major</option>
               <option value="minor">Natural Minor</option>
+              <option value="harmonicMinor">Harmonic Minor</option>
+              <option value="dorian">Dorian</option>
+              <option value="mixolydian">Mixolydian</option>
               <option value="pentMajor">Pentatonic Major</option>
               <option value="pentMinor">Pentatonic Minor</option>
-              <option value="dorian">Dorian</option>
               <option value="chromatic">Chromatic (All Notes)</option>
             </select>
           </div>
         </div>
-        <div><div class="range-row"><label for="fxTuneSpeed">Retune speed (0 ms = hard tune)</label><output id="fxTuneSpeedOut">22 ms</output></div><input type="range" id="fxTuneSpeed" min="0" max="100" step="2" value="22"></div>
+        <div class="btn-row" id="fxTuneStyleRow" role="group" aria-label="Pitch correction style">
+          <button type="button" class="btn sm" data-tunestyle="subtle" title="Gentle transparent pitch nudge preserving natural vibrato">Subtle Natural</button>
+          <button type="button" class="btn sm" data-tunestyle="pop" title="Balanced modern pop vocal polish">Balanced Pop</button>
+          <button type="button" class="btn sm" data-tunestyle="hard" title="Instant 0 ms hard-tuned pitch lock">Hard Tune</button>
+        </div>
+        <div><div class="range-row"><label for="fxTuneSpeed">Retune speed (0 ms = hard tune)</label><output id="fxTuneSpeedOut">48 ms</output></div><input type="range" id="fxTuneSpeed" min="0" max="100" step="2" value="48"></div>
         <div class="grid-2">
-          <div><div class="range-row"><label for="fxTuneAmt">Correction</label><output id="fxTuneAmtOut">85%</output></div><input type="range" id="fxTuneAmt" min="10" max="100" step="5" value="85"></div>
-          <div><div class="range-row"><label for="fxTuneHuman">Humanize</label><output id="fxTuneHumanOut">25%</output></div><input type="range" id="fxTuneHuman" min="0" max="100" step="5" value="25"></div>
+          <div><div class="range-row"><label for="fxTuneAmt">Correction</label><output id="fxTuneAmtOut">55%</output></div><input type="range" id="fxTuneAmt" min="10" max="100" step="5" value="55"></div>
+          <div><div class="range-row"><label for="fxTuneHuman">Humanize</label><output id="fxTuneHumanOut">60%</output></div><input type="range" id="fxTuneHuman" min="0" max="100" step="5" value="60"></div>
         </div>
         <div class="btn-row">
           <button type="button" class="btn sm" data-act="detectKey">Detect vocal key</button>
@@ -33117,9 +33404,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     bpms.sort((a, b) => a - b);
     const medBpm = Math.round(bpms[Math.floor(bpms.length / 2)]);
     Markers.list = peaks.slice(0, 120).map((t, i) => ({ t, name: 'Beat ' + (i + 1) }));
-    renderMarkers(); fxDirty = true; scheduleSave();
+    BeatGrid.bpm = clamp(medBpm, 40, 240);
+    BeatGrid.offsetSec = peaks[0] || 0;
+    if (typeof setMetroBpm === 'function') setMetroBpm(BeatGrid.bpm);
+    syncBeatGridUI();
+    renderMarkers(); baseDirty = fxDirty = true; scheduleSave();
     if ($('#beatBpmOut')) $('#beatBpmOut').textContent = medBpm + ' BPM · ' + Markers.list.length + ' beats';
-    toast(`Detected ~${medBpm} BPM (${Markers.list.length} beat markers added)`, 'ok', 2800);
+    toast(`Detected ~${medBpm} BPM (${Markers.list.length} beat markers + Beat-Grid synced)`, 'ok', 2800);
   }
 
   function snapSelectionToBeats() {
@@ -33198,6 +33489,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   <div class="btn-row" style="margin-bottom:2px">
     <button type="button" class="btn sm primary wide" id="btnAddTrackAuto">＋ Add track layer</button>
   </div>
+  <div class="track-theme-bar" id="trackThemeBar" aria-label="Track color themes"></div>
   <div class="orbit-card" id="orbitCard">
     <div class="orbit-head">
       <div>
@@ -33331,7 +33623,26 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       </div>
       <label class="checkrow"><input type="checkbox" id="t2Loop"><span>Loop Track 2 across entire Track 1 duration</span></label>
       <div class="duck-box">
-        <label class="checkrow" style="padding:0;border:0;background:none"><input type="checkbox" id="t2Duck"><span><b>Auto-Duck Track 2</b> when Track 1 speaks</span></label>
+        <label class="checkrow" style="padding:0;border:0;background:none"><input type="checkbox" id="t2Duck"><span><b>Multi-Track Sidechain Ducking</b></span></label>
+        <div class="grid-2" id="scRoutePickers" style="margin-top:6px">
+          <div class="field">
+            <label for="scSourceSelect">Trigger Source</label>
+            <select id="scSourceSelect">
+              <option value="t1">Track 1 (Main)</option>
+              <option value="t2">Track 2 (Bed)</option>
+              <option value="t3">Track 3 (All Stems)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="scTargetSelect">Duck Target</label>
+            <select id="scTargetSelect">
+              <option value="t2">Track 2 (Layer)</option>
+              <option value="t1">Track 1 (Main)</option>
+              <option value="t3">Track 3 (Stems)</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" id="scRouteHint" style="margin:2px 0 6px;font-size:11px">Track 1 signal ducks Track 2 level &amp; pocket.</p>
         <div class="duck-mode-seg" id="t2DuckModeSeg" role="group" aria-label="Ducking mode">
           <button type="button" data-dmode="gain" aria-pressed="true">Gain Duck</button>
           <button type="button" data-dmode="carve" aria-pressed="false">Spectral Carve</button>
@@ -33477,14 +33788,82 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     bindExport();
   }
 
+  function buildSidechainTriggerSlice(sourceKey, a, n, sr) {
+    const out = new Float32Array(n);
+    const key = sourceKey || 't1';
+    if (key === 't1') {
+      if (Regions.list.length) {
+        const tmp = [out];
+        renderRegionsInto(a, a + n, tmp, 1);
+        return tmp;
+      }
+      const ch0 = S.data[0];
+      const lim = Math.min(n, Math.max(0, ch0.length - a));
+      if (lim > 0) out.set(ch0.subarray(a, a + lim), 0);
+      return [out];
+    }
+    if (key === 't2' && Layer.active) {
+      const addClip = (lData, lRate, inS, playDur, offSec, loopBed, clGainLin) => {
+        const ratio = (lRate || sr) / sr;
+        const lCh0 = lData[0], lMax = lCh0.length - 1;
+        const inSamp = inS * (lRate || sr);
+        const lLen = Math.max(1, Math.round(playDur * sr));
+        const offS = Math.round((offSec || 0) * sr);
+        for (let i = 0; i < n; i++) {
+          let li = (a + i) - offS;
+          if (loopBed) li = ((li % lLen) + lLen) % lLen;
+          if (li < 0 || li >= lLen) continue;
+          const pos = clamp(inSamp + li * ratio, 0, lMax);
+          const i0 = pos | 0;
+          out[i] += lCh0[i0] * clGainLin;
+        }
+      };
+      if (Layer.clips && Layer.clips.length) {
+        for (const cl of Layer.clips) {
+          if (cl.mute || !cl.data || !cl.data[0]) continue;
+          const sp = layerClipTrimmedSpan(cl);
+          addClip(cl.data, cl.rate || sr, sp.inS, sp.playDur, cl.offsetSec || 0, false, Math.pow(10, (cl.gainDb || 0) / 20));
+        }
+      } else if (Layer.data && Layer.data[0]) {
+        const sp = layerTrimmedSpan();
+        addClip(Layer.data, Layer.rate || sr, sp.inS, sp.playDur, Layer.offset || 0, !!Layer.loopBed, 1);
+      }
+      return [out];
+    }
+    if ((key === 't3' || key.startsWith('t3:')) && Stems.clips.length) {
+      const wantId = key.startsWith('t3:') ? key.slice(3) : null;
+      for (const st of Stems.clips) {
+        if (st.mute || !st.data || !st.data[0]) continue;
+        if (wantId && String(st.id) !== wantId) continue;
+        const stRate = st.rate || sr;
+        const ratio = stRate / sr;
+        const stCh0 = st.data[0], stMax = stCh0.length - 1;
+        const sp = stemTrimmedSpan(st);
+        const inSamp = sp.inS * stRate;
+        const sLen = Math.max(1, Math.round(sp.playDur * sr));
+        const offS = Math.round((st.offsetSec || 0) * sr);
+        const g = Math.pow(10, (st.gainDb || 0) / 20);
+        for (let i = 0; i < n; i++) {
+          const si = (a + i) - offS;
+          if (si < 0 || si >= sLen) continue;
+          const pos = clamp(inSamp + si * ratio, 0, stMax);
+          out[i] += stCh0[pos | 0] * g;
+        }
+      }
+    }
+    return [out];
+  }
+
   function computeDuckCurve() {
-    if (!hasAudio || !S.data || !S.data[0].length || !Layer.active || !Layer.duck) {
+    if (!hasAudio || !S.data || !S.data[0].length || !Layer.duck) {
       Layer.duckCurve = null; Layer.carveCurve = null; return;
     }
-    const ch = S.data[0], sr = S.rate;
+    const sr = S.rate;
+    const totalSamples = Math.max(S.data[0].length, Math.round(totalDur() * sr));
     const stepS = Math.max(128, Math.round(0.02 * sr));
     Layer.duckStepSec = stepS / sr;
-    const n = Math.ceil(ch.length / stepS);
+    const n = Math.ceil(totalSamples / stepS);
+    const trigMono = buildSidechainTriggerSlice(Layer.duckSource || 't1', 0, totalSamples, sr)[0];
     const curve = new Float32Array(n);
     const carveDb = new Float32Array(n);
     const thr = Math.pow(10, (Layer.duckSensDb || -32) / 20);
@@ -33495,9 +33874,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     let env = 1.0, cEnv = 0.0, hold = 0;
     const holdFrames = Math.ceil(0.14 / Layer.duckStepSec);
     for (let i = 0; i < n; i++) {
-      const s0 = i * stepS, s1 = Math.min(ch.length, s0 + stepS);
+      const s0 = i * stepS, s1 = Math.min(trigMono.length, s0 + stepS);
       let sq = 0;
-      for (let j = s0; j < s1; j++) { const v = ch[j]; sq += v * v; }
+      for (let j = s0; j < s1; j++) { const v = trigMono[j]; sq += v * v; }
       const rms = Math.sqrt(sq / Math.max(1, s1 - s0));
       if (rms >= thr) hold = holdFrames;
       else if (hold > 0) hold--;
@@ -33693,6 +34072,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
 
   function renderLayersUI() {
+    if ($('#trackThemeBar')) {
+      const thHtml = ['t1', 't2', 't3'].map((trk) => {
+        const cur = getTrackThemeKey(trk);
+        const lbl = trk.toUpperCase();
+        const dots = Object.values(TRACK_THEMES).map((t) =>
+          `<button type="button" class="rq-swatch${t.key === cur ? ' is-on' : ''}" data-trk-theme="${trk}" data-theme-key="${t.key}" style="background:${t.hex}" title="${lbl} Theme: ${t.name}" aria-label="${lbl} color ${t.name}"></button>`
+        ).join('');
+        return `<div class="track-theme-row"><b>${lbl}</b>${dots}</div>`;
+      }).join('');
+      $('#trackThemeBar').innerHTML = thHtml;
+    }
     if ($('#t1Name')) $('#t1Name').textContent = S.name || 'Main Track';
     if ($('#t1Mute')) $('#t1Mute').classList.toggle('mute-on', MainMix.mute);
     if ($('#t1Solo')) $('#t1Solo').classList.toggle('solo-on', MainMix.solo);
@@ -33748,6 +34138,34 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if ($('#t2OffsetOut')) $('#t2OffsetOut').textContent = (Layer.offset > 0 ? '+' : '') + Layer.offset.toFixed(2) + ' s';
     if ($('#t2Loop')) $('#t2Loop').checked = !!Layer.loopBed;
     if ($('#t2Duck')) $('#t2Duck').checked = !!Layer.duck;
+    if ($('#scSourceSelect')) {
+      const srcSel = $('#scSourceSelect');
+      const curSrc = Layer.duckSource || 't1';
+      srcSel.innerHTML = '';
+      const opts = [
+        { v: 't1', l: 'Track 1 (Main)' },
+        { v: 't2', l: 'Track 2 (Bed)' },
+        { v: 't3', l: 'Track 3 (All Stems)' },
+      ];
+      for (const st of Stems.clips) {
+        opts.push({ v: 't3:' + st.id, l: 'Stem · ' + (st.name || 'Clip') });
+      }
+      for (const o of opts) {
+        const el = document.createElement('option');
+        el.value = o.v; el.textContent = o.l;
+        srcSel.appendChild(el);
+      }
+      srcSel.value = opts.some((o) => o.v === curSrc) ? curSrc : 't1';
+      Layer.duckSource = srcSel.value;
+    }
+    if ($('#scTargetSelect')) $('#scTargetSelect').value = Layer.duckTarget || 't2';
+    if ($('#scRouteHint')) {
+      const sLbl = $('#scSourceSelect')?.selectedOptions?.[0]?.textContent || 'Track 1';
+      const tLbl = $('#scTargetSelect')?.selectedOptions?.[0]?.textContent || 'Track 2';
+      $('#scRouteHint').textContent = Layer.duck
+        ? `Active: ${sLbl} triggers ${Layer.duckMode === 'carve' ? 'spectral carve' : (Layer.duckMode === 'both' ? 'gain duck + carve' : 'gain duck')} on ${tLbl}.`
+        : `${sLbl} will duck ${tLbl} when enabled.`;
+    }
     if ($('#t2DuckModeSeg')) {
       $('#t2DuckModeSeg').style.display = Layer.duck ? '' : 'none';
       $$('#t2DuckModeSeg [data-dmode]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.dmode === (Layer.duckMode || 'gain')));
@@ -34083,6 +34501,31 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     if (delBuf && t1DelG > 0.005) {
       for (let i = 0; i < n; i++) { delBuf[0][i] += out[0][i] * t1DelG; delBuf[1][i] += out[outCh > 1 ? 1 : 0][i] * t1DelG; }
     }
+    const scTarget = Layer.duckTarget || 't2';
+    const scSource = Layer.duckSource || 't1';
+    const scGainOn = !!(Layer.duck && Layer.duckMode !== 'carve' && Layer.duckCurve && Layer.duckCurve.length);
+    const scCarveOn = !!(Layer.duck && (Layer.duckMode === 'carve' || Layer.duckMode === 'both'));
+    if (scTarget === 't1' && mainOn) {
+      if (scGainOn) {
+        const stepS = Math.max(1, Math.round((Layer.duckStepSec || 0.02) * S.rate));
+        for (let i = 0; i < n; i++) {
+          const di = clamp(Math.floor((a + i) / stepS), 0, Layer.duckCurve.length - 1);
+          const dg = Layer.duckCurve[di];
+          out[0][i] *= dg;
+          if (outCh > 1) out[1][i] *= dg;
+        }
+      }
+      if (scCarveOn && scSource !== 't1') {
+        const trigSlice = buildSidechainTriggerSlice(scSource, a, n, S.rate);
+        out = D.spectralCarve(trigSlice, out, 0, {
+          freqHz: Layer.carveFreq || 2200,
+          q: Layer.carveQ || 1.1,
+          depthDb: Layer.duckDepthDb || -12,
+          threshDb: Layer.duckSensDb || -32,
+          releaseMs: Layer.duckReleaseMs || 340
+        }, S.rate);
+      }
+    }
 
     if (layerOn && ((Layer.clips && Layer.clips.length) || (Layer.data && Layer.data[0].length))) {
       const baseG = Math.pow(10, (Layer.gainDb || 0) / 20);
@@ -34094,8 +34537,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const staticPan = clamp((Layer.pan || 0) / 100, -1, 1);
       const sPanL = outCh > 1 ? Math.cos((staticPan + 1) * Math.PI * 0.25) * Math.SQRT2 : 1;
       const sPanR = outCh > 1 ? Math.sin((staticPan + 1) * Math.PI * 0.25) * Math.SQRT2 : 1;
-      const useGainDuck = !!(Layer.duck && Layer.duckMode !== 'carve' && Layer.duckCurve);
-      const useSpectralCarve = !!(Layer.duck && (Layer.duckMode === 'carve' || Layer.duckMode === 'both'));
+      const useGainDuck = !!(scTarget === 't2' && scGainOn);
+      const useSpectralCarve = !!(scTarget === 't2' && scCarveOn && scSource !== 't2');
       let t2Buf = Array.from({ length: outCh }, () => new Float32Array(n));
 
       if (Layer.clips && Layer.clips.length) {
@@ -34198,7 +34641,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         }
       }
       if (useSpectralCarve) {
-        t2Buf = D.spectralCarve(S.data, t2Buf, a, {
+        const trigSlice = buildSidechainTriggerSlice(scSource, a, n, S.rate);
+        t2Buf = D.spectralCarve(trigSlice, t2Buf, 0, {
           freqHz: Layer.carveFreq || 2200,
           q: Layer.carveQ || 1.1,
           depthDb: Layer.duckDepthDb || -12,
@@ -34215,8 +34659,14 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       }
     }
     if (!Stems.mute && Stems.clips.length) {
+      const duckT3Gain = !!(scTarget === 't3' && scGainOn);
+      const duckT3Carve = !!(scTarget === 't3' && scCarveOn && scSource !== 't3');
+      const trigStemId = scSource.startsWith('t3:') ? scSource.slice(3) : null;
+      const stepS3 = Math.max(1, Math.round((Layer.duckStepSec || 0.02) * S.rate));
+      let t3CarveBuf = duckT3Carve ? Array.from({ length: outCh }, () => new Float32Array(n)) : null;
       for (const st of Stems.clips) {
         if (!stemOn(st)) continue;
+        const isTriggerStem = !!(trigStemId && String(st.id) === trigStemId);
         const offS = Math.round((st.offsetSec || 0) * S.rate);
         const sData = st.data;
         const stRate = st.rate || S.rate;
@@ -34249,14 +34699,37 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
             rawR = stCh1[i0] + (stCh1[i1] - stCh1[i0]) * f;
           }
           let fg = baseG;
+          if (duckT3Gain && !isTriggerStem) {
+            const di = clamp(Math.floor((a + i) / stepS3), 0, Layer.duckCurve.length - 1);
+            fg *= Layer.duckCurve[di];
+          }
           if (fi > 1 && si < fi) fg *= 0.5 * (1 - Math.cos(Math.PI * (si / fi)));
           if (fo > 1 && si > sLen - fo) fg *= 0.5 * (1 - Math.cos(Math.PI * ((sLen - si) / fo)));
           const sL = rawL * fg * panL;
           const sR = rawR * fg * panR;
-          if (outCh === 1) out[0][i] += (sL + sR) * 0.5;
-          else { out[0][i] += sL; out[1][i] += sR; }
+          if (t3CarveBuf && !isTriggerStem) {
+            if (outCh === 1) t3CarveBuf[0][i] += (sL + sR) * 0.5;
+            else { t3CarveBuf[0][i] += sL; t3CarveBuf[1][i] += sR; }
+          } else {
+            if (outCh === 1) out[0][i] += (sL + sR) * 0.5;
+            else { out[0][i] += sL; out[1][i] += sR; }
+          }
           if (revBuf && stRevG > 0.005) { revBuf[0][i] += sL * stRevG; revBuf[1][i] += sR * stRevG; }
           if (delBuf && stDelG > 0.005) { delBuf[0][i] += sL * stDelG; delBuf[1][i] += sR * stDelG; }
+        }
+      }
+      if (t3CarveBuf) {
+        const trigSlice = buildSidechainTriggerSlice(scSource, a, n, S.rate);
+        t3CarveBuf = D.spectralCarve(trigSlice, t3CarveBuf, 0, {
+          freqHz: Layer.carveFreq || 2200,
+          q: Layer.carveQ || 1.1,
+          depthDb: Layer.duckDepthDb || -12,
+          threshDb: Layer.duckSensDb || -32,
+          releaseMs: Layer.duckReleaseMs || 340
+        }, S.rate);
+        for (let i = 0; i < n; i++) {
+          out[0][i] += t3CarveBuf[0][i];
+          if (outCh > 1) out[1][i] += t3CarveBuf[1][i];
         }
       }
     }
@@ -34709,22 +35182,39 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     clampView(); renderLayersUI();
     baseDirty = fxDirty = true; scheduleSave();
   }
-  function crossfadeT2Clips(ms = 80) {
-    if (!ensureLayerClips() || Layer.clips.length < 2) return toast('Split or duplicate Track 2 clips first', 'info');
-    Layer.clips.sort((a, b) => a.offsetSec - b.offsetSec);
-    const xfSec = ms / 1000;
-    for (let i = 1; i < Layer.clips.length; i++) {
-      const prev = Layer.clips[i - 1], cur = Layer.clips[i];
-      const prevEnd = prev.offsetSec + layerClipTrimmedSpan(prev).playDur;
-      if (Math.abs(cur.offsetSec - prevEnd) <= 0.15) {
-        cur.offsetSec = Number(Math.max(0, prevEnd - xfSec).toFixed(3));
-        prev.fadeOutMs = Math.max(prev.fadeOutMs || 0, ms);
-        cur.fadeInMs = Math.max(cur.fadeInMs || 0, ms);
+  function smartCrossfadeClips(list, spanFn, ms = 80) {
+    list.sort((a, b) => a.offsetSec - b.offsetSec);
+    let count = 0;
+    for (let i = 1; i < list.length; i++) {
+      const prev = list[i - 1], cur = list[i];
+      const prevDur = spanFn(prev).playDur;
+      const curDur = spanFn(cur).playDur;
+      const prevEnd = prev.offsetSec + prevDur;
+      const gap = cur.offsetSec - prevEnd;
+      if (gap < -0.005) {
+        const overlapMs = Math.round(Math.min(-gap, prevDur * 0.45, curDur * 0.45) * 1000);
+        if (overlapMs >= 5) {
+          prev.fadeOutMs = Math.max(prev.fadeOutMs || 0, overlapMs);
+          cur.fadeInMs = Math.max(cur.fadeInMs || 0, overlapMs);
+          count++;
+        }
+      } else if (gap <= 0.60) {
+        const effSec = Math.min(ms / 1000, prevDur * 0.38, curDur * 0.38);
+        const effMs = Math.max(10, Math.round(effSec * 1000));
+        cur.offsetSec = Number(Math.max(0, prevEnd - effSec).toFixed(3));
+        prev.fadeOutMs = Math.max(prev.fadeOutMs || 0, effMs);
+        cur.fadeInMs = Math.max(cur.fadeInMs || 0, effMs);
+        count++;
       }
     }
+    return count;
+  }
+  function crossfadeT2Clips(ms = 80) {
+    if (!ensureLayerClips() || Layer.clips.length < 2) return toast('Split or duplicate Track 2 clips first', 'info');
+    const count = smartCrossfadeClips(Layer.clips, layerClipTrimmedSpan, ms);
     clampView(); renderLayersUI();
     baseDirty = fxDirty = true; scheduleSave();
-    toast(`Applied ${ms} ms crossfades on Track 2`, 'ok', 2000);
+    toast(count ? `Applied Smart Crossfade across ${count} Track 2 transition${count > 1 ? 's' : ''}` : 'No nearby or overlapping Track 2 clips found', count ? 'ok' : 'info', 2200);
   }
   function closeT2Gaps() {
     if (!Layer.clips || !Layer.clips.length) return;
@@ -34852,20 +35342,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
   function crossfadeT3Clips(ms = 80) {
     if (Stems.clips.length < 2) return toast('Need at least 2 Track 3 clips to crossfade', 'info');
-    Stems.clips.sort((a, b) => a.offsetSec - b.offsetSec);
-    const xfSec = ms / 1000;
-    for (let i = 1; i < Stems.clips.length; i++) {
-      const prev = Stems.clips[i - 1], cur = Stems.clips[i];
-      const prevEnd = prev.offsetSec + stemTrimmedSpan(prev).playDur;
-      if (Math.abs(cur.offsetSec - prevEnd) <= 0.15) {
-        cur.offsetSec = Number(Math.max(0, prevEnd - xfSec).toFixed(3));
-        prev.fadeOutMs = Math.max(prev.fadeOutMs || 0, ms);
-        cur.fadeInMs = Math.max(cur.fadeInMs || 0, ms);
-      }
-    }
+    const count = smartCrossfadeClips(Stems.clips, stemTrimmedSpan, ms);
     clampView(); renderStemList(); renderLayersUI();
     baseDirty = fxDirty = true; scheduleSave();
-    toast(`Applied ${ms} ms crossfades on Track 3`, 'ok', 2000);
+    toast(count ? `Applied Smart Crossfade across ${count} Track 3 transition${count > 1 ? 's' : ''}` : 'No nearby or overlapping Track 3 clips found', count ? 'ok' : 'info', 2200);
   }
   function closeT3Gaps() {
     if (!Stems.clips.length) return;
@@ -34954,14 +35434,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     const show = !rqDismissed && hasAudio && (hasT1 || hasT2 || hasT3);
     bar.hidden = !show;
     if (!show) return;
+    syncBeatGridUI();
     const trk = activeClipTrack();
     ClipSel.track = trk;
     bar.dataset.track = trk;
+    let activeColorKey = getTrackThemeKey(trk);
     const muteBtn = $('#btnRqMute');
     if (trk === 't2') {
       ensureLayerClips();
       const idx = getSelectedLayerClipIndex();
       const cl = Layer.clips[idx];
+      if (cl && cl.color) activeColorKey = cl.color;
       const span = cl ? layerClipTrimmedSpan(cl) : { playDur: 0 };
       if ($('#rqLabel')) $('#rqLabel').textContent = cl ? `T2 · ${Layer.clips.length} clip${Layer.clips.length === 1 ? '' : 's'} · ${cl.name} (${span.playDur.toFixed(2)}s)` : 'T2 Clips';
       if ($('#btnT1ClipEdit')) $('#btnT1ClipEdit').hidden = true;
@@ -34972,6 +35455,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     } else if (trk === 't3') {
       const idx = getSelectedStemIndex();
       const st = Stems.clips[idx];
+      if (st && st.color) activeColorKey = st.color;
       const span = st ? stemTrimmedSpan(st) : { playDur: 0 };
       if ($('#rqLabel')) $('#rqLabel').textContent = st ? `T3 · ${Stems.clips.length} clip${Stems.clips.length === 1 ? '' : 's'} · ${st.name} (${span.playDur.toFixed(2)}s)` : 'T3 Clips';
       if ($('#btnT1ClipEdit')) $('#btnT1ClipEdit').hidden = true;
@@ -34982,6 +35466,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     } else {
       const idx = getSelectedRegionIndex();
       const rg = Regions.list[idx];
+      if (rg && rg.color) activeColorKey = rg.color;
       const span = rg ? regionTrimmedSpan(rg) : { playDur: 0 };
       if ($('#rqLabel')) $('#rqLabel').textContent = rg ? `T1 · ${Regions.list.length} clip${Regions.list.length === 1 ? '' : 's'} · ${rg.name} (${span.playDur.toFixed(2)}s)` : 'T1 Clips';
       if ($('#btnT1ClipEdit')) {
@@ -34992,6 +35477,16 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         muteBtn.setAttribute('aria-pressed', rg.mute ? 'true' : 'false');
         muteBtn.textContent = rg.mute ? 'Unmute' : 'Mute';
       }
+    }
+    const thActive = themePalette(activeColorKey, getTrackThemeKey(trk));
+    bar.style.setProperty('--rq-accent', thActive.hex);
+    bar.style.setProperty('--rq-accent-soft', `rgba(${thActive.rgb}, .16)`);
+    bar.style.setProperty('--rq-accent-rim', `rgba(${thActive.rgb}, .44)`);
+    const swHost = $('#rqThemeSwatches');
+    if (swHost) {
+      swHost.innerHTML = Object.values(TRACK_THEMES).map((t) =>
+        `<button type="button" class="rq-swatch${t.key === thActive.key ? ' is-on' : ''}" data-clip-color="${t.key}" style="background:${t.hex}" title="Theme: ${t.name}" aria-label="Color ${t.name}"></button>`
+      ).join('');
     }
   }
   function splitTrackToRegions(cutsSec) {
@@ -35045,21 +35540,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   }
   function crossfadeAdjacentRegions(ms = 80) {
     if (Regions.list.length < 2) return toast('Need at least 2 clips to crossfade', 'info');
-    Regions.list.sort((a, b) => a.offsetSec - b.offsetSec);
-    const xfSec = ms / 1000;
-    for (let i = 1; i < Regions.list.length; i++) {
-      const prev = Regions.list[i - 1], cur = Regions.list[i];
-      const prevEnd = prev.offsetSec + regionTrimmedSpan(prev).playDur;
-      const gap = cur.offsetSec - prevEnd;
-      if (Math.abs(gap) <= 0.15) {
-        cur.offsetSec = Number(Math.max(0, prevEnd - xfSec).toFixed(3));
-        prev.fadeOutMs = Math.max(prev.fadeOutMs || 0, ms);
-        cur.fadeInMs = Math.max(cur.fadeInMs || 0, ms);
-      }
-    }
+    const count = smartCrossfadeClips(Regions.list, regionTrimmedSpan, ms);
     clampView(); renderRegionList(); renderLayersUI(); syncRegionQuickBar();
     baseDirty = fxDirty = true; scheduleSave();
-    toast(`Applied ${ms} ms equal-power crossfades across adjacent clips`, 'ok', 2200);
+    toast(count ? `Applied Smart Crossfade across ${count} transition${count > 1 ? 's' : ''}` : 'No nearby or overlapping clips found', count ? 'ok' : 'info', 2200);
   }
   function closeRegionGaps() {
     if (!Regions.list.length) return;
@@ -35799,6 +36283,24 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       Layer.duck = !!e.target.checked;
       computeDuckCurve(); syncMixNodes(); renderLayersUI(); baseDirty = true;
     });
+    if ($('#scSourceSelect')) {
+      $('#scSourceSelect').addEventListener('change', (e) => {
+        Layer.duckSource = e.target.value || 't1';
+        if (Layer.duckSource === Layer.duckTarget) {
+          Layer.duckTarget = Layer.duckSource === 't2' ? 't1' : 't2';
+        }
+        computeDuckCurve(); syncMixNodes(); renderLayersUI(); baseDirty = true; scheduleSave(); haptic(5);
+      });
+    }
+    if ($('#scTargetSelect')) {
+      $('#scTargetSelect').addEventListener('change', (e) => {
+        Layer.duckTarget = e.target.value || 't2';
+        if (Layer.duckSource === Layer.duckTarget) {
+          Layer.duckSource = Layer.duckTarget === 't1' ? 't2' : 't1';
+        }
+        computeDuckCurve(); syncMixNodes(); renderLayersUI(); baseDirty = true; scheduleSave(); haptic(5);
+      });
+    }
     $$('#t2DuckModeSeg [data-dmode]').forEach((b) => b.addEventListener('click', () => {
       Layer.duckMode = b.dataset.dmode || 'gain';
       if (!Layer.duck) Layer.duck = true;
@@ -36004,6 +36506,52 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       else if (trk === 't3') crossfadeT3Clips(80);
       else crossfadeAdjacentRegions(80);
     });
+    if ($('#btnRqGrid')) $('#btnRqGrid').addEventListener('click', () => {
+      BeatGrid.enabled = !BeatGrid.enabled;
+      syncBeatGridUI(); baseDirty = true; haptic(6);
+      toast(BeatGrid.enabled ? `Beat-Grid Snap ON (${Math.round(BeatGrid.bpm)} BPM · ${beatGridDivLabel(BeatGrid.div)})` : 'Beat-Grid Snap OFF', 'info', 1800);
+    });
+    if ($('#btnRqGridDiv')) $('#btnRqGridDiv').addEventListener('click', () => {
+      const divs = [0.25, 1, 2, 4];
+      const curIdx = divs.indexOf(BeatGrid.div || 1);
+      BeatGrid.div = divs[(curIdx + 1) % divs.length];
+      syncBeatGridUI(); baseDirty = true; haptic(5);
+    });
+    if ($('#chkBeatGridSnap')) $('#chkBeatGridSnap').addEventListener('change', (e) => {
+      BeatGrid.enabled = !!e.target.checked;
+      syncBeatGridUI(); baseDirty = true; haptic(5);
+    });
+    if ($('#beatGridDivSel')) $('#beatGridDivSel').addEventListener('change', (e) => {
+      BeatGrid.div = parseFloat(e.target.value) || 1;
+      syncBeatGridUI(); baseDirty = true; haptic(5);
+    });
+    if ($('#rqThemeSwatches')) {
+      $('#rqThemeSwatches').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-clip-color]');
+        if (!btn) return;
+        const cKey = btn.dataset.clipColor;
+        const trk = activeClipTrack();
+        if (trk === 't2') {
+          ensureLayerClips();
+          const cl = Layer.clips[getSelectedLayerClipIndex()];
+          if (cl) cl.color = cKey;
+          else Layer.color = cKey;
+        } else if (trk === 't3') {
+          const st = Stems.clips[getSelectedStemIndex()];
+          if (st) st.color = cKey;
+          else Stems.color = cKey;
+        } else {
+          const rg = Regions.list[getSelectedRegionIndex()];
+          if (rg) rg.color = cKey;
+          else MainMix.color = cKey;
+        }
+        syncRegionQuickBar();
+        syncWaveTrackRail();
+        baseDirty = fxDirty = true;
+        scheduleSave();
+        haptic(5);
+      });
+    }
     if ($('#btnRqRipple')) $('#btnRqRipple').addEventListener('click', () => {
       const trk = activeClipTrack();
       if (trk === 't2') closeT2Gaps();
@@ -36200,6 +36748,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     saveFxIndexList(FX_FAV_KEY, FxQuick.favs);
     syncFxAccStars();
     renderFxFavStrip();
+    applyFxCategoryFilter(fxActiveFilter);
   }
   function syncFxAccStars() {
     $$('#fxHost .acc').forEach((acc, idx) => {
@@ -36240,23 +36789,38 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     }
   }
   let fxActiveFilter = 'all';
+  let fxSearchQuery = '';
   function applyFxCategoryFilter(cat) {
     fxActiveFilter = cat || 'all';
     $$('#fxFilterStrip [data-fxfilter]').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.fxfilter === fxActiveFilter ? 'true' : 'false');
     });
+    const q = fxSearchQuery.trim().toLowerCase();
     const accs = $$('#fxHost .acc');
-    let allCnt = 0, newCnt = 0;
-    accs.forEach((acc) => {
+    let allCnt = 0, newCnt = 0, favCnt = 0, matchCnt = 0;
+    accs.forEach((acc, idx) => {
       allCnt++;
       const isNew = acc.dataset.fxnew === '1';
       if (isNew) newCnt++;
+      const isFav = FxQuick.favs.includes(idx);
+      if (isFav) favCnt++;
       const cats = (acc.dataset.fxcat || '').split(/\s+/).filter(Boolean);
-      const show = fxActiveFilter === 'all' || (fxActiveFilter === 'new' ? isNew : cats.includes(fxActiveFilter));
+      const catOk = fxActiveFilter === 'all'
+        || (fxActiveFilter === 'fav' ? isFav : (fxActiveFilter === 'new' ? isNew : cats.includes(fxActiveFilter)));
+      let searchOk = true;
+      if (q) {
+        const hay = (acc.textContent || '').toLowerCase() + ' ' + cats.join(' ');
+        searchOk = q.split(/\s+/).every((tok) => hay.includes(tok));
+      }
+      const show = q ? searchOk : catOk;
+      if (show) matchCnt++;
       acc.classList.toggle('is-filtered-out', !show);
     });
     if ($('#fxCountAll')) $('#fxCountAll').textContent = String(allCnt);
     if ($('#fxCountNew')) $('#fxCountNew').textContent = String(newCnt);
+    if ($('#fxCountFav')) $('#fxCountFav').textContent = String(favCnt);
+    if ($('#fxFavEmpty')) $('#fxFavEmpty').hidden = !(!q && fxActiveFilter === 'fav' && favCnt === 0);
+    if ($('#fxSearchEmpty')) $('#fxSearchEmpty').hidden = !(q && matchCnt === 0);
   }
   const EQ_BAND_META = [
     { id: 'eqLow', outId: 'eqLowOut', label: 'Low', color: '#64d2ff', freqText: () => '120 Hz' },
@@ -36266,52 +36830,110 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     { id: 'eqHigh', outId: 'eqHighOut', label: 'High', color: '#ff9f0a', freqText: () => '9 kHz' },
   ];
   let eqActiveBand = 0;
-  function syncEqFaderUI() {
+  let _eqBandCache = null;
+  let _eqRafId = 0;
+  let _eqPendingDraw = false;
+  let _eqPendingAudio = false;
+  function getEqBandCache() {
     const bank = $('#eqFaderBank');
-    if (!bank) return;
-    EQ_BAND_META.forEach((bm, idx) => {
+    if (!bank) return null;
+    if (_eqBandCache && _eqBandCache.bank === bank && _eqBandCache.bank.isConnected) return _eqBandCache;
+    const cols = EQ_BAND_META.map((bm, idx) => {
       const col = bank.querySelector(`.eq-fader-col[data-eqband="${idx}"]`);
-      if (!col) return;
-      const g = clamp(val('#' + bm.id) || 0, -18, 18);
-      const norm = (g + 18) / 36; // 0 = -18 dB (bottom), 1 = +18 dB (top)
-      const topPct = (1 - norm) * 100;
-      const track = col.querySelector('.eq-fader-track');
-      const fill = col.querySelector('.eq-fader-fill');
-      const thumb = col.querySelector('.eq-fader-thumb');
-      const out = $('#' + bm.outId);
-      if (out) out.textContent = (g > 0 ? '+' : '') + g.toFixed(1);
-      if (thumb) thumb.style.top = topPct.toFixed(2) + '%';
-      if (fill) {
-        if (g >= 0) {
-          fill.style.top = topPct.toFixed(2) + '%';
-          fill.style.height = Math.max(0, 50 - topPct).toFixed(2) + '%';
-          fill.style.background = bm.color;
-        } else {
-          fill.style.top = '50%';
-          fill.style.height = Math.max(0, topPct - 50).toFixed(2) + '%';
-          fill.style.background = '#ff9f0a';
-        }
-      }
-      if (track) track.setAttribute('aria-valuenow', String(g));
-      col.classList.toggle('is-active', idx === eqActiveBand);
+      return {
+        bm,
+        col,
+        input: $('#' + bm.id),
+        out: $('#' + bm.outId),
+        track: col ? col.querySelector('.eq-fader-track') : null,
+        fill: col ? col.querySelector('.eq-fader-fill') : null,
+        thumb: col ? col.querySelector('.eq-fader-thumb') : null,
+      };
+    });
+    _eqBandCache = {
+      bank,
+      cols,
+      fineDot: $('#eqFineDot'),
+      fineLabel: $('#eqFineLabel'),
+      fineVal: $('#eqFineVal'),
+      tilt: $('#eqTilt'),
+      tiltOut: $('#eqTiltOut'),
+    };
+    return _eqBandCache;
+  }
+  function updateSingleEqFaderVisual(c, g, isDragging) {
+    if (!c || !c.col) return;
+    const norm = (g + 18) / 36;
+    const trackH = (c.track && c.track.clientHeight) || 132;
+    const yPx = (1 - norm) * trackH;
+    if (c.out) c.out.textContent = (g > 0 ? '+' : '') + g.toFixed(1);
+    if (c.thumb) c.thumb.style.transform = `translate3d(-50%, ${yPx.toFixed(1)}px, 0) translateY(-50%)${isDragging ? ' scale(1.08)' : ''}`;
+    if (c.fill) {
+      const ratio = clamp(g / 18, -1, 1);
+      c.fill.style.background = g >= 0 ? c.bm.color : '#ff9f0a';
+      c.fill.style.transform = `translate3d(-50%, 0, 0) scaleY(${(-ratio).toFixed(4)})`;
+    }
+    if (c.track) c.track.setAttribute('aria-valuenow', g.toFixed(1));
+  }
+  function scheduleEqRefresh(draw = true, audio = true) {
+    if (draw) _eqPendingDraw = true;
+    if (audio) _eqPendingAudio = true;
+    if (_eqRafId) return;
+    _eqRafId = requestAnimationFrame(() => {
+      _eqRafId = 0;
+      const d = _eqPendingDraw, a = _eqPendingAudio;
+      _eqPendingDraw = _eqPendingAudio = false;
+      if (d) drawEqCurve(true);
+      if (a) syncLiveFxNodes();
+    });
+  }
+  function syncEqFaderUI() {
+    const cache = getEqBandCache();
+    if (!cache) return;
+    cache.cols.forEach((c, idx) => {
+      if (!c.col) return;
+      const g = clamp(c.input ? (parseFloat(c.input.value) || 0) : 0, -18, 18);
+      updateSingleEqFaderVisual(c, g, c.col.classList.contains('is-dragging'));
+      c.col.classList.toggle('is-active', idx === eqActiveBand);
     });
     const am = EQ_BAND_META[eqActiveBand] || EQ_BAND_META[0];
     const ag = clamp(val('#' + am.id) || 0, -18, 18);
-    if ($('#eqFineDot')) $('#eqFineDot').style.background = am.color;
-    if ($('#eqFineLabel')) $('#eqFineLabel').textContent = `${am.label} · ${am.freqText()}`;
-    if ($('#eqFineVal')) $('#eqFineVal').textContent = `${ag > 0 ? '+' : ''}${ag.toFixed(1)} dB`;
+    if (cache.fineDot) cache.fineDot.style.background = am.color;
+    if (cache.fineLabel) cache.fineLabel.textContent = `${am.label} · ${am.freqText()}`;
+    if (cache.fineVal) cache.fineVal.textContent = `${ag > 0 ? '+' : ''}${ag.toFixed(1)} dB`;
   }
-  function setActiveEqBandGain(idx, gainDb) {
+  function setActiveEqBandGain(idx, gainDb, smoothMode = false) {
+    const cache = getEqBandCache();
+    const c = cache ? cache.cols[idx] : null;
     const bm = EQ_BAND_META[idx];
     if (!bm) return;
+    const prevBand = eqActiveBand;
     eqActiveBand = idx;
-    const g = Math.round(clamp(gainDb, -18, 18) * 2) / 2;
-    if ($('#' + bm.id)) $('#' + bm.id).value = String(g);
+    let g = clamp(gainDb, -18, 18);
+    if (smoothMode) {
+      if (Math.abs(g) < 0.35) g = 0;
+      g = Math.round(g * 10) / 10;
+    } else {
+      g = Math.round(g * 2) / 2;
+    }
+    if (c && c.input) c.input.value = String(g);
+    else if ($('#' + bm.id)) $('#' + bm.id).value = String(g);
     EqDraw.bins = null;
-    if ($('#eqTilt')) { $('#eqTilt').value = 0; if ($('#eqTiltOut')) $('#eqTiltOut').textContent = 'Custom'; }
-    syncEqFaderUI();
-    drawEqCurve();
-    syncLiveFxNodes();
+    if (cache && cache.tilt) { cache.tilt.value = 0; if (cache.tiltOut) cache.tiltOut.textContent = 'Custom'; }
+    if (smoothMode && cache && c) {
+      if (prevBand !== idx) {
+        if (cache.cols[prevBand] && cache.cols[prevBand].col) cache.cols[prevBand].col.classList.remove('is-active');
+        c.col.classList.add('is-active');
+        if (cache.fineDot) cache.fineDot.style.background = bm.color;
+        if (cache.fineLabel) cache.fineLabel.textContent = `${bm.label} · ${bm.freqText()}`;
+      }
+      updateSingleEqFaderVisual(c, g, true);
+      if (cache.fineVal) cache.fineVal.textContent = `${g > 0 ? '+' : ''}${g.toFixed(1)} dB`;
+      scheduleEqRefresh(true, true);
+    } else {
+      syncEqFaderUI();
+      scheduleEqRefresh(true, true);
+    }
   }
   function scrollAccToTop(acc) {
     if (!acc) return;
@@ -36378,13 +37000,60 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         haptic(5);
       });
     }
+    if ($('#fxSearchInput')) {
+      const inp = $('#fxSearchInput');
+      const clr = $('#fxSearchClear');
+      inp.addEventListener('input', () => {
+        fxSearchQuery = inp.value || '';
+        if (clr) clr.hidden = !fxSearchQuery.length;
+        applyFxCategoryFilter(fxActiveFilter);
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && inp.value) {
+          e.stopPropagation();
+          inp.value = ''; fxSearchQuery = '';
+          if (clr) clr.hidden = true;
+          applyFxCategoryFilter(fxActiveFilter);
+        } else if (e.key === 'Enter') {
+          const first = $('#fxHost .acc:not(.is-filtered-out)');
+          if (first) {
+            first.classList.add('open');
+            first.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            haptic(5);
+          }
+        }
+      });
+      if (clr) clr.addEventListener('click', () => {
+        inp.value = ''; fxSearchQuery = ''; clr.hidden = true;
+        applyFxCategoryFilter(fxActiveFilter); inp.focus();
+      });
+    }
+    if ($('#btnFxCmdOpen')) $('#btnFxCmdOpen').addEventListener('click', () => { haptic(5); openCmd(); });
+    if ($('#fxTuneStyleRow')) {
+      const TUNE_STYLES = {
+        subtle: { speed: 48, amt: 55, human: 60, lbl: 'Subtle Natural' },
+        pop:    { speed: 22, amt: 80, human: 28, lbl: 'Balanced Pop' },
+        hard:   { speed: 0,  amt: 100, human: 0, lbl: 'Hard Tune' },
+      };
+      $('#fxTuneStyleRow').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tunestyle]');
+        if (!btn) return;
+        const st = TUNE_STYLES[btn.dataset.tunestyle];
+        if (!st) return;
+        if ($('#fxTuneSpeed')) { $('#fxTuneSpeed').value = String(st.speed); $('#fxTuneSpeed').dispatchEvent(new Event('input', { bubbles: true })); }
+        if ($('#fxTuneAmt'))   { $('#fxTuneAmt').value   = String(st.amt);   $('#fxTuneAmt').dispatchEvent(new Event('input', { bubbles: true })); }
+        if ($('#fxTuneHuman')) { $('#fxTuneHuman').value = String(st.human); $('#fxTuneHuman').dispatchEvent(new Event('input', { bubbles: true })); }
+        $$('#fxTuneStyleRow [data-tunestyle]').forEach((b) => b.classList.toggle('primary', b === btn));
+        toast(`Pitch preset: ${st.lbl}`, 'ok', 1600);
+        haptic(5);
+      });
+    }
     if ($('#eqFaderBank')) {
       const bank = $('#eqFaderBank');
-      const faderValFromY = (track, clientY) => {
-        const r = track.getBoundingClientRect();
+      const faderValFromY = (rectTop, rectH, clientY) => {
         const pad = 10;
-        const h = Math.max(1, r.height - pad * 2);
-        const f = clamp((clientY - (r.top + pad)) / h, 0, 1);
+        const h = Math.max(1, rectH - pad * 2);
+        const f = clamp((clientY - (rectTop + pad)) / h, 0, 1);
         return (1 - f) * 36 - 18;
       };
       let fDrag = null;
@@ -36399,27 +37068,30 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         e.preventDefault();
         const now = performance.now();
         if (lastTapIdx === idx && now - lastTapAt < 280) {
-          setActiveEqBandGain(idx, 0);
+          setActiveEqBandGain(idx, 0, false);
           haptic(12);
           lastTapAt = 0;
           return;
         }
         lastTapIdx = idx;
         lastTapAt = now;
-        fDrag = { idx, track, col, id: e.pointerId };
+        const r = track.getBoundingClientRect();
+        fDrag = { idx, track, col, id: e.pointerId, top: r.top, h: r.height };
         col.classList.add('is-dragging');
         track.setPointerCapture(e.pointerId);
-        setActiveEqBandGain(idx, faderValFromY(track, e.clientY));
+        setActiveEqBandGain(idx, faderValFromY(fDrag.top, fDrag.h, e.clientY), true);
         haptic(5);
       });
       bank.addEventListener('pointermove', (e) => {
         if (!fDrag || fDrag.id !== e.pointerId) return;
-        setActiveEqBandGain(fDrag.idx, faderValFromY(fDrag.track, e.clientY));
+        setActiveEqBandGain(fDrag.idx, faderValFromY(fDrag.top, fDrag.h, e.clientY), true);
       });
       const endFaderDrag = (e) => {
         if (!fDrag || fDrag.id !== e.pointerId) return;
         fDrag.col.classList.remove('is-dragging');
         fDrag = null;
+        syncEqFaderUI();
+        scheduleEqRefresh(true, true);
       };
       bank.addEventListener('pointerup', endFaderDrag);
       bank.addEventListener('pointercancel', endFaderDrag);
@@ -37499,10 +38171,12 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const nodes = eqCanvasNodes();
       const nd = nodes[idx];
       if (!nd) return;
-      const gain = Math.round(clamp(((pt.h / 2 - pt.y) / Math.max(12, pt.h / 2 - 8)) * 18, -18, 18) * 2) / 2;
+      let gain = clamp(((pt.h / 2 - pt.y) / Math.max(12, pt.h / 2 - 8)) * 18, -18, 18);
+      if (Math.abs(gain) < 0.35) gain = 0;
+      gain = Math.round(gain * 10) / 10;
       if ($('#' + nd.gId)) {
         $('#' + nd.gId).value = gain;
-        $('#' + nd.gId + 'Out').textContent = gain.toFixed(1);
+        $('#' + nd.gId + 'Out').textContent = (gain > 0 ? '+' : '') + gain.toFixed(1);
       }
       let freq = nd.f;
       if (nd.fId && $('#' + nd.fId)) {
@@ -37513,7 +38187,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         if ($('#' + nd.fId + 'Out')) $('#' + nd.fId + 'Out').textContent = fmtHz(freq);
       }
       if ($('#eqReadout')) $('#eqReadout').textContent = nd.id + ': ' + fmtHz(freq) + ' · ' + (gain > 0 ? '+' : '') + gain.toFixed(1) + ' dB';
-      drawEqCurve(); syncLiveFxNodes();
+      syncEqFaderUI();
+      scheduleEqRefresh(true, true);
     };
     const drawStrokePt = (pt) => {
       const N = 32;
@@ -37535,10 +38210,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       const f = Math.pow(10, lMin + (col / (N - 1)) * lRange);
       fitEqBandsFromDrawnBins();
       if ($('#eqReadout')) $('#eqReadout').textContent = 'Draw: ' + fmtHz(f) + ' · ' + (db > 0 ? '+' : '') + db.toFixed(1) + ' dB';
-      drawEqCurve(); syncLiveFxNodes();
+      syncEqFaderUI();
+      scheduleEqRefresh(true, true);
+    };
+    let eqCvRect = null;
+    const xyFromEvFast = (e) => {
+      const r = eqCvRect || cv.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
     };
     cv.addEventListener('pointerdown', (e) => {
-      const pt = xyFromEv(e);
+      eqCvRect = cv.getBoundingClientRect();
+      const pt = xyFromEvFast(e);
       if (EqDraw.mode === 'draw') {
         EqDraw.drawing = true;
         EqDraw.lastCol = -1;
@@ -37548,7 +38230,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         return;
       }
       const nodes = eqCanvasNodes();
-      let best = -1, bestD = 26;
+      let best = -1, bestD = 28;
       nodes.forEach((nd, idx) => {
         const nx = ((Math.log10(nd.f) - lMin) / lRange) * pt.w;
         const ny = pt.h / 2 - (clamp(val('#' + nd.gId), -18, 18) / 18) * (pt.h / 2 - 8);
@@ -37563,26 +38245,29 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       haptic(5);
     });
     cv.addEventListener('pointermove', (e) => {
-      if (EqDraw.drawing) { drawStrokePt(xyFromEv(e)); return; }
+      if (EqDraw.drawing) { drawStrokePt(xyFromEvFast(e)); return; }
       if (eqDragBand < 0) return;
-      applyNodeXY(eqDragBand, xyFromEv(e));
+      applyNodeXY(eqDragBand, xyFromEvFast(e));
     });
     const endEqDrag = () => {
       eqDragBand = -1;
+      eqCvRect = null;
       EqDraw.drawing = false;
       EqDraw.lastCol = -1;
-      drawEqCurve();
+      scheduleEqRefresh(true, false);
     };
     cv.addEventListener('pointerup', endEqDrag);
     cv.addEventListener('pointercancel', endEqDrag);
   }
-  function drawEqCurve() {
-    if (typeof syncEqFaderUI === 'function') syncEqFaderUI();
+  let _eqFreqCacheW = 0, _eqFreqCacheStep = 0, _eqFreqCacheArr = null, _eqFillGrad = null, _eqFillGradH = 0;
+  function drawEqCurve(skipFaderSync = false) {
+    if (!skipFaderSync && typeof syncEqFaderUI === 'function') syncEqFaderUI();
     const cv = $('#eqCanvas');
     if (!cv || !cv.clientWidth) return;
     bindEqCanvas();
     const w = cv.clientWidth, h = cv.clientHeight;
-    const d = Math.min(window.devicePixelRatio || 1, 2);
+    const isLowPhone = document.body.classList.contains('low-perf') || window.innerWidth < 760;
+    const d = Math.min(window.devicePixelRatio || 1, isLowPhone ? 1.5 : 2);
     if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     const c = cv.getContext('2d');
     c.setTransform(d, 0, 0, d, 0, 0);
@@ -37590,6 +38275,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 
     const fMin = 20, fMax = 20000;
     const lMin = Math.log10(fMin), lRange = Math.log10(fMax) - lMin;
+    const xStep = isLowPhone ? 4 : 2;
+    if (_eqFreqCacheW !== w || _eqFreqCacheStep !== xStep || !_eqFreqCacheArr) {
+      const cnt = Math.floor(w / xStep) + 1;
+      _eqFreqCacheArr = new Float32Array(cnt);
+      for (let k = 0; k < cnt; k++) {
+        const px = Math.min(w, k * xStep);
+        _eqFreqCacheArr[k] = Math.pow(10, lMin + (px / w) * lRange);
+      }
+      _eqFreqCacheW = w;
+      _eqFreqCacheStep = xStep;
+    }
 
     // Subtle frequency grid + 0 dB line
     c.strokeStyle = 'rgba(255,255,255,.06)';
@@ -37669,20 +38365,23 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     c.save();
     if (DynEQ.enabled) c.setLineDash([4, 3]);
     c.beginPath();
-    for (let x = 0; x <= w; x += 2) {
-      const f = Math.pow(10, lMin + (x / w) * lRange);
+    for (let k = 0; k < _eqFreqCacheArr.length; k++) {
+      const x = Math.min(w, k * xStep);
+      const f = _eqFreqCacheArr[k];
       let db = 0;
-      for (const b of bands) {
+      for (let bi = 0; bi < bands.length; bi++) {
+        const b = bands[bi];
         if (b.type === 'highpass') {
           if (f < b.f) db -= 12 * Math.log2(b.f / Math.max(10, f));
         } else {
           const oct = Math.log2(f / b.f);
           const bw = b.type === 'peaking' ? 1.1 / Math.max(0.2, b.q) : 1.4;
-          db += b.gain * Math.exp(-(oct * oct) / (2 * (bw / 2.4) * (bw / 2.4)));
+          const sig = bw / 2.4;
+          db += b.gain * Math.exp(-(oct * oct) / (2 * sig * sig));
         }
       }
       const y = h / 2 - (clamp(db, -18, 18) / 18) * (h / 2 - 8);
-      x ? c.lineTo(x, y) : c.moveTo(x, y);
+      k ? c.lineTo(x, y) : c.moveTo(x, y);
     }
     c.strokeStyle = DynEQ.enabled ? 'rgba(100,210,255,.55)' : '#64d2ff';
     c.lineWidth = DynEQ.enabled ? 1.4 : 2;
@@ -37690,9 +38389,13 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     c.setLineDash([]);
     if (!DynEQ.enabled) {
       c.lineTo(w, h); c.lineTo(0, h); c.closePath();
-      const g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, 'rgba(100,210,255,.22)'); g.addColorStop(1, 'rgba(100,210,255,0)');
-      c.fillStyle = g; c.fill();
+      if (!_eqFillGrad || _eqFillGradH !== h) {
+        _eqFillGrad = c.createLinearGradient(0, 0, 0, h);
+        _eqFillGrad.addColorStop(0, 'rgba(100,210,255,.22)');
+        _eqFillGrad.addColorStop(1, 'rgba(100,210,255,0)');
+        _eqFillGradH = h;
+      }
+      c.fillStyle = _eqFillGrad; c.fill();
     }
     c.restore();
 
@@ -37708,20 +38411,23 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       });
       c.save();
       c.beginPath();
-      for (let x = 0; x <= w; x++) {
-        const f = Math.pow(10, lMin + (x / w) * lRange);
+      for (let k = 0; k < _eqFreqCacheArr.length; k++) {
+        const x = Math.min(w, k * xStep);
+        const f = _eqFreqCacheArr[k];
         let db = 0;
-        for (const b of dynBands) {
+        for (let bi = 0; bi < dynBands.length; bi++) {
+          const b = dynBands[bi];
           if (b.type === 'highpass') {
             if (f < b.f) db -= 12 * Math.log2(b.f / Math.max(10, f));
           } else {
             const oct = Math.log2(f / b.f);
             const bw = b.type === 'peaking' ? 1.1 / Math.max(0.2, b.q) : 1.4;
-            db += b.gain * Math.exp(-(oct * oct) / (2 * (bw / 2.4) * (bw / 2.4)));
+            const sig = bw / 2.4;
+            db += b.gain * Math.exp(-(oct * oct) / (2 * sig * sig));
           }
         }
         const y = h / 2 - (clamp(db, -18, 18) / 18) * (h / 2 - 8);
-        x ? c.lineTo(x, y) : c.moveTo(x, y);
+        k ? c.lineTo(x, y) : c.moveTo(x, y);
       }
       c.strokeStyle = '#30d158'; c.lineWidth = 2.1; c.stroke();
       c.lineTo(w, h); c.lineTo(0, h); c.closePath();
@@ -38287,6 +38993,20 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 
   /* -------------------------------------------------------------- sheets */
   let panelHome = null, panelNode = null, overlayOpener = null;
+  let sheetSnap = 'half', sheetPrefSnap = 'half';
+  function setSheetSnap(snap, persist = true) {
+    const valid = (snap === 'peek' || snap === 'half' || snap === 'full') ? snap : 'half';
+    sheetSnap = valid;
+    if (persist) sheetPrefSnap = valid;
+    const sheet = $('#sheet');
+    if (sheet) {
+      sheet.dataset.snap = valid;
+      sheet.style.height = '';
+    }
+    if ($('#sheetSnapLbl')) $('#sheetSnapLbl').textContent = valid === 'peek' ? 'Peek' : (valid === 'full' ? 'Full' : 'Half');
+    if ($('#scrim')) $('#scrim').style.opacity = valid === 'peek' ? '0.28' : (valid === 'half' ? '0.52' : '');
+    setTimeout(() => { if (typeof drawEqCurve === 'function') drawEqCurve(true); }, 250);
+  }
   function openSheet(title, node, opts) {
     if ((!opts || !opts.allowEmpty) && !hasAudio) return toast('Open an audio file first', 'info');
     const opener = document.activeElement;
@@ -38295,9 +39015,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     $('#sheetBody').append(node);
     $('#sheetTitle').textContent = title;
     $('#sheet').style.transform = '';
-    $('#sheet').classList.toggle('is-tall', !!(opts && opts.tab === 'export'));
+    const isTall = !!(opts && opts.tab === 'export');
+    $('#sheet').classList.toggle('is-tall', isTall);
+    setSheetSnap(isTall ? 'full' : (opts && opts.snap ? opts.snap : sheetPrefSnap), !isTall);
     $('#sheet').classList.add('on'); $('#sheet').inert = false;
-    $('#scrim').classList.add('on'); $('#scrim').style.opacity = '';
+    $('#scrim').classList.add('on');
     document.body.classList.add('overlay-open', 'sheet-open');
     $('.app').inert = true;
     $$('[data-sheet]').forEach((b) => b.classList.toggle('is-active', opts && b.dataset.sheet === opts.tab));
@@ -38312,6 +39034,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     for (const id of ['sheet', 'cmdk', 'modal']) { $('#' + id).classList.remove('on'); $('#' + id).inert = true; }
     $('#sheet').classList.remove('is-tall');
     $('#sheet').style.transform = '';
+    $('#sheet').style.height = '';
     $('#scrim').classList.remove('on'); $('#scrim').style.opacity = '';
     document.body.classList.remove('overlay-open', 'sheet-open');
     $('.app').inert = false;
@@ -38321,24 +39044,44 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     overlayOpener = null;
   }
 
-  // Swipe-down gesture to dismiss bottom sheet
+  // Drag gesture for Mobile Bottom Sheet Snap Points (Peek / Half / Full / Dismiss)
   (function bindSheetSwipe() {
     const sheet = $('#sheet');
     const grip = $('.sheet-grip');
     const header = $('.sheet-h');
-    let sy = 0, dy = 0, st = 0, active = false;
+    let sy = 0, startH = 0, dy = 0, st = 0, active = false, curH = 0;
     const onDown = (e) => {
       if (e.target.closest('button')) return;
       active = true; sy = e.clientY; dy = 0; st = performance.now();
+      startH = sheet.getBoundingClientRect().height;
+      curH = startH;
       sheet.classList.add('dragging');
       e.currentTarget.setPointerCapture(e.pointerId);
     };
     const onMove = (e) => {
       if (!active) return;
-      dy = Math.max(0, e.clientY - sy);
-      sheet.style.transform = `translateY(${dy}px)`;
-      const frac = clamp(1 - dy / 340, 0.25, 1);
-      $('#scrim').style.opacity = String(frac);
+      dy = e.clientY - sy;
+      const vh = window.innerHeight || 720;
+      const minPeek = Math.min(vh * 0.34, 270);
+      if (dy < 0) {
+        // Dragging upward expands sheet smoothly up to 92dvh
+        curH = clamp(startH - dy, minPeek, vh * 0.92);
+        sheet.style.height = curH + 'px';
+        sheet.style.transform = '';
+      } else {
+        const targetH = startH - dy;
+        if (targetH >= minPeek) {
+          curH = targetH;
+          sheet.style.height = curH + 'px';
+          sheet.style.transform = '';
+        } else {
+          curH = minPeek;
+          sheet.style.height = minPeek + 'px';
+          const overDown = minPeek - targetH;
+          sheet.style.transform = `translateY(${overDown}px)`;
+          $('#scrim').style.opacity = String(clamp(0.28 - overDown / 420, 0.05, 0.35));
+        }
+      }
     };
     const onUp = () => {
       if (!active) return;
@@ -38346,14 +39089,42 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       sheet.classList.remove('dragging');
       const dt = Math.max(1, performance.now() - st);
       const vy = dy / dt;
-      if (dy > 90 || vy > 0.45) closeOverlays();
-      else { sheet.style.transform = ''; $('#scrim').style.opacity = ''; }
+      const vh = window.innerHeight || 720;
+      const downTransform = parseFloat((sheet.style.transform || '').replace(/[^\d.-]/g, '')) || 0;
+      if (downTransform > 78 || (sheetSnap === 'peek' && dy > 55 && vy > 0.45) || (dy > 160 && vy > 0.72)) {
+        closeOverlays();
+        return;
+      }
+      sheet.style.transform = '';
+      const frac = curH / Math.max(1, vh);
+      if (vy < -0.45) {
+        setSheetSnap(sheetSnap === 'peek' ? 'half' : 'full');
+      } else if (vy > 0.45) {
+        setSheetSnap(sheetSnap === 'full' ? 'half' : 'peek');
+      } else {
+        const dPeek = Math.abs(frac - 0.34);
+        const dHalf = Math.abs(frac - 0.58);
+        const dFull = Math.abs(frac - 0.92);
+        if (dFull <= dHalf && dFull <= dPeek) setSheetSnap('full');
+        else if (dPeek <= dHalf) setSheetSnap('peek');
+        else setSheetSnap('half');
+      }
+      haptic(5);
     };
     for (const el of [grip, header]) {
+      if (!el) continue;
       el.addEventListener('pointerdown', onDown);
       el.addEventListener('pointermove', onMove);
       el.addEventListener('pointerup', onUp);
       el.addEventListener('pointercancel', onUp);
+    }
+    if ($('#sheetSnapBtn')) {
+      $('#sheetSnapBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = sheetSnap === 'half' ? 'full' : (sheetSnap === 'full' ? 'peek' : 'half');
+        setSheetSnap(next);
+        haptic(6);
+      });
     }
   })();
 
@@ -38496,6 +39267,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       },
       layer: (Layer.active && (Layer.data || (Layer.clips && Layer.clips.length))) ? {
         active: true,
+        color: Layer.color || 'emerald',
         name: Layer.name,
         rate: Layer.rate,
         offset: Layer.offset,
@@ -38513,6 +39285,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         volEnv: (Layer.volEnv || []).map((pt) => ({ ...pt })),
         panEnv: (Layer.panEnv || []).map((pt) => ({ ...pt })),
         duck: Layer.duck,
+        duckMode: Layer.duckMode || 'gain',
+        duckSource: Layer.duckSource || 't1',
+        duckTarget: Layer.duckTarget || 't2',
         duckDepthDb: Layer.duckDepthDb,
         duckSensDb: Layer.duckSensDb,
         duckReleaseMs: Layer.duckReleaseMs,
@@ -38522,9 +39297,10 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           name: cl.name, rate: cl.rate, offsetSec: cl.offsetSec,
           trimInSec: cl.trimInSec || 0, trimOutSec: cl.trimOutSec || 0,
           gainDb: cl.gainDb || 0, fadeInMs: cl.fadeInMs || 0, fadeOutMs: cl.fadeOutMs || 0,
-          mute: !!cl.mute, data: includeAudio ? cloneData(cl.data) : undefined,
+          mute: !!cl.mute, color: cl.color || null, data: includeAudio ? cloneData(cl.data) : undefined,
         })),
       } : null,
+      stemsColor: Stems.color || 'violet',
       stems: Stems.clips.map((c) => ({
         name: c.name,
         rate: c.rate,
@@ -38539,6 +39315,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         delSend: c.delSend || 0,
         mute: !!c.mute,
         solo: !!c.solo,
+        color: c.color || null,
         data: includeAudio ? cloneData(c.data) : undefined,
       })),
       regions: Regions.list.map((r) => ({
@@ -38551,6 +39328,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         fadeInMs: r.fadeInMs,
         fadeOutMs: r.fadeOutMs,
         mute: !!r.mute,
+        color: r.color || null,
         data: includeAudio ? cloneData(r.data) : undefined,
       })),
       cover: CoverArt.bytes ? { bytes: Uint8Array.from(CoverArt.bytes), mime: CoverArt.mime, name: CoverArt.name } : null,
@@ -38658,6 +39436,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       Layer.volEnv = Array.isArray(proj.layer.volEnv) ? proj.layer.volEnv.map((pt) => ({ ...pt })) : [];
       Layer.panEnv = Array.isArray(proj.layer.panEnv) ? proj.layer.panEnv.map((pt) => ({ ...pt })) : [];
       Layer.duck = proj.layer.duck !== false;
+      Layer.duckMode = proj.layer.duckMode || 'gain';
+      Layer.duckSource = proj.layer.duckSource || 't1';
+      Layer.duckTarget = proj.layer.duckTarget || 't2';
       Layer.duckDepthDb = proj.layer.duckDepthDb ?? -12;
       Layer.duckSensDb = proj.layer.duckSensDb ?? -32;
       Layer.duckReleaseMs = proj.layer.duckReleaseMs ?? 340;
@@ -38678,7 +39459,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           if (!cData || !cData.length) continue;
           const obj = Object.assign(
             makeLayerClipObj(cl.name || ('Clip ' + (ci + 1)), cloneData(cData), cl.rate || Layer.rate || S.rate, cl.offsetSec || 0),
-            { trimInSec: cl.trimInSec || 0, trimOutSec: cl.trimOutSec || 0, gainDb: cl.gainDb || 0, fadeInMs: cl.fadeInMs || 0, fadeOutMs: cl.fadeOutMs || 0, mute: !!cl.mute }
+            { trimInSec: cl.trimInSec || 0, trimOutSec: cl.trimOutSec || 0, gainDb: cl.gainDb || 0, fadeInMs: cl.fadeInMs || 0, fadeOutMs: cl.fadeOutMs || 0, mute: !!cl.mute, color: cl.color || null }
           );
           restoredClips.push(obj);
         }
@@ -38690,6 +39471,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       }
       Layer.mute = !!proj.layer.mute;
       Layer.solo = !!proj.layer.solo;
+      Layer.color = proj.layer.color || 'emerald';
       if ($('#t2Gain')) { $('#t2Gain').value = Layer.gainDb; $('#t2GainOut').textContent = (Layer.gainDb > 0 ? '+' : '') + Layer.gainDb.toFixed(1) + ' dB'; }
       if ($('#t2Pan')) { $('#t2Pan').value = Layer.pan; $('#t2PanOut').textContent = Layer.pan === 0 ? 'Center' : (Layer.pan < 0 ? Math.abs(Layer.pan) + '% L' : Layer.pan + '% R'); }
       if ($('#t2Offset')) { $('#t2Offset').value = Layer.offset; $('#t2OffsetOut').textContent = Layer.offset.toFixed(1) + ' s'; }
@@ -38699,6 +39481,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 
     // Track 3 Stems
     Stems.clips = [];
+    Stems.color = proj.stemsColor || 'violet';
     if (Array.isArray(proj.stems)) {
       for (let i = 0; i < proj.stems.length; i++) {
         const sm = proj.stems[i];
@@ -38723,6 +39506,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           added.delSend = sm.delSend || 0;
           added.mute = !!sm.mute;
           added.solo = !!sm.solo;
+          added.color = sm.color || null;
         }
       }
       renderStemList();
@@ -38753,6 +39537,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           fadeInMs: rm.fadeInMs ?? 15,
           fadeOutMs: rm.fadeOutMs ?? 15,
           mute: !!rm.mute,
+          color: rm.color || null,
           peaksCache: null,
         });
       }
@@ -41116,6 +41901,9 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     { t: '8/16-Pad Transient Chopper & Sample Slicer', cat: 'Smart', isNew: true, sub: 'Auto-slice transients into touch pads, record & bounce beats', run: () => showChopperModal() },
     { t: 'Web MIDI Controller Learn & Audio I/O', cat: 'Playback', isNew: true, sub: 'Bind MIDI knobs/pads & route external USB audio interfaces', run: () => showPrefsModal('midi') },
     { t: 'Sidechain Spectral Carve (Track 1 → Track 2)', cat: 'Track', isNew: true, sub: 'Dynamic vocal-pocket EQ carve on Track 2', run: () => { openLayersPanel(); Layer.duck = true; Layer.duckMode = 'carve'; computeDuckCurve(); renderLayersUI(); syncMixNodes(); } },
+    { t: 'Multi-Track Sidechain Ducking Target Picker', cat: 'Track', isNew: true, sub: 'Route any track or stem to duck Track 1, 2, or 3', run: () => { openLayersPanel(); if ($('#scSourceSelect')) $('#scSourceSelect').focus(); } },
+    { t: 'Toggle Beat-Grid Snap for Clips', cat: 'Timeline', isNew: true, sub: 'Snap dragged clips across T1/T2/T3 to BPM beats & bars', run: () => { BeatGrid.enabled = !BeatGrid.enabled; syncBeatGridUI(); baseDirty = true; toast(BeatGrid.enabled ? `Beat-Grid Snap ON (${Math.round(BeatGrid.bpm)} BPM)` : 'Beat-Grid Snap OFF', 'info', 1800); } },
+    { t: 'Detect Vocal Key & Subtle Pitch Correction', cat: 'Effects', isNew: true, sub: 'Auto-detect key/scale + transparent vibrato-safe tuning', run: () => { openFxModule('#voiceFxAcc'); if (hasAudio) doDetectVocalKey(); } },
     { t: 'Stereo Vocal Doubler & Harmony Stacker', cat: 'Effects', isNew: true, sub: 'Formant-safe micro-detune L/R double or choir harmony', run: () => openFxModule('#vocalDoubleAcc') },
     { t: 'Export FX Preset Chain (.json)', cat: 'Effects', sub: 'Download shareable .sonora-preset.json', run: () => { if ($('#btnExportUserPresets')) $('#btnExportUserPresets').click(); } },
     { t: 'Live AudioWorklet FX Engine (Zero-Bake)', cat: 'Effects', isNew: true, sub: 'Real-time tape warmth, chorus, echo, lo-fi & auto-pan', run: () => openFxModule('#workletFxAcc') },
@@ -41147,9 +41935,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     cmdCat = 'All';
     $('#cmdkInput').value = '';
     if ($('#cmdkClear')) $('#cmdkClear').hidden = true;
+    if ($('#cmdkQuickRow')) $('#cmdkQuickRow').hidden = false;
     renderCmdTabs();
     renderCmd('');
-    setTimeout(() => { if (window.innerWidth >= 760) $('#cmdkInput').focus(); }, 40);
+    if ($('#cmdkInput')) $('#cmdkInput').focus({ preventScroll: true });
+    setTimeout(() => { if ($('#cmdkInput')) $('#cmdkInput').focus({ preventScroll: true }); }, 40);
   }
   function renderCmdTabs() {
     const host = $('#cmdkTabs');
@@ -41211,12 +42001,26 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       sub: m.steps.map((k) => MACRO_STEPS[k]?.label || k).join(' → '),
       run: () => runMacroChain(m)
     }));
-    return COMMANDS.concat(macroCmds);
+    const fxModuleCmds = [];
+    $$('#fxHost .acc').forEach((acc, i) => {
+      const btn = acc.querySelector('.acc-h');
+      const title = btn ? btn.textContent.replace(/\s+/g, ' ').trim() : '';
+      if (!title) return;
+      if (COMMANDS.some((c) => c.t.toLowerCase().includes(title.toLowerCase()))) return;
+      fxModuleCmds.push({
+        t: 'FX: ' + title,
+        cat: 'Effects',
+        sub: 'Jump directly to ' + title + ' module',
+        run: () => { switchSideTab('fx'); jumpToFxAcc(i); }
+      });
+    });
+    return COMMANDS.concat(macroCmds, fxModuleCmds);
   }
   function renderCmd(q) {
     const all = allCommands();
     const pool = cmdCat === 'All' ? all : (cmdCat === 'New' ? all.filter((c) => !!c.isNew) : all.filter((c) => c.cat === cmdCat));
     const trimmed = q.trim();
+    if ($('#cmdkQuickRow')) $('#cmdkQuickRow').hidden = !!trimmed;
     const ranked = [];
     for (const c of pool) {
       const mT = fuzzyMatch(trimmed, c.t);
@@ -41294,6 +42098,11 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   const Metro = { bpm: 120, playing: false, timer: 0, nextAt: 0, beatIdx: 0, taps: [] };
   function setMetroBpm(valBpm) {
     Metro.bpm = clamp(Math.round(valBpm || 120), 40, 240);
+    if (typeof BeatGrid !== 'undefined') {
+      BeatGrid.bpm = Metro.bpm;
+      if (typeof syncBeatGridUI === 'function') syncBeatGridUI();
+      baseDirty = true;
+    }
     if ($('#smartMetroBpm')) $('#smartMetroBpm').value = Metro.bpm;
   }
   function triggerTapTempo() {
@@ -42647,6 +43456,36 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     $('#smartMetroBpm').addEventListener('change', (e) => setMetroBpm(e.target.value));
     $('#btnSmartMetroPlay').addEventListener('click', () => { haptic(6); toggleMetronome(); });
     $('#btnCmd').addEventListener('click', openCmd);
+    if ($('#trackThemeBar')) {
+      $('#trackThemeBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-trk-theme]');
+        if (!btn) return;
+        const trk = btn.dataset.trkTheme;
+        const key = btn.dataset.themeKey;
+        if (trk === 't1') MainMix.color = key;
+        else if (trk === 't2') Layer.color = key;
+        else if (trk === 't3') Stems.color = key;
+        renderLayersUI();
+        syncRegionQuickBar();
+        syncWaveTrackRail();
+        baseDirty = fxDirty = true;
+        scheduleSave();
+        haptic(5);
+      });
+    }
+    if ($('#cmdkQuickRow')) {
+      $('#cmdkQuickRow').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-qcmd]');
+        if (!chip) return;
+        const inp = $('#cmdkInput');
+        if (inp) {
+          inp.value = chip.dataset.qcmd || '';
+          renderCmd(inp.value);
+          inp.focus({ preventScroll: true });
+        }
+        haptic(5);
+      });
+    }
     function setSideTab(tab) {
       $$('#sideTabs [data-stab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.stab === tab));
       $$('#sidebar > .panel[data-stab]').forEach((pn) => { pn.hidden = pn.dataset.stab !== tab; });
@@ -43728,6 +44567,17 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       if (typing) {
         return;
       }
+      if (e.key === '/' && !mod && !e.altKey && !e.target.closest('[role=dialog]:not(#sheet)')) {
+        e.preventDefault();
+        const fxInp = $('#fxSearchInput');
+        if (fxInp && fxInp.offsetParent !== null) {
+          fxInp.focus({ preventScroll: true });
+          fxInp.select();
+        } else {
+          openCmd();
+        }
+        return;
+      }
       if (e.key === 'Escape') { closeOverlays(); return; }
       if (processing || importing) return;
       if (e.target.closest('[role=dialog]')) return;
@@ -44384,5 +45234,5 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68a787d28537e83',t:'MTc5NzA1NDgyNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68a787d28537e83',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6be88f7597b7f87',t:'MTc5NzYwMDc2MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6be88f7597b7f87',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
