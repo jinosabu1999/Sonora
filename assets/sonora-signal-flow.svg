@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="100%" role="img" aria-label="Sonora AudioWorklet and Web Worker DSP Signal Flow">
+  <defs>
+    <linearGradient id="sfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1118"/>
+      <stop offset="100%" stop-color="#080a0f"/>
+    </linearGradient>
+    <path id="pathTop" d="M 184 110 C 235 110, 235 58, 286 58 L 620 58 C 660 58, 665 110, 704 110"/>
+    <path id="pathBot" d="M 184 110 C 235 110, 235 162, 286 162 L 620 162 C 660 162, 665 110, 704 110"/>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="218" rx="20" fill="url(#sfBg)" stroke="#ffffff" stroke-opacity="0.1"/>
+
+  <!-- Animated signal traces -->
+  <use href="#pathTop" fill="none" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="2"/>
+  <use href="#pathBot" fill="none" stroke="#a78bfa" stroke-opacity="0.32" stroke-width="2"/>
+
+  <!-- Travelling signal packets -->
+  <circle r="4" fill="#5eead4">
+    <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#pathTop"/></animateMotion>
+  </circle>
+  <circle r="4" fill="#5eead4" opacity="0.65">
+    <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite"><mpath href="#pathTop"/></animateMotion>
+  </circle>
+  <circle r="4" fill="#c4b5fd">
+    <animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#pathBot"/></animateMotion>
+  </circle>
+  <circle r="4" fill="#c4b5fd" opacity="0.65">
+    <animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#pathBot"/></animateMotion>
+  </circle>
+
+  <!-- Node 1: Source -->
+  <g transform="translate(24, 68)">
+    <rect x="0" y="0" width="160" height="84" rx="14" fill="#131922" stroke="#2dd4bf" stroke-opacity="0.4"/>
+    <text x="80" y="28" text-anchor="middle" fill="#5eead4" font-family="ui-monospace, monospace" font-size="10" font-weight="700">INPUT ENGINE</text>
+    <text x="80" y="48" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">Decode &amp; Capture</text>
+    <text x="80" y="66" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Audio · Video · Mic · MIDI</text>
+  </g>
+
+  <!-- Top Lane: Real-time AudioWorklet -->
+  <g transform="translate(286, 22)">
+    <rect x="0" y="0" width="336" height="72" rx="14" fill="#101d20" stroke="#2dd4bf" stroke-opacity="0.45"/>
+    <circle cx="18" cy="22" r="4" fill="#34d399">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="28" y="25.5" fill="#99f6e4" font-family="ui-monospace, monospace" font-size="10" font-weight="700">REAL-TIME AUDIOWORKLET THREAD</text>
+    <text x="18" y="47" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="650">SonoraLiveFxProcessor · 5-Band EQ · Spatial 3D</text>
+    <text x="18" y="62" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9.5">Sidechain Ducking &amp; Carve · M/S Limiter · -1.0 dBTP Guard</text>
+  </g>
+
+  <!-- Bottom Lane: Off-Thread Worker -->
+  <g transform="translate(286, 126)">
+    <rect x="0" y="0" width="336" height="72" rx="14" fill="#171422" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <circle cx="18" cy="22" r="4" fill="#c4b5fd">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+    <text x="28" y="25.5" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="10" font-weight="700">OFF-THREAD WEB WORKER (SonicDSP)</text>
+    <text x="18" y="47" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="650">Smart Stem Split · WSOLA Stretch · Spectral Heal</text>
+    <text x="18" y="62" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9.5">Auto-Tune · De-Click · Match EQ · FLAC &amp; LAME MP3 Encode</text>
+  </g>
+
+  <!-- Node 4: Output & Vault -->
+  <g transform="translate(704, 68)">
+    <rect x="0" y="0" width="152" height="84" rx="14" fill="#131922" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="76" y="28" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10" font-weight="700">MASTER &amp; VAULT</text>
+    <text x="76" y="48" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">Export &amp; OPFS</text>
+    <text x="76" y="66" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">WAV · FLAC · MP3 · .sonora</text>
+  </g>
+</svg>
