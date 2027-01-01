@@ -1,176 +1,168 @@
 <div align="center">
 
+<a href="#-3-second-launch">
+  <img src="./assets/sonora-hero.svg" alt="Sonora — On-Device Multitrack Audio Studio" width="100%" />
+</a>
+
 <br />
 
-# SONORA
-
-### *Where every layer resonates.*
-
-**An offline-first multitrack Digital Audio Workstation, stem separator, and mastering suite running natively in your browser.**
-
 <p>
-  <code>32-bit Float DSP</code> &nbsp;·&nbsp;
-  <code>Live AudioWorklet FX</code> &nbsp;·&nbsp;
-  <code>Web Worker Engine</code> &nbsp;·&nbsp;
-  <code>100% Local &amp; Private</code>
+  <img src="https://img.shields.io/badge/Architecture-Single--File_HTML-2dd4bf?style=for-the-badge&logo=html5&logoColor=090a0d" alt="Single-File HTML" />
+  <img src="https://img.shields.io/badge/Privacy-100%25_On--Device-34d399?style=for-the-badge&logo=shield&logoColor=090a0d" alt="100% On-Device" />
+  <img src="https://img.shields.io/badge/Audio_Engine-AudioWorklet_%2B_Worker-a78bfa?style=for-the-badge&logo=webrtc&logoColor=090a0d" alt="AudioWorklet + Web Worker" />
+  <img src="https://img.shields.io/badge/Dependencies-Zero-38bdf8?style=for-the-badge" alt="Zero Dependencies" />
 </p>
 
+<h3>
+  A complete multitrack audio workstation, stem separator, spectral repair lab, and mastering console<br/>
+  engineered inside a single zero-build <code>index.html</code> file.
+</h3>
+
 <p>
-  <a href="#-quickstart">Quickstart</a> &nbsp;•&nbsp;
-  <a href="#-studio-architecture">Architecture</a> &nbsp;•&nbsp;
-  <a href="#%EF%B8%8F-record-studio">Record Studio</a> &nbsp;•&nbsp;
-  <a href="#-dsp--effects-rack">DSP &amp; FX Rack</a> &nbsp;•&nbsp;
-  <a href="#-metering--scopes">Metering</a> &nbsp;•&nbsp;
-  <a href="#-export--project-bundles">Export</a> &nbsp;•&nbsp;
+  <a href="#-3-second-launch">Quick Launch</a> ·
+  <a href="#%EF%B8%8F-studio-capabilities">Capabilities</a> ·
+  <a href="#-signal--worker-architecture">Architecture</a> ·
+  <a href="#-export--codec-matrix">Codecs</a> ·
   <a href="#%EF%B8%8F-keyboard-shortcuts">Shortcuts</a>
 </p>
 
 </div>
 
----
+<br />
 
-## Why Sonora?
-
-Most browser audio tools wrap thin controls around a single playback node or send your tracks to remote servers. **Sonora** brings an entire refractive **OLED Liquid-Glass Studio**—pure-JS FFT, polyphase resampling, HPSS 4-stem separation, real-time `AudioWorklet` FX, ITU-R BS.1770 loudness metering, pure-JS RFC 9639 FLAC encoding, and multitrack timeline editing—directly to your device with **zero external runtime dependencies**.
-
-> **Privacy by physics:** Audio is decoded, edited, mastered, and encoded entirely on your device. Nothing is ever uploaded to a server.
+<div align="center">
+  <img src="./assets/sonora-pillars.svg" alt="Sonora Studio Pillars" width="100%" />
+</div>
 
 ---
 
-## 🚀 Quickstart
+## ⚡ 3-Second Launch
 
-Sonora requires **no build step**, **no package installs**, and **no backend**—serve the repository locally and open it in any modern browser:
+No `npm install`. No bundler. No server upload. No account.
 
 ```bash
-# Serve locally (recommended for Mic, Bluetooth/Wired Headsets, AudioWorklet, Web MIDI & OPFS)
+# Option 1 — Serve locally (recommended for AudioWorklet & OPFS Swap)
 npx serve .
 # or with Python:
 python3 -m http.server 8080
 ```
 
-Then open **`http://localhost:8080`** on desktop or mobile.
+Then open `http://localhost:8080` in Chrome, Edge, Safari, or Android Chrome — or simply double-click `index.html` (Sonora automatically falls back to inline DSP when `file://` restricts Blob Workers).
 
-> **Tip:** `http://localhost` or `https://` unlocks microphone access (`getUserMedia`) for device, Bluetooth, and wired headset recording, real-time `AudioWorklet` FX, and Web MIDI Learn.
+> **Zero-Upload Guarantee:** Every waveform decode, stem split, spectral heal, and MP3/FLAC encode executes strictly inside your browser's memory and local OPFS/IndexedDB storage.
 
----
+<div align="center">
+  <img src="./assets/sonora-waveform-divider.svg" alt="" width="100%" />
+</div>
 
-## 🧠 Studio Architecture
+## 🎚️ Studio Capabilities
 
-Sonora separates audio work across dedicated browser execution lanes so the timeline remains fluid at 60 fps even during heavy spectral processing:
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🎛️ Multitrack &amp; Range Sculptor</h3>
+      <ul>
+        <li><b>3-Lane Timeline:</b> <b>Track 1</b> non-destructive split regions, <b>Track 2</b> bed/backing track, and <b>Track 3</b> stems &amp; soundboard clips.</li>
+        <li><b>Per-Clip FX:</b> Non-destructive <b>Pitch</b> (<code>±12 st</code>), <b>Speed</b> (<code>0.5×–2.0×</code>), <b>Formant</b> preservation, fades, gain, pan &amp; color themes.</li>
+        <li><b>Sidechain Ducking &amp; Carve:</b> Automatic Track 2 gain ducking and dynamic spectral frequency carving driven by Track 1 speech/vocals.</li>
+        <li><b>Range Sculptor &amp; Beat-Grid:</b> Visual micro-map trim bar, zero-crossing snap, and BPM Beat-Grid subdivision snapping.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🧠 Smart Stems &amp; Spectral Lab</h3>
+      <ul>
+        <li><b>Non-Blocking Stem Split:</b> Background <b>2-Stem</b> (Vocals / Instrumental) and <b>4-Stem</b> (Vocals / Drums / Bass / Other) separation with floating progress dock.</li>
+        <li><b>Spectral Heal Brush:</b> Paint box or freehand masks directly on the spectrogram to heal, attenuate, or solo-band isolate noises.</li>
+        <li><b>Silence &amp; Jump-Cut Scanner:</b> Auto-detect quiet gaps, preview skip playback, or crossfade-cut silences in one click.</li>
+        <li><b>Word-Chip Transcript (<code>TxEd</code>):</b> Auto-segment speech or align pasted scripts to cut filler words with <code>15 ms</code> crossfades.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>⚡ Real-Time Mastering Console</h3>
+      <ul>
+        <li><b>Live AudioWorklet DSP:</b> Zero-bake <code>SonoraLiveFxProcessor</code> with Tape Warmth saturation, Chorus, Echo, Lo-Fi bitcrush, and Auto-Pan.</li>
+        <li><b>Precision EQ Suite:</b> 5-band parametric EQ, Dynamic EQ, and Spectrum <b>Match EQ</b> against any reference track.</li>
+        <li><b>Binaural 3D &amp; IR Reverb:</b> Interactive 360° spatial panner pad plus built-in &amp; custom Impulse Response convolution.</li>
+        <li><b>True-Peak Clip Guard:</b> Always-available <code>-1.0 dBTP</code> safety ceiling, M/S stereo imager, brickwall limiter, and LUFS loudness metering.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🎙️ Capture, MIDI I/O &amp; Vault</h3>
+      <ul>
+        <li><b>Pro Recorder &amp; Podcast Deck:</b> Pre-roll punch-in recording, multi-take comping, metronome, and Intro/Outro podcast assembly.</li>
+        <li><b>Web MIDI Learn &amp; USB I/O:</b> Bind any hardware CC knob or pad to <b>15</b> studio controls, and route multi-channel USB-C audio interfaces.</li>
+        <li><b>Copy-On-Write Studio Undo:</b> Instant full-studio undo/redo across PCM audio, clip moves, envelopes, markers, mixer faders, and live FX.</li>
+        <li><b>OPFS &amp; <code>.sonora</code> Bundles:</b> Large buffers auto-swap to Origin Private File System (<code>≥ 8 MB</code>); export complete multi-track <code>.sonora</code> zip projects.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                              SONORA STUDIO                                   │
-├────────────────────┬─────────────────────────────────────────────────────────┤
-│  MAIN THREAD UI    │  OLED Canvas Timeline · 4 View Modes · Drag/Trim Clips  │
-│  Multitrack Mixer  │  T1 Main  ·  T2 Overdub Layer  ·  T3 Stems & Soundboard │
-├────────────────────┼─────────────────────────────────────────────────────────┤
-│  AUDIO WORKLET     │  SonoraLiveFxProcessor (Zero-Bake Real-Time Chain)      │
-│  Live Signal Path  │  EQ · Comp · Saturation · Reverb · Delay · Width        │
-├────────────────────┼─────────────────────────────────────────────────────────┤
-│  WEB WORKER DSP    │  SonicDSP Pure-JS Engine (Non-Blocking Float32 Buffers) │
-│  Offline & Stems   │  Radix-2 FFT · Polyphase Resampler · HPSS 4-Stem Split  │
-├────────────────────┼─────────────────────────────────────────────────────────┤
-│  STORAGE & SAFETY  │  OPFS Swap (`sonora-swap`) · IndexedDB Crash Autosave   │
-│  Output Protection │  4× Oversampled True-Peak Meter & -1.0 dBTP Clip Guard  │
-└────────────────────┴─────────────────────────────────────────────────────────┘
-```
+<div align="center">
+  <img src="./assets/sonora-waveform-divider.svg" alt="" width="100%" />
+</div>
 
----
+## 🔀 Signal & Worker Architecture
 
-## 🎙️ Record Studio
+<div align="center">
+  <img src="./assets/sonora-signal-flow.svg" alt="Sonora AudioWorklet and Web Worker DSP Signal Flow" width="100%" />
+</div>
 
-Built for clean solo voice capture, instant multi-layer overdubbing, and punch-in tracking across mobile and desktop:
+<details>
+<summary><b>🔬 Inspect internal DSP &amp; persistence pipeline</b></summary>
 
-| Feature | How It Works |
-| :--- | :--- |
-| **Voice-First Capture (`＋ New Track`)** | Defaults to **Solo Voice Mic** onto a new multitrack layer (or Track 1 when empty). Optionally toggle **Hear Track 1** for headphone overdubbing or **Mix Track Audio** to capture track + voice together. |
-| **Automatic Mic Routing** | Automatically uses your connected wired or Bluetooth headset microphone, and falls back to your built-in device microphone when no headset is connected. |
-| **OLED Analyzer & LED Peak Strip** | Real-time rounded-bar mic waveform, corner `dBFS` peak readout, tap-to-reset `CLIP` latch, quick preset switcher, and a live bottom LED peak strip. |
-| **Hardware Transport Pod** | High-contrast tabular timecode, `3s` countdown timer, optional `Pre-roll` (`Off / 1s / 2s / 4s / 1 Bar`) with metronome cue, and a glowing Record Halo. |
-| **Anchor & Auto-Punch `[IN→OUT]`** | Lock recording starts to the Playhead, any Marker/Section chip, or a loop selection for automatic punch-in & punch-out with `15 ms` equal-power crossfades. |
-| **Live Soundboard & Speech Cues** | 8 customizable Jingle/SFX pads printed directly onto **Track 3**, plus optional live **Auto Speech-to-Markers** transcription. |
-
----
-
-## 🎛️ DSP & Effects Rack
-
-Filterable by category (**All · New · EQ · Dynamics · Vocal · Master · FX**) with hold-to-bypass **Original A/B** comparison:
-
-<details open>
-<summary><b>Explore all 18 DSP &amp; Mastering Modules</b></summary>
-
-| Category | Modules Included |
-| :--- | :--- |
-| **EQ & Tone Matching** | • **5-Band Parametric EQ & RTA** — Vertical console fader bank, real-time spectrum analyzer, Tilt EQ (`±6 dB/oct`), and fine frequency/Q trim<br>• **Match EQ & Reference Mastering** — Capture spectral fingerprint from any reference track and match tone automatically |
-| **Dynamics & Mastering** | • **Level & Fades** — Gain, DC offset removal, exponential/S-curve/linear fades<br>• **Normalize & LUFS** — True-peak safe `-14 / -16 / -24 LUFS` loudness targeting<br>• **Dynamics, Limiter & De-Esser** — Threshold/ratio compression + sibilance reduction<br>• **3-Band Multiband Mastering** — Independent Low / Mid / High crossover dynamics<br>• **Master Imager, Brickwall & Reference A/B** — Stereo width sculpting & ceiling control |
-| **Vocal & Dialogue** | • **Smart Stem Separation** — Pure-JS chunked dual-mono HPSS isolation for **Vocals, Drums, Bass, and Other** stems<br>• **Dialogue Auto-Leveler & Crosstalk Gate** — Broadcast voice leveling & bleed suppression<br>• **De-Plosive (P/B) & Breath Tamer** — Transient low-end thump & breath cleanup<br>• **Noise, De-Reverb & Room-Tone** — Spectral noise profiling + room tail tightening<br>• **Stereo Vocal Doubler & Harmony** — Pitch-shifted/micro-delayed vocal thickening |
-| **Creative & Spatial FX** | • **Binaural 3D Spatial & Custom IR** — HRTF spatial placement + user Impulse Response convolution<br>• **Live AudioWorklet FX (Zero-Bake)** — Audition full FX chain in real time before committing<br>• **Reverb**, **Tempo & Pitch** (Varispeed / Pitch-shift), **Channels & Stereo**, **Creative Voice & Sound FX** |
+1. **Dual-Engine Execution (`SonicDSP`)** — Heavy offline transforms (`separateStems`, WSOLA time-stretch/pitch-shift, `autoTune`, `declick`, `declip`, `denoise`, `dereverb`, `spectralRepair`, `vocalRider`, `crosstalkGate`, `multibandCompress`, `encodeFlac`, `lamejs`) run off the main thread via an inline Blob Web Worker with progress streaming and cancellation.
+2. **Zero-Bake Live Monitoring (`SonoraLiveFxProcessor`)** — Real-time playback routes tracks through per-lane gain/pan/ducking nodes into a reorderable `FXRack` (`hpEq → gainEnv → compLim → deess → spatial → workletFx → masterMsLim`) guarded by True-Peak Clip Guard.
+3. **Copy-On-Write Undo & OPFS Swap (`OPFSSwap`)** — Metadata/clip/mixer edits capture lightweight shallow snapshots referencing immutable `Float32Array` PCM channels; destructive PCM edits clone safely before mutating and offload large history frames to OPFS disk storage alongside IndexedDB crash recovery.
 
 </details>
 
----
+<div align="center">
+  <img src="./assets/sonora-waveform-divider.svg" alt="" width="100%" />
+</div>
 
-## ✂️ Editing, Tools & Transcript Cut (`TxEd`)
+## 📦 Export & Codec Matrix
 
-- **4 Timeline Visualization Modes**: Classic **Waveform**, **Stereo L / R** split view, **Spectrogram** frequency heat map, and **Spec + Wave Mix**.
-- **Word-Chip Transcript Editor (`TxEd`)**: Inspect spoken-word segments with `[Pause]` chips, skip or cut dead air in one tap, and track the active word against the live playhead.
-- **Smart Creator & Cleanup Tools**: Auto **Find Silence** (`N`/`P` jump), **Markers & Split** (with chapter cues & notes), **Project Merge** (sequential or overlapping crossfades), and **Batch Chapter Splitter**.
-- **Unified `⌘ Tools` Command Palette (`Ctrl+K`)**: Fuzzy-search every action across **New**, **Smart**, **Macros**, **Edit**, **Effects**, **Playback**, **Track**, and **View**.
+| Format | Mode | Details | Best For |
+| :--- | :--- | :--- | :--- |
+| **WAV** | `16 / 24 / 32f` PCM | Bit-exact uncompressed studio master | Archival, DAW stems, mastering |
+| **FLAC** | `16 / 24-bit` Lossless | Embedded pure-JS encoder (`~50%` smaller) | Lossless distribution &amp; backups |
+| **MP3** | Constant Bitrate | Embedded `lamejs` MP3 encoder | Universal sharing &amp; compatibility |
+| **Opus** | `.ogg` / `.webm` | Compact modern speech &amp; web codec | Voice notes &amp; lightweight streams |
+| **AAC** | `.m4a` | Apple &amp; mobile-friendly container | Podcasts &amp; mobile playback |
+| **`.sonora`** | `.zip` Project Bundle | Lossless T1/T2/T3 audio, clips, markers, cover art &amp; FX rack | Cross-device full-session saving |
 
----
+> **Video Audio Extraction:** Drop `.mp4` or `.webm` files directly onto the homescreen console to extract, edit, and master their audio track locally.
 
-## 📊 Metering & Hardware Control
-
-- **True-Peak Clip Guard (`-1.0 dBTP`)**: Always-visible top-bar 4× oversampled true-peak badge protecting renders from inter-sample clipping.
-- **Broadcast Meters Drawer**: Integrated & short-term **LUFS**, **dBTP**, **RMS**, **Phase Correlation**, and a live **Vector Goniometer Scope** for stereo image diagnostics.
-- **Web MIDI Tap-to-Learn**: Map physical MIDI controllers (knobs, faders, transport pads) directly to Sonora controls via click-to-assign MIDI learn.
-
----
-
-## 📦 Export & Project Bundles
-
-| Output | Specs & Capabilities |
-| :--- | :--- |
-| **Lossless WAV** | `16-bit PCM`, `24-bit PCM`, or **`32-bit IEEE Float`** studio master + RIFF `INFO` metadata |
-| **Lossless FLAC** | Pure-JS **RFC 9639** encoder (`16-bit` / `24-bit`, `~50%` smaller than WAV, zero WASM needed) |
-| **MP3 / Opus / AAC / M4R** | Configurable `64–320 kbps` bitrates, sample rates (`8–48 kHz`), embedded **ID3 tags + Cover Art**, and `.m4r` ringtone export |
-| **Chapters ZIP** | Splits and exports marker-defined chapters into a numbered `.zip` archive in one pass |
-| **`.sonora` Project Bundle** | Lossless `.zip` session bundle preserving Track 1, Track 2 layers, Track 3 stems, split regions, markers, cover art, and live FX rack |
-
----
+<div align="center">
+  <img src="./assets/sonora-waveform-divider.svg" alt="" width="100%" />
+</div>
 
 ## ⌨️ Keyboard Shortcuts
 
+Press <kbd>?</kbd> anytime inside Sonora to open the shortcut reference, or <kbd>Ctrl</kbd>+<kbd>K</kbd> for the **Command Palette**.
+
 <details>
-<summary><b>Full Studio Hotkey Reference (press <code>?</code> in-app)</b></summary>
+<summary><b>View full keyboard &amp; workflow cheat sheet</b></summary>
 
 | Shortcut | Action | Shortcut | Action |
 | :--- | :--- | :--- | :--- |
-| `Space` | Play / pause | `Ctrl + K` | Open `⌘ Tools` Command Palette |
-| `Home` / `End` | Jump to start / end | `Ctrl + Z` / `Ctrl+Shift+Z` | Undo / Redo |
-| `←` / `→` | Move selection edges `200 ms` (`Shift`: `10 ms`) | `Ctrl + C` / `V` / `M` | Copy / Paste / Mix |
-| `↑` / `↓` | Nudge playhead `1 s` (`Shift`: `50 ms`) | `Ctrl + A` | Select all |
-| `L` / `[` `]` | Toggle Loop / Set A & B loop points | `T` / `Delete` | Trim to selection / Delete |
-| `I` / `R` | Insert silence / Reverse selection | `+` / `−` / `0` | Zoom in / out / fit |
-| `K` / `N` / `P` | Add marker / Next / Prev silence | `M` / `Ctrl + O` / `Ctrl + E` | Mute / Open / Export |
+| <kbd>Space</kbd> | Play / Pause | <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Undo |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Jump to start / end | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Redo |
+| <kbd>←</kbd> <kbd>→</kbd> | Move selection edges (`200 ms`) | <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> / <kbd>M</kbd> | Copy / Paste / Mix |
+| <kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd> | Fine-tune edges (`10 ms`) | <kbd>Ctrl</kbd>+<kbd>A</kbd> | Select all |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Nudge playhead (`1 s` / `50 ms` w/ Shift) | <kbd>T</kbd> / <kbd>Delete</kbd> | Trim / Delete selection |
+| <kbd>L</kbd> | Toggle loop selection | <kbd>I</kbd> / <kbd>R</kbd> | Insert silence / Reverse |
+| <kbd>[</kbd> / <kbd>]</kbd> | Set A / B loop points | <kbd>K</kbd> | Add marker at playhead |
+| <kbd>N</kbd> / <kbd>P</kbd> | Next / Previous silence | <kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd> | Zoom in / out / fit |
+| <kbd>M</kbd> | Mute main track | <kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>E</kbd> | Open file / Export |
 
 </details>
-
----
-
-## 🗂️ Repository Structure
-
-```text
-/
-├── index.html   # Sonora Studio (UI, AudioWorklet FX, SonicDSP engine & codecs)
-└── README.md    # Project overview, architecture & quickstart guide
-```
 
 ---
 
 <div align="center">
-
-**Sonora** — *Precision multitrack audio, entirely in your browser.*
-
+  <sub>Built as a self-contained single-file web audio workstation · <b>Sonora Studio</b></sub>
 </div>
