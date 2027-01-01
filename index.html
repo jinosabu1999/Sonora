@@ -601,7 +601,7 @@ body.is-playing .stage-deck {
   --rq-accent-rim: rgba(191, 90, 242, .42);
 }
 .rq-head {
-  display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; min-width: 0;
+  display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0;
 }
 .rq-dot {
   width: 8px; height: 8px; border-radius: 50%; flex: none;
@@ -611,16 +611,33 @@ body.is-playing .stage-deck {
 .region-quick-bar .rq-tag {
   font: 700 11px/1.25 ui-monospace, monospace;
   color: #f3f7ff;
-  padding: 4px 10px; border-radius: 99px;
+  padding: 4px 9px; border-radius: 99px;
   background: var(--rq-accent-soft);
   border: 1px solid var(--rq-accent-rim);
-  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.rq-color-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  height: 26px; padding: 0 8px; border-radius: 99px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  color: var(--txt-2); font-size: 10.5px; font-weight: 620;
+  cursor: pointer; transition: background .14s ease, border-color .14s ease;
+}
+.rq-color-btn:hover, .rq-color-btn[aria-expanded="true"] {
+  background: rgba(255, 255, 255, .14); border-color: var(--rq-accent-rim); color: #fff;
+}
+.rq-color-btn i {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--rq-accent); border: 1.5px solid rgba(255, 255, 255, .7);
 }
 .rq-theme-swatches {
-  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px;
+  padding: 8px 10px; border-radius: 12px;
+  background: rgba(6, 10, 18, .62); border: 1px solid rgba(255, 255, 255, .09);
 }
+.rq-theme-swatches[hidden] { display: none; }
 .rq-swatch {
-  width: 14px; height: 14px; border-radius: 50%; padding: 0;
+  width: 18px; height: 18px; border-radius: 50%; padding: 0;
   border: 1.5px solid rgba(255, 255, 255, .28);
   cursor: pointer; transition: transform 110ms ease, border-color 110ms ease, box-shadow 110ms ease;
 }
@@ -634,13 +651,13 @@ body.is-playing .stage-deck {
 .track-theme-row { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--txt-2); }
 .track-theme-row b { font: 700 10.5px/1 ui-monospace, monospace; color: var(--txt); min-width: 22px; }
 .rq-bounce {
-  display: inline-flex; align-items: center; gap: 6px; flex: none;
-  height: 28px; padding: 0 12px; border-radius: 99px;
-  font-size: 11px; font-weight: 700; letter-spacing: -.01em;
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+  height: 26px; padding: 0 10px; border-radius: 99px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: -.01em;
   color: #05111a;
   background: linear-gradient(135deg, #2dd4bf 0%, #34d399 100%);
   border: 1px solid rgba(255, 255, 255, .45);
-  box-shadow: 0 4px 14px rgba(45, 212, 191, .28), inset 0 1px 0 rgba(255, 255, 255, .6);
+  box-shadow: 0 4px 12px rgba(45, 212, 191, .24), inset 0 1px 0 rgba(255, 255, 255, .55);
   cursor: pointer; white-space: nowrap; transition: transform .12s ease, filter .15s ease;
 }
 .rq-bounce:hover { filter: brightness(1.07); }
@@ -650,24 +667,28 @@ body.is-playing .stage-deck {
   width: 26px; height: 26px; border-radius: 50%;
   font-size: 15px; line-height: 1; font-weight: 600;
   color: var(--txt-2);
-  background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .15);
   cursor: pointer; transition: background .14s ease, color .14s ease, transform .12s ease;
 }
-.rq-close:hover { background: rgba(255, 255, 255, .16); color: #ffffff; }
+.rq-close:hover { background: rgba(255, 255, 255, .18); color: #ffffff; }
 .rq-close:active { transform: scale(.92); }
 .rq-actions {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 5px;
+}
+@media (min-width: 640px) {
+  .rq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .rq-actions .rq-btn { flex: 0 1 auto; padding: 5px 11px; }
 }
 .rq-actions .rq-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-  min-height: 31px; padding: 5px 11px; border-radius: 10px;
-  font-size: 11.5px; font-weight: 600; letter-spacing: -.01em;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 30px; padding: 4px 6px; border-radius: 9px; min-width: 0;
+  font-size: 11px; font-weight: 610; letter-spacing: -.01em;
   color: #e6ecf8;
-  background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(255, 255, 255, .13);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
-  cursor: pointer; white-space: nowrap;
+  background: rgba(255, 255, 255, .065);
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+  cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: background .14s ease, border-color .14s ease, transform .12s ease, color .14s ease;
 }
 .rq-actions .rq-btn:hover {
@@ -3826,17 +3847,18 @@ body.midi-learn-active [data-midi-target].midi-armed {
           <div class="rq-head">
             <span class="rq-dot" aria-hidden="true"></span>
             <span class="rq-tag" id="rqLabel">T1 Clips</span>
-            <div class="rq-theme-swatches" id="rqThemeSwatches" role="group" aria-label="Clip or track color theme"></div>
-            <button type="button" class="rq-bounce" id="btnRqBounce" title="Bounce multitrack clips into a single mixdown">Bounce Mix</button>
+            <button type="button" class="rq-color-btn" id="btnRqColor" aria-expanded="false" title="Clip or track color theme"><i></i><span>Color</span></button>
+            <button type="button" class="rq-bounce" id="btnRqBounce" title="Bounce multitrack clips into a single mixdown">Bounce</button>
             <button type="button" class="rq-close" id="btnRqClose" title="Close clip inspector" aria-label="Close">×</button>
           </div>
+          <div class="rq-theme-swatches" id="rqThemeSwatches" hidden role="group" aria-label="Clip or track color theme"></div>
           <div class="rq-actions">
-            <button type="button" class="rq-btn" id="btnT1ClipEdit" aria-pressed="false" title="Drag clip bodies directly on the timeline">Arrange Clips</button>
+            <button type="button" class="rq-btn" id="btnT1ClipEdit" aria-pressed="false" title="Drag clip bodies directly on the timeline">Arrange</button>
             <button type="button" class="rq-btn" id="btnRqGrid" aria-pressed="false" title="Snap dragged clips to BPM Beat-Grid">Grid: Off</button>
             <button type="button" class="rq-btn" id="btnRqGridDiv" hidden title="Cycle Beat-Grid subdivision (1/1, 1/2, 1/4, Bar)">1/1</button>
-            <button type="button" class="rq-btn" id="btnRqSplit" title="Split selected clip at the playhead">Split Clip</button>
-            <button type="button" class="rq-btn" id="btnRqMoveL" title="Move clip earlier (swap left)">← Move Left</button>
-            <button type="button" class="rq-btn" id="btnRqMoveR" title="Move clip later (swap right)">Move Right →</button>
+            <button type="button" class="rq-btn" id="btnRqSplit" title="Split selected clip at the playhead">Split</button>
+            <button type="button" class="rq-btn" id="btnRqMoveL" title="Move clip earlier (swap left)">← Left</button>
+            <button type="button" class="rq-btn" id="btnRqMoveR" title="Move clip later (swap right)">Right →</button>
             <button type="button" class="rq-btn" id="btnRqFade" title="Smart Crossfade: overlap &amp; equal-power fade adjacent clips">Smart Fade</button>
             <button type="button" class="rq-btn" id="btnRqRipple" title="Close empty gaps between clips">Close Gaps</button>
             <button type="button" class="rq-btn" id="btnRqDup" title="Duplicate selected clip">Duplicate</button>
@@ -23626,8 +23648,8 @@ lamejs();
       bassPrior[k] = 1 - ssRange(135, 230, hz);
     }
 
-    const chL = data[0];
-    const chR = isStereo ? data[1] : data[0];
+    let chL = data[0];
+    let chR = isStereo ? data[1] : data[0];
     let effectiveStereo = isStereo;
     if (isStereo) {
       let midSq = 0, sideSq = 0;
@@ -23646,7 +23668,24 @@ lamejs();
     const drumOut = needDrum ? makeStemBufs() : null;
     const bassOut = needBass ? makeStemBufs() : null;
     const otherOut = needOther ? makeStemBufs() : null;
-    const winNorm = new Float32Array(len);
+    // Hann(2048) at hop=512 sums win[i]^2 === 1.5 across all interior samples; only store edges (~16 KB vs tens of MB)
+    const edge = Math.min(len, fftSize);
+    const startEdge = new Float32Array(edge);
+    const endEdge = new Float32Array(edge);
+    const endBase = len - edge;
+    for (let gf = 0; gf < totalFrames; gf++) {
+      const pos = gf * hop - (fftSize >> 1);
+      if (pos < edge && pos + fftSize > 0) {
+        const i0 = pos < 0 ? -pos : 0;
+        const i1 = pos + fftSize > edge ? edge - pos : fftSize;
+        for (let i = i0; i < i1; i++) { const w = win[i]; startEdge[pos + i] += w * w; }
+      }
+      if (pos < len && pos + fftSize > endBase) {
+        const i0 = pos < endBase ? endBase - pos : 0;
+        const i1 = pos + fftSize > len ? len - pos : fftSize;
+        for (let i = i0; i < i1; i++) { const w = win[i]; endEdge[pos + i - endBase] += w * w; }
+      }
+    }
 
     const tHalf = 2, fHalf = 3, padFrames = 4, coreChunk = 256;
     const maxBufFrames = coreChunk + padFrames * 2;
@@ -23688,16 +23727,7 @@ lamejs();
       lutHarm[i] = Math.pow(x, harmExp);
     }
 
-    const accumNorm = (pos) => {
-      const i0 = pos < 0 ? -pos : 0;
-      const i1 = pos + fftSize > len ? len - pos : fftSize;
-      for (let i = i0; i < i1; i++) {
-        const w = win[i];
-        winNorm[pos + i] += w * w;
-      }
-    };
-
-    const olaStereo = (sReL, sImL, sReR, sImR, outBufs, pos, normAcc) => {
+    const olaStereo = (sReL, sImL, sReR, sImR, outBufs, pos) => {
       if (isStereo) {
         synthRe[0] = sReL[0]; synthIm[0] = sReR[0];
         synthRe[bins - 1] = sReL[bins - 1]; synthIm[bins - 1] = sReR[bins - 1];
@@ -23714,7 +23744,6 @@ lamejs();
           const idx = pos + i, w = win[i];
           oL[idx] += synthRe[i] * w;
           oR[idx] += synthIm[i] * w;
-          if (normAcc) winNorm[idx] += w * w;
         }
       } else {
         synthRe[0] = sReL[0]; synthIm[0] = 0;
@@ -23730,7 +23759,6 @@ lamejs();
         for (let i = i0; i < i1; i++) {
           const idx = pos + i, w = win[i];
           oL[idx] += synthRe[i] * w;
-          if (normAcc) winNorm[idx] += w * w;
         }
       }
     };
@@ -23915,27 +23943,40 @@ lamejs();
           }
         }
 
-        if (needVoc) olaStereo(tmpReL, tmpImL, tmpReR, tmpImR, vocOut, pos, true);
-        else accumNorm(pos);
+        if (needVoc) olaStereo(tmpReL, tmpImL, tmpReR, tmpImR, vocOut, pos);
 
         if (mode === '2stem') {
-          if (needInst) olaStereo(dReL, dImL, dReR, dImR, instOut, pos, false);
+          if (needInst) olaStereo(dReL, dImL, dReR, dImR, instOut, pos);
         } else {
-          if (needDrum) olaStereo(dReL, dImL, dReR, dImR, drumOut, pos, false);
-          if (needBass) olaStereo(bReL, bImL, bReR, bImR, bassOut, pos, false);
-          if (needOther) olaStereo(oReL, oImL, oReR, oImR, otherOut, pos, false);
+          if (needDrum) olaStereo(dReL, dImL, dReR, dImR, drumOut, pos);
+          if (needBass) olaStereo(bReL, bImL, bReR, bImR, bassOut, pos);
+          if (needOther) olaStereo(oReL, oImL, oReR, oImR, otherOut, pos);
         }
       }
       if (onProgress) onProgress(0.02 + 0.94 * (coreEnd / totalFrames));
     };
 
+    const releaseInput = () => {
+      chL = null; chR = null;
+      if (Array.isArray(data)) data.length = 0;
+    };
+
     const finish = (onProgress) => {
+      const invMid = 1 / 1.5;
       const finalize = (bufs) => {
         if (!bufs) return null;
         for (let c = 0; c < bufs.length; c++) {
           const ch = bufs[c];
-          for (let i = 0; i < len; i++) {
-            const d = winNorm[i] > 1e-6 ? winNorm[i] : 1;
+          for (let i = 0; i < edge; i++) {
+            const d = startEdge[i] > 1e-6 ? startEdge[i] : 1;
+            ch[i] = softLimitSample(ch[i] / d, 0.995);
+          }
+          for (let i = edge; i < endBase; i++) {
+            ch[i] = softLimitSample(ch[i] * invMid, 0.995);
+          }
+          for (let i = Math.max(edge, endBase); i < len; i++) {
+            const wv = endEdge[i - endBase];
+            const d = wv > 1e-6 ? wv : 1;
             ch[i] = softLimitSample(ch[i] / d, 0.995);
           }
         }
@@ -23948,7 +23989,7 @@ lamejs();
       return { mode: '4stem', vocals: finalize(vocOut), drums: finalize(drumOut), bass: finalize(bassOut), other: finalize(otherOut) };
     };
 
-    return { empty: false, totalFrames, coreChunk, runChunk, finish };
+    return { empty: false, totalFrames, coreChunk, runChunk, releaseInput, finish };
   }
 
   function separateStems(data, sampleRate, opts, onProgress) {
@@ -23958,6 +23999,7 @@ lamejs();
     for (let cs = 0; cs < st.totalFrames; cs += st.coreChunk) {
       st.runChunk(cs, onProgress);
     }
+    if (opts && opts._releaseInput) st.releaseInput();
     return st.finish(onProgress);
   }
 
@@ -23974,6 +24016,7 @@ lamejs();
       st.runChunk(cs, onProgress);
       await new Promise((r) => setTimeout(r, 0));
     }
+    if (opts && opts._releaseInput) st.releaseInput();
     return st.finish(onProgress);
   }
 
@@ -24761,9 +24804,15 @@ self.onmessage = function (e) {
       case 'profile': r = D.makeNoiseProfile(m.data[0], m.start || 0, m.len || 0, m.fftSize || 2048); break;
       case 'spectrogram': r = D.spectrogram(m.data[0], m.rate, m.opts || {}); break;
       case 'spectralRepair': r = m.data.map(function (ch) { return D.spectralRepair(ch, m.rate, m.opts || {}); }); break;
-      case 'stemSplit': r = D.separateStems(m.data, m.rate, m.opts || {}, function (p) {
-        self.postMessage({ id: m.id, prog: p });
-      }); break;
+      case 'stemSplit': {
+        var sData = m.data; m.data = null;
+        var sOpts = Object.assign({}, m.opts || {}, { _releaseInput: true });
+        r = D.separateStems(sData, m.rate, sOpts, function (p) {
+          self.postMessage({ id: m.id, prog: p });
+        });
+        sData = null;
+        break;
+      }
       case 'varispeed': r = D.applyVarispeedEnvelope(m.data, m.rate, m.points || []); break;
       case 'vocalRider': r = D.vocalRider(m.data, m.rate, m.opts || {}); break;
       case 'crosstalkGate': r = D.crosstalkGate(m.dataA, m.dataB, m.rate, m.opts || {}); break;
@@ -24937,13 +24986,25 @@ self.onmessage = function (e) {
 
   let _bgStemWorker = null;
   let _bgStemActive = null;
+  let _bgStemCancelled = false;
   function cancelBgStemTask() {
-    if (!_bgStemActive) return;
+    _bgStemCancelled = true;
+    if (!_bgStemActive) {
+      if (typeof syncBgJobUI === 'function') syncBgJobUI(false);
+      return;
+    }
     const job = _bgStemActive;
     job.cancelled = true;
     _bgStemActive = null;
     if (job.timer) clearTimeout(job.timer);
-    if (_bgStemWorker) {
+    if (job.usesPrimary) {
+      tasks.delete(job.id);
+      if (worker) {
+        try { worker.terminate(); } catch (_) {}
+        worker = null;
+        initWorker();
+      }
+    } else if (_bgStemWorker) {
       try { _bgStemWorker.terminate(); } catch (_) {}
       _bgStemWorker = null;
     }
@@ -24955,8 +25016,11 @@ self.onmessage = function (e) {
   }
   function runBgStemTask(data, rate, opts, onProgress) {
     if (_bgStemActive) return Promise.reject(new Error('Stem separation is already running in the background.'));
+    const ownedData = !!(opts && opts._ownedData);
+    const cleanOpts = opts ? Object.assign({}, opts) : {};
+    delete cleanOpts._ownedData;
     return new Promise((resolve, reject) => {
-      const job = { id: ++taskId, cancelled: false, settled: false, resolve, reject, timer: null };
+      const job = { id: ++taskId, cancelled: false, settled: false, usesPrimary: false, resolve, reject, timer: null };
       _bgStemActive = job;
       const finish = (ok, val) => {
         if (job.settled) return;
@@ -24967,7 +25031,7 @@ self.onmessage = function (e) {
         else reject(val);
       };
       const runAsyncFallback = () => {
-        D.separateStemsAsync(data, rate, opts, onProgress, () => job.cancelled).then(
+        D.separateStemsAsync(data, rate, cleanOpts, onProgress, () => job.cancelled).then(
           (res) => finish(true, res),
           (err) => finish(false, err)
         );
@@ -24978,6 +25042,30 @@ self.onmessage = function (e) {
         return;
       }
       try {
+        const copy = ownedData ? data : cloneData(data);
+        const xfers = copy.map((ch) => ch.buffer);
+        // Reuse the warm primary DSP worker whenever it is idle so mobile browsers avoid spawning a 2nd V8 isolate
+        if (tasks.size === 0 && !processing) {
+          job.usesPrimary = true;
+          const t = {
+            settled: false,
+            onProgress: typeof onProgress === 'function' ? onProgress : null,
+            resolve: (res) => finish(true, res),
+            reject: (err) => finish(false, err),
+            fallback: runAsyncFallback,
+            timer: setTimeout(() => {
+              if (!job.settled) {
+                tasks.delete(job.id);
+                if (worker) { try { worker.terminate(); } catch (_) {} worker = null; initWorker(); }
+                finish(false, new Error('Stem separation timed out.'));
+              }
+            }, 600000),
+          };
+          job.timer = t.timer;
+          tasks.set(job.id, t);
+          worker.postMessage({ id: job.id, act: 'stemSplit', data: copy, rate, opts: cleanOpts }, xfers);
+          return;
+        }
         const src = $('#dspSource').textContent + '\nvar D = self.SonicDSP;\n' + WORKER_GLUE;
         const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
         const w = new Worker(url);
@@ -25004,9 +25092,7 @@ self.onmessage = function (e) {
           if (_bgStemWorker === w) _bgStemWorker = null;
           if (!job.settled && !job.cancelled) runAsyncFallback();
         };
-        const copy = cloneData(data);
-        const xfers = copy.map((ch) => ch.buffer);
-        w.postMessage({ id: job.id, act: 'stemSplit', data: copy, rate, opts }, xfers);
+        w.postMessage({ id: job.id, act: 'stemSplit', data: copy, rate, opts: cleanOpts }, xfers);
       } catch (_) {
         runAsyncFallback();
       }
@@ -28504,9 +28590,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
 
     const stemNames = { vocals: 'Vocals', instrumental: 'Instrumental', drums: 'Drums', bass: 'Bass', other: 'Other' };
     const [a, b] = dest !== 'multitrack' ? effRange() : [0, S.data[0].length];
-    const srcData = (a === 0 && b === S.data[0].length)
-      ? cloneData(S.data)
-      : S.data.map((ch) => ch.slice(a, b));
+    const isSubRange = !(a === 0 && b === S.data[0].length);
+    let srcData = isSubRange ? S.data.map((ch) => ch.slice(a, b)) : S.data;
     const srcRate = S.rate;
     const srcFullLen = S.data[0].length;
     const baseName = (S.name || 'Track').replace(/\s*\((Vocals|Instrumental|Drums|Bass|Other)\)$/i, '');
@@ -28537,12 +28622,52 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
     toast(`${jobTitle} in background — you can keep playing & editing`, 'info', 2600);
 
     try {
-      const res = await runBgStemTask(
-        srcData,
-        srcRate,
-        { mode, strength: focus, need },
-        (p) => syncBgJobUI(true, jobTitle, 'Background Engine', p)
-      );
+      _bgStemCancelled = false;
+      // Flush RAM undo buffers to OPFS before allocating stem outputs to prevent mobile Chrome OOM crashes
+      if (P.waveMode === 'wave') { S.spec = null; S.specCanvas = null; }
+      if (OPFSSwap.supported) {
+        const swaps = [];
+        for (const h of [...H.undo, ...H.redo]) {
+          offloadSnapToOPFS(h);
+          if (h._swapPromise) swaps.push(h._swapPromise);
+        }
+        if (swaps.length) await Promise.allSettled(swaps);
+      }
+      if (_bgStemCancelled) throw makeCancelError();
+
+      const needKeys = Object.keys(need).filter((k) => need[k]);
+      const isLowMem = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+      const splitTwoPass = mode === '4stem' && needKeys.length >= 3 && (isLowMem || srcData[0].length >= 2400000);
+      let res;
+      if (splitTwoPass) {
+        const pass1Need = { vocals: !!need.vocals, instrumental: false, drums: !!need.drums, bass: false, other: false };
+        const pass2Need = { vocals: false, instrumental: false, drums: false, bass: !!need.bass, other: !!need.other };
+        const r1 = await runBgStemTask(
+          srcData,
+          srcRate,
+          { mode: '4stem', strength: focus, need: pass1Need },
+          (p) => syncBgJobUI(true, jobTitle, 'Pass 1 of 2', p * 0.5)
+        );
+        if (_bgStemCancelled) throw makeCancelError();
+        const r2 = await runBgStemTask(
+          srcData,
+          srcRate,
+          { mode: '4stem', strength: focus, need: pass2Need, _ownedData: isSubRange },
+          (p) => syncBgJobUI(true, jobTitle, 'Pass 2 of 2', 0.5 + p * 0.5)
+        );
+        srcData = null;
+        res = { mode: '4stem', vocals: r1.vocals, drums: r1.drums, bass: r2.bass, other: r2.other };
+      } else {
+        const pRef = srcData;
+        if (isSubRange) srcData = null;
+        res = await runBgStemTask(
+          pRef,
+          srcRate,
+          { mode, strength: focus, need, _ownedData: isSubRange },
+          (p) => syncBgJobUI(true, jobTitle, 'Background Engine', p)
+        );
+        srcData = null;
+      }
       syncBgJobUI(false);
       if (!hasAudio) return;
 
@@ -28556,8 +28681,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
         Layer.active = true;
         Layer.name = name;
         Layer.data = d;
-        Layer.buffer = makeBuf(d);
         const cl = makeLayerClipObj(name, d, S.rate, offsetSec);
+        Layer.buffer = cl.buffer;
         Layer.clips = [cl];
         Layer.selectedId = cl.id;
         Layer.peaksCache = buildClipPeaks(d);
@@ -36861,7 +36986,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       activeClip = cl || null;
       if (cl && cl.color) activeColorKey = cl.color;
       const span = cl ? layerClipTrimmedSpan(cl) : { playDur: 0 };
-      if ($('#rqLabel')) $('#rqLabel').textContent = cl ? `T2 · ${Layer.clips.length} clip${Layer.clips.length === 1 ? '' : 's'} · ${cl.name} (${span.playDur.toFixed(2)}s)` : 'T2 Clips';
+      if ($('#rqLabel')) $('#rqLabel').textContent = cl ? `T2 · ${cl.name} (${span.playDur.toFixed(1)}s)` : 'T2 Clips';
       if ($('#btnT1ClipEdit')) $('#btnT1ClipEdit').hidden = true;
       if (muteBtn && cl) {
         muteBtn.setAttribute('aria-pressed', cl.mute ? 'true' : 'false');
@@ -36873,7 +36998,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       activeClip = st || null;
       if (st && st.color) activeColorKey = st.color;
       const span = st ? stemTrimmedSpan(st) : { playDur: 0 };
-      if ($('#rqLabel')) $('#rqLabel').textContent = st ? `T3 · ${Stems.clips.length} clip${Stems.clips.length === 1 ? '' : 's'} · ${st.name} (${span.playDur.toFixed(2)}s)` : 'T3 Clips';
+      if ($('#rqLabel')) $('#rqLabel').textContent = st ? `T3 · ${st.name} (${span.playDur.toFixed(1)}s)` : 'T3 Clips';
       if ($('#btnT1ClipEdit')) $('#btnT1ClipEdit').hidden = true;
       if (muteBtn && st) {
         muteBtn.setAttribute('aria-pressed', st.mute ? 'true' : 'false');
@@ -36885,7 +37010,7 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       activeClip = rg || null;
       if (rg && rg.color) activeColorKey = rg.color;
       const span = rg ? regionTrimmedSpan(rg) : { playDur: 0 };
-      if ($('#rqLabel')) $('#rqLabel').textContent = rg ? `T1 · ${Regions.list.length} clip${Regions.list.length === 1 ? '' : 's'} · ${rg.name} (${span.playDur.toFixed(2)}s)` : 'T1 Clips';
+      if ($('#rqLabel')) $('#rqLabel').textContent = rg ? `T1 · ${rg.name} (${span.playDur.toFixed(1)}s)` : 'T1 Clips';
       if ($('#btnT1ClipEdit')) {
         $('#btnT1ClipEdit').hidden = false;
         $('#btnT1ClipEdit').setAttribute('aria-pressed', Regions.clipEdit ? 'true' : 'false');
@@ -38001,6 +38126,15 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
       BeatGrid.div = parseFloat(e.target.value) || 1;
       syncBeatGridUI(); baseDirty = true; haptic(5);
     });
+    if ($('#btnRqColor')) {
+      $('#btnRqColor').addEventListener('click', () => {
+        const sw = $('#rqThemeSwatches');
+        if (!sw) return;
+        sw.hidden = !sw.hidden;
+        $('#btnRqColor').setAttribute('aria-expanded', sw.hidden ? 'false' : 'true');
+        haptic(5);
+      });
+    }
     if ($('#rqThemeSwatches')) {
       $('#rqThemeSwatches').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-clip-color]');
@@ -38021,6 +38155,8 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
           if (rg) rg.color = cKey;
           else MainMix.color = cKey;
         }
+        $('#rqThemeSwatches').hidden = true;
+        if ($('#btnRqColor')) $('#btnRqColor').setAttribute('aria-expanded', 'false');
         syncRegionQuickBar();
         syncWaveTrackRail();
         baseDirty = fxDirty = true;
@@ -46760,6 +46896,6 @@ registerProcessor('sonora-live-fx', SonoraLiveFxProcessor);
   else init();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7326d02bf229d76',t:'MTc5ODgxNTk2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7326d02bf229d76',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
